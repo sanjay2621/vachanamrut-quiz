@@ -627,3 +627,14 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
   .sk-chain li::before { left: 9px; }
   .sk-chain li:not(:last-child)::after { left: 20px; }
 }
+
+/* વચનામૃત પ્રશ્નો (admin tab) */
+.prashna-asker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.prashna-asker select { font: inherit; max-width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.prashna-vach { padding: 12px 14px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.prashna-vach .card-meta { margin: 6px 0 0; }
+.prashna-list { margin: 8px 0 0; padding-left: 30px; display: grid; gap: 10px; }
+.prashna-list small { font-weight: 700; color: var(--primary); }
+.prashna-list p { margin: 2px 0 0; line-height: 1.7; }
+.prashna-intro { color: var(--muted); }
+.prashna-list mark { background: color-mix(in srgb, var(--primary) 25%, transparent); color: inherit; border-radius: 3px; }

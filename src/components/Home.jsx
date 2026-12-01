@@ -3,7 +3,7 @@ import { getScores } from '../storage.js';
 import { useLang } from '../i18n.js';
 import { liveEnabled } from '../live/live.js';
 
-export default function Home({ data, mode = 'quiz' }) {
+export default function Home({ data, mode: requested = 'quiz' }) {
   const { t, num } = useLang();
   const [section, setSection] = useState('all');
   const [subjectFilter, setSubjectFilter] = useState('all');
@@ -11,7 +11,6 @@ export default function Home({ data, mode = 'quiz' }) {
 
   // Quiz kinds: knowledge ('quiz', no kind field), 'titles', 'topics', 'study', 'subject'
   const kindOf = (q) => q.kind || 'quiz';
-  const quizzes = data.quizzes.filter((q) => kindOf(q) === mode);
   const countOf = (k) => data.quizzes.filter((q) => kindOf(q) === k).length;
   const ALL_MODES = [
     { id: 'quiz', href: '#/', label: 'knowledgeQuiz', sub: 'heroSubQuiz' },
@@ -23,9 +22,12 @@ export default function Home({ data, mode = 'quiz' }) {
     { id: 'ramayan', href: '#/home/ramayan', label: 'ramayanTab', sub: 'heroSubRamayan' },
     { id: 'mahabharat', href: '#/home/mahabharat', label: 'mahabharatTab', sub: 'heroSubMahabharat' },
   ];
-  // Tabs with no visible quizzes (all switched off on the admin page) are hidden
-  const MODES = ALL_MODES.filter((m) => m.id === mode || countOf(m.id) > 0);
-  const current = MODES.find((m) => m.id === mode) || MODES[0];
+  // Tabs with no visible quizzes (all switched off on the admin page) are hidden; if the
+  // requested tab is one of them, the first tab that has quizzes opens instead
+  const MODES = ALL_MODES.filter((m) => countOf(m.id) > 0);
+  const current = MODES.find((m) => m.id === requested) || MODES[0] || ALL_MODES[0];
+  const mode = current.id;
+  const quizzes = data.quizzes.filter((q) => kindOf(q) === mode);
   const totalQ = quizzes.reduce((a, q) => a + q.questions.length, 0);
   const done = quizzes.filter((q) => scores[q.id]).length;
   // Subject quizzes are filtered by subject instead of by section

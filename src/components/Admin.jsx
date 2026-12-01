@@ -4,6 +4,7 @@ import { getAdminToken, setAdminToken, isAdminUnlocked, setAdminUnlocked } from 
 import Custom from './Custom.jsx';
 import LiveHost from './LiveHost.jsx';
 import Suggestions from './Suggestions.jsx';
+import Prashna from './Prashna.jsx';
 import { buildCustomQuizzes } from '../customQuizzes.js';
 
 // Hidden admin page (#/enabledisablequizes, not linked anywhere): switch quizzes on/off
@@ -278,11 +279,13 @@ export default function Admin({ data, config, onSaved, tab }) {
         <a className={tab === 'create' ? 'chip on' : 'chip'} href="#/enabledisablequizes/create">{t('adminTabCreate')}</a>
         <a className={tab === 'live' ? 'chip on' : 'chip'} href="#/enabledisablequizes/live">{t('adminTabLive')}</a>
         <a className={tab === 'suggestions' ? 'chip on' : 'chip'} href="#/enabledisablequizes/suggestions">{t('adminTabSuggestions')}</a>
+        <a className={tab === 'prashna' ? 'chip on' : 'chip'} href="#/enabledisablequizes/prashna">{t('adminTabPrashna')}</a>
         <a className="chip" href="#/pravachan">{t('adminTabPravachan')}</a>
       </nav>
-      <h1>{tab === 'create' ? t('customTitle') : tab === 'live' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : t('adminTitle')}</h1>
-      <p className="admin-note">{tab === 'create' ? t('customIntro') : tab === 'live' ? t('liveIntro') : t('adminIntro')}</p>
+      <h1>{tab === 'create' ? t('customTitle') : tab === 'live' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : t('adminTitle')}</h1>
+      <p className="admin-note">{tab === 'create' ? t('customIntro') : tab === 'live' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : t('adminIntro')}</p>
 
+      {tab !== 'prashna' && (
       <section className="admin-token">
         {token ? (
           <p>
@@ -314,8 +317,11 @@ export default function Admin({ data, config, onSaved, tab }) {
           </form>
         )}
       </section>
+      )}
 
-      {tab === 'suggestions' ? (
+      {tab === 'prashna' ? (
+        <Prashna data={data} />
+      ) : tab === 'suggestions' ? (
         <Suggestions />
       ) : tab === 'live' ? (
         <LiveHost quizzes={quizzes} />
