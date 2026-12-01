@@ -1,6 +1,9 @@
 // Builds public/data/prashna.json (admin tab વચનામૃત પ્રશ્નો): every question asked in the sabha of each
 // Vachanamrut, in order, copied exactly from the cached Gujarati text with the narration that introduces it.
-//   { "<vachno>": [{ by: [asker…], intro, q }] }   (Vachanamrut without any question have no entry)
+//   { topics: [{id, gu, en}], questions: { "<vachno>": [{ by: [asker…], intro, q, t: [topicId…] }] } }
+//   (Vachanamrut without any question have no entry)
+// Topics were assigned by reading each question (scripts/prashna-topics.json: [vachno, first words, topicIds]
+// in question order); the build throws when a question has no topics there or the list no longer lines up.
 //
 // A question is
 //   1. a quoted passage introduced by પૂછ્યું / પ્રશ્ન પૂછ્યો / આશંકા કરી …, or
@@ -122,6 +125,9 @@ function askers(n, intro) {
 
 const ASKS = /(પૂછ|પુછા|પ્રશ્ન|આશંકા)\S*(\s+\S+){0,3}\s*$/;
 const problems = [];
+const TOPICS = JSON.parse(fs.readFileSync(path.join(here, 'prashna-topics.json'), 'utf8'));
+const topicIds = new Set(TOPICS.topics.map((x) => x.id));
+const tagged = TOPICS.questions.slice();
 const out = {};
 const counts = {};
 const usedDrop = new Set();
@@ -163,17 +169,23 @@ for (const n of ALL_VACHNOS) {
     if (f.q.length < 8 || /\n/.test(f.q)) problems.push(`odd text: ${n} ${f.q.slice(0, 80)}`);
     f.by.forEach((x) => (counts[x] = (counts[x] || 0) + 1));
   }
-  out[n] = found.map(({ by, intro, q }) => ({ by, intro, q }));
+  out[n] = found.map(({ by, intro, q }) => {
+    const row = tagged.findIndex(([v, words]) => v === n && q.startsWith(words));
+    const t = row < 0 ? [] : tagged.splice(row, 1)[0][2];
+    if (!t.length || t.some((id) => !topicIds.has(id))) problems.push(`topics missing or unknown: ${n} ${q.slice(0, 40)}`);
+    return { by, intro, q, t };
+  });
   // A passage picked up twice (pattern + EXTRA) would be listed double
   for (const f of found) if (found.some((g) => g !== f && g.q.includes(f.q))) problems.push(`twice: ${n} ${f.q.slice(0, 60)}`);
 }
 DROP.forEach(([n, words], i) => !usedDrop.has(i) && problems.push(`DROP not found: ${n} ${words}`));
+tagged.forEach(([n, words]) => problems.push(`prashna-topics.json: question not found: ${n} ${words}`));
 if (process.argv.includes('--report')) {
   console.log(Object.entries(counts).sort((a, b) => b[1] - a[1]).map((x) => x.join(' ')).join('\n'));
   // Question introductions at a paragraph end (a verse follows), to be covered by EXTRA
   for (const n of ALL_VACHNOS) for (const m of readText(n).matchAll(/[^\n]{0,60}(?:પૂછ|પ્રશ્ન)[^“”\n]{0,20}જે,?[ \t]*\n/g)) console.log('verse:', n, m[0]);
 }
 if (problems.length) throw new Error(`build-prashna:\n${problems.join('\n')}`);
-fs.writeFileSync(path.join(here, '..', 'public', 'data', 'prashna.json'), JSON.stringify(out));
+fs.writeFileSync(path.join(here, '..', 'public', 'data', 'prashna.json'), JSON.stringify({ topics: TOPICS.topics, questions: out }));
 const total = Object.values(out).reduce((s, x) => s + x.length, 0);
 console.log(`questions=${total} vachanamruts=${Object.keys(out).length}/${ALL_VACHNOS.length}`);

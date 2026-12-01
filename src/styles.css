@@ -638,3 +638,9 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .prashna-list p { margin: 2px 0 0; line-height: 1.7; }
 .prashna-intro { color: var(--muted); }
 .prashna-list mark { background: color-mix(in srgb, var(--primary) 25%, transparent); color: inherit; border-radius: 3px; }
+.prashna .modes { margin-bottom: 14px; }
+.prashna button.mode { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+.prashna button.mode.on { background: var(--primary); color: var(--primary-ink); }
+.prashna-topic-chips { flex-wrap: wrap; overflow: visible; margin-bottom: 14px; }
+.prashna-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.prashna-topics button { border: 1px solid var(--border); font: inherit; font-size: 13px; cursor: pointer; }
