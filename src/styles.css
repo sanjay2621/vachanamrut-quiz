@@ -637,6 +637,12 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .prashna-list small { font-weight: 700; color: var(--primary); }
 .prashna-list p { margin: 2px 0 0; line-height: 1.7; }
 .prashna-intro { color: var(--muted); }
+.saar h1 { margin: 0 0 4px; }
+.saar-list { margin: 8px 0 0; padding-left: 28px; display: grid; gap: 8px; line-height: 1.6; }
+.saar-s { font-weight: 600; }
+.saar-s::after { content: ' — '; color: var(--muted); font-weight: 400; }
+.saar-a { color: var(--primary); }
+.saar-list mark { background: color-mix(in srgb, var(--primary) 25%, transparent); color: inherit; border-radius: 3px; }
 .prashna-list mark { background: color-mix(in srgb, var(--primary) 25%, transparent); color: inherit; border-radius: 3px; }
 .prashna .modes { margin-bottom: 14px; }
 .prashna button.mode { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }

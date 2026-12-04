@@ -19,6 +19,7 @@
     "build-adhiveshan": "node scripts/build-adhiveshan.mjs",
     "build-videos": "node scripts/build-videos.mjs",
     "build-prashna": "node scripts/build-prashna.mjs",
+    "build-saar": "node scripts/build-saar.mjs",
     "build-sankali": "node scripts/build-sankali.mjs"
   },
   "dependencies": {
