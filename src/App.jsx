@@ -17,7 +17,7 @@ import { CODE_HASH } from './components/Admin.jsx';
 import { getTheme, setTheme, getLang, setLang } from './storage.js';
 import { LangContext, makeT } from './i18n.js';
 
-// Hash routes: #/  #/home/titles  #/home/topics  #/home/study  #/home/subject  #/quiz/<id>  #/practice/<sectionId|all>  #/titles
+// Hash routes: (no hash) → prapti   #/  #/home/titles  #/home/topics  #/home/study  #/home/subject  #/quiz/<id>  #/practice/<sectionId|all>  #/titles
 //              #/sankali[/<themeId>] (Vachanamrut Sankali)
 //              #/subjects  #/subjects/<subjectId>  #/subject-quiz/<subjectId>  #/title-mix (20 random titles, all sections)
 //              #/prapti  #/prapti/<from yyyy-mm-dd>   (પ્રાપ્તિનો વિચાર section, one tab per date range)
@@ -28,6 +28,8 @@ import { LangContext, makeT } from './i18n.js';
 //              #/adhiveshan[/<n>]   (અધિવેશન પ્રસંગ section: 100 Satsang Prasang, gu/en)
 //              #/psm[/<part>-<n> | /topic/<topicId> | /touching]   (PSM જીવનચરિત્ર section: prasangs by topic)
 function parseHash() {
+  // No hash at all (site opened at its root) lands on પ્રાપ્તિનો વિચાર; explicit #/ is the quiz home
+  if (window.location.hash.replace(/^#/, '') === '') return { page: 'prapti', arg: null, arg2: null };
   const parts = window.location.hash.replace(/^#\/?/, '').split('/');
   return { page: parts[0] || 'home', arg: parts[1] || null, arg2: parts[2] || null };
 }
@@ -253,7 +255,7 @@ export default function App() {
     <LangContext.Provider value={L}>
       <div className="app">
         <header className="topbar">
-          <a href="#/" className="brand" aria-label={t('appHome')}>
+          <a href="#/prapti" className="brand" aria-label={t('appHome')}>
             <span className="brand-mark">{lang === 'gu' ? 'અ' : 'A'}</span>
             <span className="brand-text">
               <strong>{t('appName')}</strong>
@@ -263,8 +265,8 @@ export default function App() {
           <nav className="topnav">
             {/* Sections: Vachanamrut Quiz, પ્રાપ્તિનો વિચાર, અધિવેશન પ્રસંગ, PSM જીવનચરિત્ર, આશીર્વાદ વિડિયો */}
             <span className="sections" role="tablist" aria-label={t('sectionsLabel')}>
-              <a href="#/" className={!['prapti', 'adhiveshan', 'psm', 'videos'].includes(route.page) ? 'section on' : 'section'}>{t('sectionQuiz')}</a>
               <a href="#/prapti" className={route.page === 'prapti' ? 'section on' : 'section'}>{t('sectionPrapti')}</a>
+              <a href="#/" className={!['prapti', 'adhiveshan', 'psm', 'videos'].includes(route.page) ? 'section on' : 'section'}>{t('sectionQuiz')}</a>
               <a href="#/adhiveshan" className={route.page === 'adhiveshan' ? 'section on' : 'section'}>{t('sectionAdhiveshan')}</a>
               <a href="#/psm" className={route.page === 'psm' ? 'section on' : 'section'}>{t('sectionPsm')}</a>
               <a href="#/videos" className={route.page === 'videos' ? 'section on' : 'section'}>{t('sectionVideos')}</a>
