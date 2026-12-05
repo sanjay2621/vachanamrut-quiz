@@ -7,7 +7,7 @@ import { CODE_HASH, Gate } from './Admin.jsx';
 // Pravachan library (#/pravachan, #/pravachan/<id>, #/pravachan/<id>/<itemKey>):
 // reachable only through the admin page and behind the same access code.
 // Content is static in public/data/pravachan.json: pravachans[] with a subject and
-// sections[] of items ({ type: 'p' | 'quote' | 'prasang', title?, text }).
+// sections[] of items ({ type: 'p' | 'quote' | 'prasang' | 'img', title?, text, src? }; img text = caption).
 // Paragraphs inside an item are split by \n.
 
 const paragraphs = (text) => text.split('\n');
@@ -81,6 +81,13 @@ export default function Pravachan({ id, itemKey }) {
                     <h3>{it.title}</h3>
                     {paragraphs(it.text).map((x, i) => <p key={i}>{x}</p>)}
                   </div>
+                );
+              if (it.type === 'img')
+                return (
+                  <figure key={key} id={`pv-${key}`} className="pv-img">
+                    <img src={it.src} alt={it.text} loading="lazy" />
+                    {it.text && <figcaption>{it.text}</figcaption>}
+                  </figure>
                 );
               if (it.type === 'quote')
                 return (

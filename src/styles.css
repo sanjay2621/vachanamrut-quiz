@@ -443,6 +443,9 @@ img { -webkit-user-drag: none; }
 .pv-prasang h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--primary); line-height: 1.5; }
 .pv-prasang p { line-height: 1.8; margin: 0 0 10px; }
 .pv-prasang p:last-child { margin-bottom: 0; }
+.pv-img { margin: 14px 0 18px; scroll-margin-top: 80px; }
+.pv-img img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #000; }
+.pv-img figcaption { margin-top: 6px; font-size: .9rem; color: var(--muted); text-align: center; line-height: 1.6; }
 .pv-p, .pv-quote { scroll-margin-top: 80px; transition: background .6s; }
 .pv .flash { background: var(--ok-bg); }
 .pv-source { color: var(--muted); font-size: .9rem; margin-top: 24px; }
