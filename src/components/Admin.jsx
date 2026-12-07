@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n.js';
 import { getAdminToken, setAdminToken, isAdminUnlocked, setAdminUnlocked } from '../storage.js';
+import PravachanTab from './PravachanTab.jsx';
 import Custom from './Custom.jsx';
 import LiveHost from './LiveHost.jsx';
 import Suggestions from './Suggestions.jsx';
@@ -280,7 +281,7 @@ export default function Admin({ data, config, onSaved, tab }) {
         <a className={tab === 'live' ? 'chip on' : 'chip'} href="#/enabledisablequizes/live">{t('adminTabLive')}</a>
         <a className={tab === 'suggestions' ? 'chip on' : 'chip'} href="#/enabledisablequizes/suggestions">{t('adminTabSuggestions')}</a>
         <a className={tab === 'prashna' ? 'chip on' : 'chip'} href="#/enabledisablequizes/prashna">{t('adminTabPrashna')}</a>
-        <a className="chip" href="#/pravachan">{t('adminTabPravachan')}</a>
+        <PravachanTab />
       </nav>
       <h1>{tab === 'create' ? t('customTitle') : tab === 'live' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : t('adminTitle')}</h1>
       <p className="admin-note">{tab === 'create' ? t('customIntro') : tab === 'live' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : t('adminIntro')}</p>

@@ -100,3 +100,22 @@ export function setAdminUnlocked(hash) {
     /* ignore */
   }
 }
+
+// Pravachan tab, switched on by tapping it (kept until the browser tab is closed)
+const PRAVACHAN_KEY = 'vachanamrut-quiz:pravachan-tab';
+
+export function isPravachanUnlocked() {
+  try {
+    return sessionStorage.getItem(PRAVACHAN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setPravachanUnlocked() {
+  try {
+    sessionStorage.setItem(PRAVACHAN_KEY, '1');
+  } catch {
+    /* ignore */
+  }
+}

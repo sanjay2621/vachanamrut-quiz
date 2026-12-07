@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { norm, Highlight, snippet, searchTerms } from '../textSearch.jsx';
 import { useLang } from '../i18n.js';
-import { isAdminUnlocked } from '../storage.js';
+import { isAdminUnlocked, isPravachanUnlocked } from '../storage.js';
 import { CODE_HASH, Gate } from './Admin.jsx';
 
 // Pravachan library (#/pravachan, #/pravachan/<id>, #/pravachan/<id>/<itemKey>):
-// reachable only through the admin page and behind the same access code.
+// reachable only through the admin page, behind the same access code and after
+// its locked tab there has been tapped 5 times (PravachanTab.jsx).
 // Content is static in public/data/pravachan.json: pravachans[] with a subject and
 // sections[] of items ({ type: 'p' | 'quote' | 'prasang' | 'img', title?, text, src? }; img text = caption).
 // Paragraphs inside an item are split by \n.
@@ -42,6 +43,12 @@ export default function Pravachan({ id, itemKey }) {
 
   const all = useMemo(() => (lib ? flatten(lib.pravachans) : []), [lib]);
 
+  // A direct link before the tab is switched on goes back to the admin page
+  const tabLocked = unlocked && !isPravachanUnlocked();
+  useEffect(() => {
+    if (tabLocked) window.location.replace('#/enabledisablequizes');
+  }, [tabLocked]);
+
   // Jump to (and flash) the item opened from a search result
   useEffect(() => {
     if (!lib || !id || !itemKey) return;
@@ -55,6 +62,7 @@ export default function Pravachan({ id, itemKey }) {
   }, [lib, id, itemKey]);
 
   if (!unlocked) return <Gate title={t('pravachanTitle')} onUnlock={() => setUnlocked(true)} />;
+  if (tabLocked) return null;
   if (!lib) return <div className="center-msg">{t('loading')}</div>;
 
   const pravachans = lib.pravachans;
