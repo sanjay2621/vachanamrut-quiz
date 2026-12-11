@@ -51,6 +51,9 @@ function shuffle(arr) {
 
 // Each language has its own generated data file
 const DATA_URL = { gu: '/data/quizzes.json', en: '/data/quizzes.en.json' };
+// Pages that don't use the quiz data: they render at once, and the quiz file is only
+// downloaded when a page that needs it is first opened
+const NO_DATA_PAGES = ['prapti', 'adhiveshan', 'psm', 'pravachan', 'live'];
 
 export default function App() {
   const [lang, setLangState] = useState(() => getLang());
@@ -70,13 +73,21 @@ export default function App() {
       .catch(() => setQuizConfig({ disabled: [], custom: [] }));
   }, []);
 
-  // Daily પ્રાપ્તિનો વિચાર content is language-independent (Gujarati), loaded once
+  // Once a page needs the quiz data (or prapti.json) it stays loaded
+  const needsData = !NO_DATA_PAGES.includes(route.page);
+  const [wantData, setWantData] = useState(needsData);
+  if (needsData && !wantData) setWantData(true);
+  const [wantPrapti, setWantPrapti] = useState(route.page === 'prapti');
+  if (route.page === 'prapti' && !wantPrapti) setWantPrapti(true);
+
+  // Daily પ્રાપ્તિનો વિચાર content is language-independent (Gujarati), loaded once when first opened
   useEffect(() => {
+    if (!wantPrapti) return;
     fetch('/data/prapti.json')
       .then((r) => (r.ok ? r.json() : null))
       .then(setPrapti)
       .catch(() => setPrapti({ days: [] }));
-  }, []);
+  }, [wantPrapti]);
   // All quizzes incl. admin-made custom ones (quiz-config.json `custom`), then the
   // visible subset everything else uses
   const fullData = useMemo(() => {
@@ -92,6 +103,12 @@ export default function App() {
   const { t } = L;
 
   useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = makeT(lang).t('appName');
+  }, [lang]);
+
+  useEffect(() => {
+    if (!wantData) return;
     let cancelled = false;
     setData(null);
     setError(null);
@@ -102,12 +119,10 @@ export default function App() {
       })
       .then((d) => !cancelled && setData(d))
       .catch((e) => !cancelled && setError(e.message));
-    document.documentElement.lang = lang;
-    document.title = makeT(lang).t('appName');
     return () => {
       cancelled = true;
     };
-  }, [lang]);
+  }, [lang, wantData]);
 
   useEffect(() => {
     let prev = parseHash();
@@ -203,7 +218,17 @@ export default function App() {
   );
 
   let content;
-  if (error) {
+  if (route.page === 'prapti') {
+    content = <Prapti prapti={prapti} date={route.arg} />;
+  } else if (route.page === 'live') {
+    content = <LivePlay />;
+  } else if (route.page === 'adhiveshan') {
+    content = <Adhiveshan n={route.arg} />;
+  } else if (route.page === 'psm') {
+    content = <Psm arg={route.arg} arg2={route.arg2} />;
+  } else if (route.page === 'pravachan') {
+    content = <Pravachan id={route.arg} itemKey={route.arg2} />;
+  } else if (error) {
     content = <div className="center-msg">{t('loadError', { e: error })}</div>;
   } else if (!data) {
     content = (
@@ -216,16 +241,8 @@ export default function App() {
     content = <Admin key={lang} data={rawData} config={quizConfig} onSaved={setQuizConfig} tab={route.arg} />;
   } else if (route.page === 'videos') {
     content = <Videos data={data} view={route.arg} sel={route.arg2} />;
-  } else if (route.page === 'live') {
-    content = <LivePlay />;
-  } else if (route.page === 'adhiveshan') {
-    content = <Adhiveshan n={route.arg} />;
   } else if (route.page === 'saar') {
     content = <Saar data={data} />;
-  } else if (route.page === 'psm') {
-    content = <Psm arg={route.arg} arg2={route.arg2} />;
-  } else if (route.page === 'pravachan') {
-    content = <Pravachan id={route.arg} itemKey={route.arg2} />;
   } else if (route.page === 'quiz') {
     // While the admin page is unlocked, hidden quizzes open too (preview before enabling)
     const quiz =
@@ -247,8 +264,6 @@ export default function App() {
     ) : (
       notFound
     );
-  } else if (route.page === 'prapti') {
-    content = <Prapti prapti={prapti} date={route.arg} />;
   } else if (route.page === 'titles') {
     content = <TitleIndex data={data} />;
   } else {
