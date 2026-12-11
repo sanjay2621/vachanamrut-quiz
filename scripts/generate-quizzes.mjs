@@ -389,11 +389,17 @@ function build(lang) {
   }
   quizzes.push(...subjectQuizzes);
 
-  // Content questions written from the full text (scripts/content-questions.json). Each must carry
-  // `evidence` copied word for word from that Vachanamrut; when the text cache is available the
-  // build fails on any evidence not found, so a wrong or invented answer can't slip in.
-  const contentFile = path.join(here, 'content-questions.json');
-  const content = fs.existsSync(contentFile) ? readJson('content-questions.json')[lang] || {} : {};
+  // Content questions written from the full text (scripts/content/<sectionId>.json, each
+  // { lang: { vachno: [question…] } }, one question per line). Each must carry `evidence` copied
+  // word for word from that Vachanamrut; when the text cache is available the build fails on any
+  // evidence not found, so a wrong or invented answer can't slip in. options[0] is the correct one.
+  const contentDir = path.join(here, 'content');
+  const content = {};
+  if (fs.existsSync(contentDir)) {
+    for (const f of fs.readdirSync(contentDir).filter((f) => f.endsWith('.json')).sort()) {
+      Object.assign(content, readJson(path.join('content', f))[lang] || {});
+    }
+  }
   const cacheText = (n) => {
     const f = path.join(here, '.cache', `${n}.txt`);
     return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').replace(/\s+/g, ' ') : null;

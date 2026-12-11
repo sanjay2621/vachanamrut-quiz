@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./public/data/quizzes.json)",
+      "Read(./public/data/quizzes.en.json)",
+      "Read(./public/data/sankali.json)",
+      "Read(./public/data/psm.json)",
+      "Read(./public/data/psm-*.json)",
+      "Read(./public/data/adhiveshan.json)",
+      "Read(./public/data/adhiveshan.en.json)",
+      "Read(./public/data/videos.json)",
+      "Read(./public/data/prashna.json)",
+      "Read(./public/data/saar.json)",
+      "Read(./scripts/study-source.json)",
+      "Read(./package-lock.json)",
+      "Read(./dist/**)",
+      "Read(./node_modules/**)",
+      "Read(./public/pravachan/**)"
+    ]
+  }
+}
