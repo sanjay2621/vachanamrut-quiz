@@ -6,6 +6,7 @@ import Custom from './Custom.jsx';
 import LiveHost from './LiveHost.jsx';
 import Suggestions from './Suggestions.jsx';
 import Prashna from './Prashna.jsx';
+import PrasangAdmin from './PrasangAdmin.jsx';
 import { buildCustomQuizzes } from '../customQuizzes.js';
 
 // Hidden admin page (#/enabledisablequizes, not linked anywhere): switch quizzes on/off
@@ -60,7 +61,14 @@ export async function ghRead(token, path = PATH, empty = { disabled: [] }) {
   if (r.status === 404) return { sha: undefined, config: empty };
   if (!r.ok) throw new Error(`GitHub ${r.status}`);
   const j = await r.json();
-  return { sha: j.sha, config: JSON.parse(fromB64(j.content.replace(/\n/g, ''))) };
+  let { content } = j;
+  // Files over 1 MB come back without content; the blob API returns them
+  if (j.encoding === 'none') {
+    const b = await ghFetch(`https://api.github.com/repos/${REPO}/git/blobs/${j.sha}`, { headers: ghHeaders(token) });
+    if (!b.ok) throw new Error(`GitHub ${b.status}`);
+    ({ content } = await b.json());
+  }
+  return { sha: j.sha, config: JSON.parse(fromB64(content.replace(/\n/g, ''))) };
 }
 
 export async function ghWrite(token, config, sha, message, path = PATH) {
@@ -281,10 +289,11 @@ export default function Admin({ data, config, onSaved, tab }) {
         <a className={tab === 'live' ? 'chip on' : 'chip'} href="#/enabledisablequizes/live">{t('adminTabLive')}</a>
         <a className={tab === 'suggestions' ? 'chip on' : 'chip'} href="#/enabledisablequizes/suggestions">{t('adminTabSuggestions')}</a>
         <a className={tab === 'prashna' ? 'chip on' : 'chip'} href="#/enabledisablequizes/prashna">{t('adminTabPrashna')}</a>
+        <a className={tab === 'prasang' ? 'chip on' : 'chip'} href="#/enabledisablequizes/prasang">{t('adminTabPrasang')}</a>
         <PravachanTab />
       </nav>
-      <h1>{tab === 'create' ? t('customTitle') : tab === 'live' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : t('adminTitle')}</h1>
-      <p className="admin-note">{tab === 'create' ? t('customIntro') : tab === 'live' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : t('adminIntro')}</p>
+      <h1>{tab === 'create' ? t('customTitle') : tab === 'live' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : tab === 'prasang' ? t('prasangAdminTitle') : t('adminTitle')}</h1>
+      <p className="admin-note">{tab === 'create' ? t('customIntro') : tab === 'live' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : tab === 'prasang' ? t('prasangIntro') : t('adminIntro')}</p>
 
       {tab !== 'prashna' && (
       <section className="admin-token">
@@ -322,7 +331,9 @@ export default function Admin({ data, config, onSaved, tab }) {
 
       {tab === 'prashna' ? (
         <Prashna data={data} />
-      ) : tab === 'suggestions' ? (
+      ) : tab === 'prasang' ? (
+        <PrasangAdmin token={token} />
+      ) :tab === 'suggestions' ? (
         <Suggestions />
       ) : tab === 'live' ? (
         <LiveHost quizzes={quizzes} />

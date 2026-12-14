@@ -7,6 +7,7 @@ import Prapti from './components/Prapti.jsx';
 import Admin, { baseId } from './components/Admin.jsx';
 import Pravachan from './components/Pravachan.jsx';
 import Adhiveshan from './components/Adhiveshan.jsx';
+import PrasangPage from './components/PrasangPage.jsx';
 import LivePlay from './components/LivePlay.jsx';
 import Videos from './components/Videos.jsx';
 import Sankali from './components/Sankali.jsx';
@@ -27,6 +28,7 @@ import { LangContext, makeT } from './i18n.js';
 //              #/live   (join a live game as a player; hosting is an admin tab)
 //              #/videos[/<view>[/<key>]]   (આશીર્વાદ વિડિયો section: Guruhari Ashirwad playlist by subject etc.)
 //              #/adhiveshan[/<n>]   (અધિવેશન પ્રસંગ section: 100 Satsang Prasang, gu/en)
+//              #/prasang   (પ્રસંગ page: prasangs added from photos on the admin page)
 //              #/saar   (વચનામૃત સાર section: subjects of each Vachanamrut with short answers)
 //              #/psm[/<part>-<n> | /topic/<topicId> | /touching]   (PSM જીવનચરિત્ર section: prasangs by topic)
 function parseHash() {
@@ -49,11 +51,14 @@ function shuffle(arr) {
   return a;
 }
 
+// Header sections other than the quiz one
+const OTHER_SECTIONS = ['prapti', 'saar', 'adhiveshan', 'prasang', 'psm', 'videos'];
+
 // Each language has its own generated data file
 const DATA_URL = { gu: '/data/quizzes.json', en: '/data/quizzes.en.json' };
 // Pages that don't use the quiz data: they render at once, and the quiz file is only
 // downloaded when a page that needs it is first opened
-const NO_DATA_PAGES = ['prapti', 'adhiveshan', 'psm', 'pravachan', 'live'];
+const NO_DATA_PAGES = ['prapti', 'adhiveshan', 'psm', 'pravachan', 'live', 'prasang'];
 
 export default function App() {
   const [lang, setLangState] = useState(() => getLang());
@@ -224,6 +229,8 @@ export default function App() {
     content = <LivePlay />;
   } else if (route.page === 'adhiveshan') {
     content = <Adhiveshan n={route.arg} />;
+  } else if (route.page === 'prasang') {
+    content = <PrasangPage />;
   } else if (route.page === 'psm') {
     content = <Psm arg={route.arg} arg2={route.arg2} />;
   } else if (route.page === 'pravachan') {
@@ -285,13 +292,14 @@ export default function App() {
             {/* Sections: Vachanamrut Quiz, પ્રાપ્તિનો વિચાર, અધિવેશન પ્રસંગ, PSM જીવનચરિત્ર, આશીર્વાદ વિડિયો */}
             <span className="sections" role="tablist" aria-label={t('sectionsLabel')}>
               <a href="#/prapti" className={route.page === 'prapti' ? 'section on' : 'section'}>{t('sectionPrapti')}</a>
-              <a href="#/" className={!['prapti', 'saar', 'adhiveshan', 'psm', 'videos'].includes(route.page) ? 'section on' : 'section'}>{t('sectionQuiz')}</a>
+              <a href="#/" className={!OTHER_SECTIONS.includes(route.page) ? 'section on' : 'section'}>{t('sectionQuiz')}</a>
               <a href="#/saar" className={route.page === 'saar' ? 'section on' : 'section'}>{t('sectionSaar')}</a>
               <a href="#/adhiveshan" className={route.page === 'adhiveshan' ? 'section on' : 'section'}>{t('sectionAdhiveshan')}</a>
+              <a href="#/prasang" className={route.page === 'prasang' ? 'section on' : 'section'}>{t('sectionPrasang')}</a>
               <a href="#/psm" className={route.page === 'psm' ? 'section on' : 'section'}>{t('sectionPsm')}</a>
               <a href="#/videos" className={route.page === 'videos' ? 'section on' : 'section'}>{t('sectionVideos')}</a>
             </span>
-            {!['prapti', 'saar', 'adhiveshan', 'psm', 'videos'].includes(route.page) && (
+            {!OTHER_SECTIONS.includes(route.page) && (
               <>
                 <a href="#/" className={route.page === 'home' ? 'active' : ''}>{t('navQuiz')}</a>
                 <a href="#/subjects" className={route.page === 'subjects' ? 'active' : ''}>{t('navSubjects')}</a>

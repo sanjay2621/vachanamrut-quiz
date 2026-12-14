@@ -655,3 +655,13 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .prashna-topic-chips { flex-wrap: wrap; overflow: visible; margin-bottom: 14px; }
 .prashna-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .prashna-topics button { border: 1px solid var(--border); font: inherit; font-size: 13px; cursor: pointer; }
+
+/* પ્રસંગ added from photos (admin tab + #/prasang) */
+.prasang-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+.prasang-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prasang-photos { max-height: 70vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+.prasang-photos img { display: block; width: 100%; }
+.prasang-review textarea { width: 100%; box-sizing: border-box; min-height: 70vh; font: inherit; font-size: 1.05rem; line-height: 1.8; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); margin-bottom: 10px; resize: vertical; }
+.prasang-review { margin-bottom: 20px; }
+.pv-prasang p.prasang-para { white-space: pre-line; }
+@media (max-width: 700px) { .prasang-compare { grid-template-columns: 1fr; } .prasang-photos { max-height: 45vh; } .prasang-review textarea { min-height: 45vh; } }

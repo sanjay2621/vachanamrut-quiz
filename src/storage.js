@@ -85,6 +85,26 @@ export function setAdminToken(token) {
   }
 }
 
+// Gemini API key for reading prasang photos, also only in this browser
+const GEMINI_KEY = 'vachanamrut-quiz:gemini-key';
+
+export function getGeminiKey() {
+  try {
+    return localStorage.getItem(GEMINI_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setGeminiKey(key) {
+  try {
+    if (key) localStorage.setItem(GEMINI_KEY, key);
+    else localStorage.removeItem(GEMINI_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function isAdminUnlocked(hash) {
   try {
     return sessionStorage.getItem(ADMIN_KEY) === hash;
