@@ -73,6 +73,7 @@ function placeOf(title) {
   const cleaned = parts.filter(
     (p) =>
       !parseDate(p) &&
+      !/^(dev\s+diwali|prabodhini\s+ekadashi)$/i.test(p) &&
       !/^(\d{1,2}(\s*[-–&]\s*\d{1,2})?\s*)?(morning|evening|afternoon|new year|assembly)/i.test(p) &&
       !/assembly|ashirwad|blessing|^\(?(morning|evening|afternoon)\)?$/i.test(p) &&
       !/^\d{1,2}$/.test(p)
