@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.js';
+import PraptiGuide from './PraptiGuide.jsx';
 import { isPraptiDone, setPraptiDone } from '../storage.js';
 
 const MINUTES = 15;
@@ -87,7 +88,22 @@ function Timer({ dateKey }) {
   );
 }
 
+// Two sub-tabs: the dated prasangs (#/prapti) and the booklet (#/prapti/guide)
 export default function Prapti({ prapti, date }) {
+  const { t } = useLang();
+  const guide = date === 'guide';
+  return (
+    <div className="prapti">
+      <nav className="chips prapti-tabs prapti-subtabs">
+        <a className={guide ? 'chip' : 'chip on'} href="#/prapti">{t('praptiTabDaily')}</a>
+        <a className={guide ? 'chip on' : 'chip'} href="#/prapti/guide">{t('praptiTabGuide')}</a>
+      </nav>
+      {guide ? <PraptiGuide /> : <Daily prapti={prapti} date={date} />}
+    </div>
+  );
+}
+
+function Daily({ prapti, date }) {
   const { t, lang } = useLang();
   if (!prapti) return <div className="center-msg">{t('loading')}</div>;
   const today = todayKey();
@@ -109,7 +125,7 @@ export default function Prapti({ prapti, date }) {
   const doneKey = isCurrent(day) ? today : fromOf(day);
 
   return (
-    <div className="prapti">
+    <>
       {ranges.length > 0 && (
         <div className="chips prapti-tabs" role="tablist" aria-label={t('praptiRanges')}>
           {ranges.map((d) => (
@@ -156,6 +172,6 @@ export default function Prapti({ prapti, date }) {
       <Timer key={doneKey} dateKey={doneKey} />
 
       {day.source && <p className="prapti-source">{t('praptiSource')} {day.source}</p>}
-    </div>
+    </>
   );
 }

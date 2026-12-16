@@ -665,3 +665,15 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .prasang-review { margin-bottom: 20px; }
 .pv-prasang p.prasang-para { white-space: pre-line; }
 @media (max-width: 700px) { .prasang-compare { grid-template-columns: 1fr; } .prasang-photos { max-height: 45vh; } .prasang-review textarea { min-height: 45vh; } }
+
+/* પ્રાપ્તિનો વિચાર booklet: charts as indented boxes */
+.prapti-subtabs a.chip { font-weight: 700; }
+.prapti-tree { margin: 0 0 18px; }
+.prapti-tree ul { list-style: none; margin: 0; padding: 0; }
+.prapti-tree ul ul { margin-left: 14px; padding-left: 14px; border-left: 2px solid var(--border); }
+.prapti-tree li { margin-top: 8px; }
+.prapti-tree span { display: inline-block; padding: 6px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); line-height: 1.5; }
+.prapti-tree > ul > li > span { background: var(--primary); color: var(--primary-ink); font-weight: 700; }
+.prapti-block { margin-bottom: 18px; }
+.prapti-block h2.prapti-h { margin: 0 0 8px; color: var(--primary); }
+.prapti-block p + p { margin-top: 10px; }
