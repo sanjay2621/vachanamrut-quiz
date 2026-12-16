@@ -142,9 +142,15 @@ const subjects = [...appSubjects, ...EXTRA_SUBJECTS].filter((s) => used.has(s.id
 const missing = [...used].filter((id) => !subjects.some((s) => s.id === id));
 if (missing.length) throw new Error(`Unknown subject ids: ${missing.join(', ')}`);
 
+// "updated" is the day the video list last changed; a rebuild of the same list keeps it
+const outFile = path.join(here, '..', 'public', 'data', 'videos.json');
+const prev = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : null;
+const listKey = (list) => list.map((v) => v.id).join();
+const updated = prev?.updated && listKey(prev.videos) === listKey(out) ? prev.updated : [new Date()].map((d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`)[0];
+
 fs.writeFileSync(
   path.join(here, '..', 'public', 'data', 'videos.json'),
-  JSON.stringify({ playlist: PLAYLIST, subjects, videos: out })
+  JSON.stringify({ playlist: PLAYLIST, updated, subjects, videos: out })
 );
 const withTopic = out.filter((v) => v.topic).length;
 console.log(`videos.json: ${out.length} videos, ${withTopic} with a title topic, ${out.filter((v) => v.subjects.length).length} with a subject, ${out.filter((v) => v.occasion).length} with an occasion, ${out.filter((v) => !v.date).length} without a date, ${out.filter((v) => !v.place).length} without a place`);

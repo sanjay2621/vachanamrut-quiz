@@ -193,6 +193,9 @@ export default function Videos({ data, view: viewArg, sel }) {
       <p className="pv-kicker">{t('vidKicker')}</p>
       <h1>{t('vidTitle')}</h1>
       <p className="pv-meta">{t('vidIntro', { n: num(videos.length), s: num(count((v) => v.subjects.length)) })}</p>
+      {lib.updated && (
+        <p className="pv-meta">{t('vidUpdated', { u: fmtDate(lib.updated), v: fmtDate(videos.reduce((max, v) => (v.date.length === 10 && v.date > max ? v.date : max), '')) })}</p>
+      )}
 
       {playing && (
         <div className="vid-player">
