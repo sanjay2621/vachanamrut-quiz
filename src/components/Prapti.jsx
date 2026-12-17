@@ -90,13 +90,16 @@ function Timer({ dateKey }) {
   );
 }
 
+// Hidden while the Harililamrut verses are under review (set true to show the sub-tab and its route).
+const SHOW_HARILILAMRUT = false;
+
 // Two sub-tabs: the dated prasangs (#/prapti) and the booklet (#/prapti/guide)
 export default function Prapti({ prapti, date }) {
   const { t } = useLang();
   const guide = date === 'guide';
   const videos = date === 'videos';
   const krutarth = date === 'krutarth';
-  const hari = date === 'harililamrut';
+  const hari = SHOW_HARILILAMRUT && date === 'harililamrut';
   return (
     <div className="prapti">
       <nav className="chips prapti-tabs prapti-subtabs">
@@ -104,7 +107,7 @@ export default function Prapti({ prapti, date }) {
         <a className={guide ? 'chip on' : 'chip'} href="#/prapti/guide">{t('praptiTabGuide')}</a>
         <a className={videos ? 'chip on' : 'chip'} href="#/prapti/videos">{t('praptiTabVideos')}</a>
         <a className={krutarth ? 'chip on' : 'chip'} href="#/prapti/krutarth">{t('praptiTabKrutarth')}</a>
-        <a className={hari ? 'chip on' : 'chip'} href="#/prapti/harililamrut">{t('praptiTabHarililamrut')}</a>
+        {SHOW_HARILILAMRUT && <a className={hari ? 'chip on' : 'chip'} href="#/prapti/harililamrut">{t('praptiTabHarililamrut')}</a>}
       </nav>
       {guide ? <PraptiGuide /> : videos ? <PraptiVideos /> : krutarth ? <PraptiQuotes file="prapti-krutarth" /> : hari ? <PraptiQuotes file="prapti-harililamrut" /> : <Daily prapti={prapti} date={date} />}
     </div>
