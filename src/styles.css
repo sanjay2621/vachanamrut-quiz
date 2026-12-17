@@ -677,3 +677,5 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .prapti-block { margin-bottom: 18px; }
 .prapti-block h2.prapti-h { margin: 0 0 8px; color: var(--primary); }
 .prapti-block p + p { margin-top: 10px; }
+.prasang-tabs { margin: 0 0 10px; }
+.prasang-tabs a.chip { text-decoration: none; font-weight: 700; }

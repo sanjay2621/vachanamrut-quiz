@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLang } from '../i18n.js';
+import PrasangTabs from './PrasangTabs.jsx';
 import { norm, Highlight, snippet, searchTerms, matchesAll } from '../textSearch.jsx';
 
 // અધિવેશન પ્રસંગ section (#/adhiveshan, #/adhiveshan/<n>): the 100 Satsang Prasang of
@@ -65,6 +66,7 @@ export default function Adhiveshan({ n }) {
 
   return (
     <div className="pv adh">
+      <PrasangTabs active="adhiveshan" />
       <p className="pv-kicker">{t('adhKicker')}</p>
       <h1>{t('adhTitle')}</h1>
       <p className="pv-meta">{t('adhIntro', { n: num(data.prasangs.length) })}</p>

@@ -294,8 +294,7 @@ export default function App() {
               <a href="#/prapti" className={route.page === 'prapti' ? 'section on' : 'section'}>{t('sectionPrapti')}</a>
               <a href="#/" className={!OTHER_SECTIONS.includes(route.page) ? 'section on' : 'section'}>{t('sectionQuiz')}</a>
               <a href="#/saar" className={route.page === 'saar' ? 'section on' : 'section'}>{t('sectionSaar')}</a>
-              <a href="#/adhiveshan" className={route.page === 'adhiveshan' ? 'section on' : 'section'}>{t('sectionAdhiveshan')}</a>
-              <a href="#/prasang" className={route.page === 'prasang' ? 'section on' : 'section'}>{t('sectionPrasang')}</a>
+              <a href="#/prasang" className={['prasang', 'adhiveshan'].includes(route.page) ? 'section on' : 'section'}>{t('sectionPrasang')}</a>
               <a href="#/psm" className={route.page === 'psm' ? 'section on' : 'section'}>{t('sectionPsm')}</a>
               <a href="#/videos" className={route.page === 'videos' ? 'section on' : 'section'}>{t('sectionVideos')}</a>
             </span>

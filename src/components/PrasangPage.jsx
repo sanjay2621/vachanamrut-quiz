@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
+import PrasangTabs from './PrasangTabs.jsx';
 import { norm, Highlight, searchTerms, matchesAll } from '../textSearch.jsx';
 
 // પ્રસંગ page (#/prasang): prasangs added from the admin page, grouped by subject.
@@ -37,6 +38,7 @@ export default function PrasangPage() {
 
   return (
     <div className="pv">
+      <PrasangTabs active="subject" />
       <h1>{t('prasangTitle')}</h1>
       {!list.length ? (
         <p className="pv-meta">{t('prasangNone')}</p>
