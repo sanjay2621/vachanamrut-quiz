@@ -669,7 +669,7 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 /* પ્રાપ્તિનો વિચાર booklet: charts as indented boxes */
 .prapti-subtabs a.chip { font-weight: 700; }
 .prapti-tree { margin: 0 0 18px; overflow-x: auto; padding-bottom: 6px; text-align: center; }
-.prapti-tree > ul { display: inline-flex; min-width: 100%; justify-content: center; }
+.prapti-tree > ul { display: flex; width: max-content; margin: 0 auto; }
 .prapti-tree ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; position: relative; }
 .prapti-tree ul ul { padding-top: 22px; }
 .prapti-tree ul ul::before { content: ''; position: absolute; top: 0; left: 50%; height: 22px; border-left: 2px solid var(--border); }
@@ -683,7 +683,7 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .prapti-tree ul ul > li:first-child::after { border-radius: 6px 0 0 0; }
 .prapti-tree ul ul > li:only-child::before, .prapti-tree ul ul > li:only-child::after { display: none; }
 .prapti-tree ul ul > li:only-child { padding-top: 0; }
-.prapti-tree li > span { display: block; white-space: nowrap; padding: 6px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); line-height: 1.5; }
+.prapti-tree li > span { display: block; max-width: 150px; padding: 6px 10px; font-size: 15px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); line-height: 1.5; }
 .prapti-tree > ul > li > span { background: var(--primary); color: var(--primary-ink); font-weight: 700; }
 .prapti-block { margin-bottom: 18px; }
 .prapti-block h2.prapti-h { margin: 0 0 8px; color: var(--primary); }
