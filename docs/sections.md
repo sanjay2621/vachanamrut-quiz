@@ -3,6 +3,7 @@
 Read only the heading you need.
 
 ## પ્રાપ્તિનો વિચાર (`#/prapti[/<from>]`, `components/Prapti.jsx`)
+Sub-tab `#/prapti/videos` (`components/PraptiVideos.jsx`) plays the playlist in `public/data/prapti-videos.json` (`{playlist, videos:[{id,title}]}`, from YouTube playlist PLYxanh8xpUBsHqRmvesAi0Ff-3to2h2la).
 Sub-tab `#/prapti/guide` (`components/PraptiGuide.jsx`) shows the booklet in `public/data/prapti-guide.json` (blocks: `tree`, `quote`, `points`), typed from the PDF page images.
 Content is static in `public/data/prapti.json` (`days[]`: `from`/`to` date range — normally 3 days — title, intro, prasangs, vichar prompts). Old entries are never replaced; each open range is a tab (newest first), and the page opens on the range containing today, else the latest earlier one. A 15-minute timer marks the day done in storage (`praptiDone`). Prasang text is quoted from the source named in `source` (paragraphs split by `\n`). Add the next range by appending an object (read only the file's tail); a range whose `from` is in the future is hidden (no tab, URL falls back) and appears automatically on its start date (user's local date), so content can be added ahead of time; `disabled: true` keeps a range locked regardless (e.g. a placeholder with only `from`/`to`).
 
