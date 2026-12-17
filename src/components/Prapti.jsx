@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.js';
 import PraptiGuide from './PraptiGuide.jsx';
 import PraptiVideos from './PraptiVideos.jsx';
-import PraptiKrutarth from './PraptiKrutarth.jsx';
+import PraptiQuotes from './PraptiQuotes.jsx';
 import { isPraptiDone, setPraptiDone } from '../storage.js';
 
 const MINUTES = 15;
@@ -96,15 +96,17 @@ export default function Prapti({ prapti, date }) {
   const guide = date === 'guide';
   const videos = date === 'videos';
   const krutarth = date === 'krutarth';
+  const hari = date === 'harililamrut';
   return (
     <div className="prapti">
       <nav className="chips prapti-tabs prapti-subtabs">
-        <a className={guide || videos || krutarth ? 'chip' : 'chip on'} href="#/prapti">{t('praptiTabDaily')}</a>
+        <a className={guide || videos || krutarth || hari ? 'chip' : 'chip on'} href="#/prapti">{t('praptiTabDaily')}</a>
         <a className={guide ? 'chip on' : 'chip'} href="#/prapti/guide">{t('praptiTabGuide')}</a>
         <a className={videos ? 'chip on' : 'chip'} href="#/prapti/videos">{t('praptiTabVideos')}</a>
         <a className={krutarth ? 'chip on' : 'chip'} href="#/prapti/krutarth">{t('praptiTabKrutarth')}</a>
+        <a className={hari ? 'chip on' : 'chip'} href="#/prapti/harililamrut">{t('praptiTabHarililamrut')}</a>
       </nav>
-      {guide ? <PraptiGuide /> : videos ? <PraptiVideos /> : krutarth ? <PraptiKrutarth /> : <Daily prapti={prapti} date={date} />}
+      {guide ? <PraptiGuide /> : videos ? <PraptiVideos /> : krutarth ? <PraptiQuotes file="prapti-krutarth" /> : hari ? <PraptiQuotes file="prapti-harililamrut" /> : <Daily prapti={prapti} date={date} />}
     </div>
   );
 }

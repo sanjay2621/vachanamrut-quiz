@@ -1,26 +1,29 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
 
-// #/prapti/krutarth: "કૃતાર્થપણાના વચનો" (public/data/prapti-krutarth.json), quotes grouped by guru.
+// Sub-tabs of Prapti no Vichar that list quotes in sections: #/prapti/krutarth (prapti-krutarth.json, by guru)
+// and #/prapti/harililamrut (prapti-harililamrut.json, by theme).
 // An item is a plain string, { text, ref } or a Sanskrit verse { sa, text, ref }. Gujarati in both languages.
-export default function PraptiKrutarth() {
+export default function PraptiQuotes({ file }) {
   const { t } = useLang();
   const [data, setData] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/data/prapti-krutarth.json')
+    fetch(`/data/${file}.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => !cancelled && setData(d || { sections: [] }))
       .catch(() => !cancelled && setData({ sections: [] }));
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [file]);
 
   if (!data) return <div className="center-msg">{t('loading')}</div>;
 
-  return data.sections.map((s) => (
+  return (
+    <>
+      {data.sections.map((s) => (
     <section key={s.title} className="prasang prapti-block">
       <h2 className="prapti-h">{s.title}</h2>
       {s.items.map((it, i) => {
@@ -34,5 +37,8 @@ export default function PraptiKrutarth() {
         );
       })}
     </section>
-  ));
+      ))}
+      {data.source && <p className="prapti-source">{t('praptiSource')} {data.source}</p>}
+    </>
+  );
 }
