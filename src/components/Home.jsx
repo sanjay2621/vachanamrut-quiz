@@ -70,6 +70,11 @@ export default function Home({ data, mode: requested = 'quiz' }) {
               {t('titleMix')}
             </a>
           )}
+          {mode === 'prasang' && quizzes.length > 0 && (
+            <a className="btn btn-primary" href={section === 'all' ? '#/prasang-mix' : `#/prasang-mix/${section}`}>
+              {t('prasangMix')}
+            </a>
+          )}
           {liveEnabled && <a className="btn btn-ghost" href="#/live">{t('liveJoinCta')}</a>}
           <a className="btn btn-ghost" href="#/titles">{t('viewList')}</a>
         </div>

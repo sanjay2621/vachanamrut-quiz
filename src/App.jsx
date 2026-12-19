@@ -21,7 +21,7 @@ import { LangContext, makeT } from './i18n.js';
 
 // Hash routes: (no hash) → prapti   #/  #/home/titles  #/home/topics  #/home/study  #/home/subject  #/quiz/<id>  #/practice/<sectionId|all>  #/titles
 //              #/sankali[/<themeId>] (Vachanamrut Sankali)
-//              #/subjects  #/subjects/<subjectId>  #/subject-quiz/<subjectId>  #/title-mix (20 random titles, all sections)
+//              #/subjects  #/subjects/<subjectId>  #/subject-quiz/<subjectId>  #/title-mix (20 random titles, all sections)  #/prasang-mix[/<categoryId>] (25 random prasang questions)
 //              #/prapti  #/prapti/<from yyyy-mm-dd>   (પ્રાપ્તિનો વિચાર section, one tab per date range)
 //              #/enabledisablequizes   (hidden admin page: quiz visibility, behind an access code)
 //              #/pravachan[/<id>[/<itemKey>]]   (pravachan library, linked only from the admin page)
@@ -196,6 +196,23 @@ export default function App() {
         questions: shuffle(pool).slice(0, 20),
       };
     }
+    if (route.page === 'prasang-mix') {
+      // Random mix of Adhiveshan prasang questions: 25 from every category (or from the
+      // category in route.arg); a new set each time; unscored like practice
+      const part = data.epics?.prasang?.parts.find((p) => p.id === route.arg);
+      const byId = new Map();
+      for (const q of data.quizzes.filter((x) => x.kind === 'prasang' && (!part || x.section === part.id))) {
+        for (const x of q.questions) byId.set(x.id, x);
+      }
+      if (!byId.size) return null;
+      return {
+        id: 'practice-prasang-mix',
+        kind: 'prasang',
+        title: part ? `${part.name} — ${t('prasangMixTitle')}` : t('prasangMixTitle'),
+        back: '#/home/prasang',
+        questions: shuffle([...byId.values()]).slice(0, 25),
+      };
+    }
     if (route.page === 'title-mix') {
       // Mixed title quiz: 20 random title questions across every section (only
       // from title quizzes that are switched on); unscored like practice.
@@ -270,7 +287,7 @@ export default function App() {
     content = <Sankali data={data} themeId={route.arg} />;
   } else if (route.page === 'subjects') {
     content = <Subjects data={data} subjectId={route.arg} />;
-  } else if (['practice', 'subject-quiz', 'title-mix'].includes(route.page)) {
+  } else if (['practice', 'subject-quiz', 'title-mix', 'prasang-mix'].includes(route.page)) {
     content = practiceQuiz ? (
       <Quiz
         key={`${lang}-${practiceQuiz.id}-${practiceKey}`}
