@@ -29,8 +29,17 @@ const writeHistory = (list) => {
 const LIMITS = [10, 20, 30];
 const SIZES = [5, 10, 15, 20, 'all'];
 
-export default function LiveHost({ quizzes }) {
+export default function LiveHost({ quizzes: base }) {
   const { t, num, lang } = useLang();
+  // Plus one pool with every Adhiveshan prasang question: each game takes a random
+  // selection of the chosen size from it (a live "random mix quiz")
+  const quizzes = useMemo(() => {
+    const byId = new Map();
+    for (const q of base) if (q.kind === 'prasang') for (const x of q.questions) byId.set(x.id, x);
+    return byId.size
+      ? [...base, { id: 'prasang-mix-all', kind: 'prasang', title: t('prasangMixTitle'), questions: [...byId.values()] }]
+      : base;
+  }, [base, t]);
   const [code, setCode] = useState(() => {
     try {
       return sessionStorage.getItem(HOST_KEY) || '';
