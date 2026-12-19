@@ -21,6 +21,7 @@ export default function Home({ data, mode: requested = 'quiz' }) {
     { id: 'custom', href: '#/home/custom', label: 'customQuizTab', sub: 'heroSubCustom' },
     { id: 'ramayan', href: '#/home/ramayan', label: 'ramayanTab', sub: 'heroSubRamayan' },
     { id: 'mahabharat', href: '#/home/mahabharat', label: 'mahabharatTab', sub: 'heroSubMahabharat' },
+    { id: 'prasang', href: '#/home/prasang', label: 'prasangTab', sub: 'heroSubPrasang' },
   ];
   // Tabs with no visible quizzes (all switched off on the admin page) are hidden; if the
   // requested tab is one of them, the first tab that has quizzes opens instead
@@ -50,7 +51,7 @@ export default function Home({ data, mode: requested = 'quiz' }) {
         <p className="hero-sub">{t(current.sub, { n: data.vachanamruts.length })}</p>
         <div className="stats">
           {epic ? (
-            <div><strong>{num(epic.parts.length)}</strong><span>{t(mode === 'ramayan' ? 'statKanda' : 'statParva')}</span></div>
+            <div><strong>{num(epic.parts.length)}</strong><span>{t({ ramayan: 'statKanda', prasang: 'statCategory' }[mode] || 'statParva')}</span></div>
           ) : (
             <div><strong>{num(data.vachanamruts.length)}</strong><span>{t('statVach')}</span></div>
           )}
@@ -143,13 +144,15 @@ export default function Home({ data, mode: requested = 'quiz' }) {
                 {sc && <span className={`badge ${sc.best >= 80 ? 'good' : sc.best >= 50 ? 'ok' : 'low'}`}>{num(sc.best)}%</span>}
               </div>
               <h3>{isSubject ? q.title : q.title.split('—')[1]?.trim() || q.title}</h3>
-              <p className="card-meta">{epic ? t('cardMetaEpic', { q: q.questions.length }) : t('cardMeta', { q: q.questions.length, v: q.covers.length })}</p>
+              <p className="card-meta">{epic || (q.kind === 'custom' && !q.covers.length) ? t('cardMetaEpic', { q: q.questions.length }) : t('cardMeta', { q: q.questions.length, v: q.covers.length })}</p>
               <p className="card-range">
                 {epic
                   ? epic.name
                   : q.section || isSubject
                   ? `${refByNo[q.covers[0]]} … ${refByNo[q.covers[q.covers.length - 1]]}`
-                  : q.kind === 'custom' ? t('customCovers', { n: num(q.covers.length) }) : t('mixRange')}
+                  : q.kind === 'custom'
+                  ? [q.covers.length ? t('customCovers', { n: num(q.covers.length) }) : '', q.prasangs?.length ? t('customCoversPrasang', { n: num(q.prasangs.length) }) : ''].filter(Boolean).join(' · ')
+                  : t('mixRange')}
               </p>
               <span className="card-cta">{sc ? t('playAgainCta') : t('startCta')}</span>
             </a>

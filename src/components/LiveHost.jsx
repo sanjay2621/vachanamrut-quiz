@@ -158,7 +158,7 @@ export default function LiveHost({ quizzes }) {
           state: 'lobby',
           index: -1,
           createdAt: ctx.serverTime(),
-          questions: picked.map((q) => ({ q: q.question, options: q.options, ref: q.ref || '' })),
+          questions: picked.map((q) => ({ q: q.question, options: q.options, ref: q.type === 'prasang' ? `${t('prasangTab')} ${q.ref} — ${q.title}` : q.ref || '' })),
         },
         secret: { answers: picked.map((q) => q.answer) },
       });

@@ -117,10 +117,20 @@ export default function App() {
     let cancelled = false;
     setData(null);
     setError(null);
+    // Adhiveshan prasang quizzes are Gujarati only and live in their own file
+    const extra = lang === 'gu'
+      ? fetch('/data/adhiveshan-quiz.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      : Promise.resolve(null);
     fetch(DATA_URL[lang])
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
+      })
+      .then(async (d) => {
+        const x = await extra;
+        return x?.quizzes?.length
+          ? { ...d, quizzes: [...d.quizzes, ...x.quizzes], epics: { ...d.epics, prasang: x.epic } }
+          : d;
       })
       .then((d) => !cancelled && setData(d))
       .catch((e) => !cancelled && setError(e.message));
@@ -175,7 +185,7 @@ export default function App() {
       if (!subject) return null;
       const inSubject = new Set(subject.vachnos);
       const pool = data.quizzes
-        .filter((q) => !['titles', 'subject', 'custom', 'ramayan', 'mahabharat'].includes(q.kind))
+        .filter((q) => !['titles', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang'].includes(q.kind))
         .flatMap((q) => q.questions)
         .filter((q) => inSubject.has(q.vachno) && !['date', 'asker'].includes(q.type));
       if (!pool.length) return null;
@@ -204,7 +214,7 @@ export default function App() {
     if (route.page !== 'practice') return null;
     const sec = data.sections.find((s) => s.id === route.arg);
     const pool = data.quizzes
-      .filter((q) => !['titles', 'subject', 'custom', 'ramayan', 'mahabharat'].includes(q.kind) && (!sec || q.section === sec.id))
+      .filter((q) => !['titles', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang'].includes(q.kind) && (!sec || q.section === sec.id))
       .flatMap((q) => q.questions);
     if (!pool.length) return null;
     return {
@@ -274,7 +284,7 @@ export default function App() {
   } else if (route.page === 'titles') {
     content = <TitleIndex data={data} />;
   } else {
-    content = <Home key={lang} data={data} mode={['titles', 'topics', 'study', 'subject', 'custom', 'ramayan', 'mahabharat'].includes(route.arg) ? route.arg : 'quiz'} />;
+    content = <Home key={lang} data={data} mode={['titles', 'topics', 'study', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang'].includes(route.arg) ? route.arg : 'quiz'} />;
   }
 
   return (

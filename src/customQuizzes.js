@@ -1,6 +1,6 @@
 // Admin-made custom quizzes. Built on the admin page from any Vachanamrut (all
 // questions, hidden quizzes included) and saved in public/data/quiz-config.json as
-//   custom: [{ id: 'custom-…', title, titleEn?, nos: [vachno…], questions: [questionId…], created }]
+//   custom: [{ id: 'custom-…', title, titleEn?, nos: [vachno…], prasangs?: [prasang no…], questions: [questionId…], created }]
 // Question ids are shared by both languages, so one saved quiz works in gu and en;
 // questions that exist in only one language (e.g. content questions) are skipped in
 // the other. Visibility uses the same `disabled` list as every other quiz.
@@ -14,12 +14,19 @@ export const shuffle = (arr) => {
   return a;
 };
 
-// Questions about the given Vachanamrut from the given quiz kinds, one per question id
-export function customPool(quizzes, nos, kinds) {
+// Questions about the given Vachanamrut from the given quiz kinds, plus the questions of
+// the given Adhiveshan prasangs (kind 'prasang'), one per question id
+export function customPool(quizzes, nos, kinds, prasangs = []) {
   const pick = new Set(nos);
+  const pPick = new Set(prasangs);
   const byId = new Map();
   for (const q of quizzes) {
-    if (q.kind === 'custom' || !kinds.includes(q.kind || 'quiz')) continue;
+    if (q.kind === 'custom') continue;
+    if (q.kind === 'prasang') {
+      for (const x of q.questions) if (pPick.has(x.n)) byId.set(x.id, x);
+      continue;
+    }
+    if (!kinds.includes(q.kind || 'quiz')) continue;
     for (const x of q.questions) if (pick.has(x.vachno)) byId.set(x.id, x);
   }
   return [...byId.values()];
@@ -30,8 +37,9 @@ export function customPool(quizzes, nos, kinds) {
 export function pickQuestions(pool, count) {
   const byNo = new Map();
   for (const q of shuffle(pool)) {
-    if (!byNo.has(q.vachno)) byNo.set(q.vachno, []);
-    byNo.get(q.vachno).push(q);
+    const key = q.vachno ?? `p${q.n}`;
+    if (!byNo.has(key)) byNo.set(key, []);
+    byNo.get(key).push(q);
   }
   const queues = shuffle([...byNo.values()]);
   const limit = count === 'all' ? pool.length : Math.min(count, pool.length);
@@ -55,7 +63,8 @@ export function buildCustomQuizzes(quizzes, customs, lang) {
         id: `${lang === 'en' ? 'en-' : ''}${c.id}`,
         kind: 'custom',
         title: (lang === 'en' && c.titleEn) || c.title,
-        covers: [...new Set(questions.map((q) => q.vachno))],
+        covers: [...new Set(questions.map((q) => q.vachno).filter((v) => v != null))],
+        ...(c.prasangs?.length ? { prasangs: c.prasangs } : {}),
         questions,
       };
     })

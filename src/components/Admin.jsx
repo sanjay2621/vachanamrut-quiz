@@ -94,6 +94,7 @@ const KINDS = [
   { id: 'custom', label: 'customQuizTab' },
   { id: 'ramayan', label: 'ramayanTab' },
   { id: 'mahabharat', label: 'mahabharatTab' },
+  { id: 'prasang', label: 'prasangTab' },
 ];
 
 export function Gate({ onUnlock, title }) {
@@ -177,7 +178,7 @@ export default function Admin({ data, config, onSaved, tab }) {
 
   const quizzes = useMemo(() => [...data.quizzes, ...buildCustomQuizzes(data.quizzes, customs, lang)], [data, customs, lang]);
   const groups = useMemo(() => {
-    const secName = Object.fromEntries(data.sections.map((s) => [s.id, s.name]));
+    const secName = Object.fromEntries([...data.sections, ...(data.epics?.prasang?.parts || [])].map((s) => [s.id, s.name]));
     const subjName = Object.fromEntries((data.subjects || []).map((s) => [s.id, s.name]));
     return KINDS.map((k) => {
       const qs = quizzes.filter((q) => (q.kind || 'quiz') === k.id);
