@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.js';
+import PickBox from './PickBox.jsx';
 import PraptiGuide from './PraptiGuide.jsx';
 import PraptiVideos from './PraptiVideos.jsx';
 import PraptiQuotes from './PraptiQuotes.jsx';
@@ -168,6 +169,14 @@ function Daily({ prapti, date }) {
         {day.prasangs.map((p, i) => (
           <li key={i} className="prasang">
             <h3>{p.title}</h3>
+            <PickBox
+              pick={{
+                key: `prapti-${fromOf(day)}-${i}`,
+                source: `${t('praptiKicker')}: ${day.title}, ${rangeLabel(day, true)}`,
+                title: p.title,
+                text: [p.text, p.lesson].filter(Boolean).join('\n'),
+              }}
+            />
             <p>{p.text}</p>
             {p.lesson && <p className="prasang-lesson">{p.lesson}</p>}
           </li>

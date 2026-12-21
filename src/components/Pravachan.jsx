@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { norm, Highlight, snippet, searchTerms } from '../textSearch.jsx';
 import { useLang } from '../i18n.js';
 import PickBox from './PickBox.jsx';
@@ -106,10 +106,19 @@ export default function Pravachan({ id, itemKey }) {
               if (it.type === 'quote')
                 return (
                   <blockquote key={key} id={`pv-${key}`} className="pv-quote">
+                    <PickBox pick={{ key: `pv-${current.id}-${key}`, source: `${t('pickFromPravachan')}: ${current.title}`, title: s.heading || current.title, text: it.text }} />
                     {paragraphs(it.text).map((x, i) => <p key={i}>{x}</p>)}
                   </blockquote>
                 );
-              return <p key={key} id={`pv-${key}`} className="pv-p">{it.text}</p>;
+              // Longer paragraphs often hold a prasang too, so they can be picked as well
+              return (
+                <Fragment key={key}>
+                  {it.text.length > 200 && (
+                    <PickBox pick={{ key: `pv-${current.id}-${key}`, source: `${t('pickFromPravachan')}: ${current.title}`, title: s.heading || current.title, text: it.text }} />
+                  )}
+                  <p id={`pv-${key}`} className="pv-p">{it.text}</p>
+                </Fragment>
+              );
             })}
           </section>
         ))}

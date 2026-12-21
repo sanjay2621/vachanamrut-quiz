@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
+import PickBox from './PickBox.jsx';
 
 // Sub-tabs of Prapti no Vichar that list quotes in sections: #/prapti/krutarth (prapti-krutarth.json, by guru)
 // and #/prapti/harililamrut (prapti-harililamrut.json, by theme).
@@ -23,13 +24,21 @@ export default function PraptiQuotes({ file }) {
 
   return (
     <>
-      {data.sections.map((s) => (
+      {data.sections.map((s, si) => (
     <section key={s.title} className="prasang prapti-block">
       <h2 className="prapti-h">{s.title}</h2>
       {s.items.map((it, i) => {
         const o = typeof it === 'string' ? { text: it } : it;
         return (
           <blockquote key={i} className="prapti-quote">
+            <PickBox
+              pick={{
+                key: `${file}-${si}-${i}`,
+                source: [`${t('praptiTabKrutarth')}: ${s.title}`, o.ref].filter(Boolean).join(', '),
+                title: s.title,
+                text: [o.sa, o.text].filter(Boolean).join('\n'),
+              }}
+            />
             {o.sa && <p className="prapti-sa">{o.sa}</p>}
             <p>{o.text}</p>
             {o.ref && <p className="prapti-source">{o.ref}</p>}

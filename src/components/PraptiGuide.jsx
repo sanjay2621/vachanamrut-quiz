@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
+import PickBox from './PickBox.jsx';
 
 // #/prapti/guide: the "પ્રાપ્તિનો વિચાર" booklet (public/data/prapti-guide.json). Its charts
 // are nested lists ({ t, c: [children] }). Gujarati in both languages.
@@ -45,6 +46,14 @@ export default function PraptiGuide() {
           <section key={i} className="prasang prapti-block">
             <h2 className="prapti-h">{b.title}</h2>
             {b.by && <p className="prapti-series">{b.by}</p>}
+            <PickBox
+              pick={{
+                key: `prapti-guide-${i}`,
+                source: [`${t('praptiTabGuide')}: ${b.title}`, b.ref].filter(Boolean).join(', '),
+                title: b.title,
+                text: [...(b.paras || []), ...(b.items || [])].join('\n'),
+              }}
+            />
             {b.paras?.map((x) => <p key={x}>{x}</p>)}
             {b.items && <ul className="vichar-list">{b.items.map((x) => <li key={x}>{x}</li>)}</ul>}
             {b.ref && <p className="prapti-source">{b.ref}</p>}
