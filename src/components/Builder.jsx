@@ -106,6 +106,13 @@ export default function Builder({ token }) {
         ? list.map((p) => (p === old ? entry : p)).filter((p) => p === entry || clean(p.title) !== clean(topic))
         : [...list, entry];
       await ghWrite(token, { pravachans: next }, sha, `Pravachan: ${old ? 'update' : 'add'} (${entry.title})`, PATH);
+      // Published: the next pravachan starts empty. This one stays on screen for printing
+      setPicks([]);
+      try {
+        localStorage.removeItem(DRAFT);
+      } catch {
+        /* ignore */
+      }
       setStatus({ kind: 'ok', msg: t('builderPublished') });
     } catch (e) {
       setStatus({ kind: 'err', msg: t('adminSaveFail', { e: e.message }) });

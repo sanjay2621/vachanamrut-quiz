@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { norm, Highlight, snippet, searchTerms } from '../textSearch.jsx';
 import { useLang } from '../i18n.js';
 import PickBox from './PickBox.jsx';
+import AdminTabs from './AdminTabs.jsx';
 import { isAdminUnlocked, isPravachanUnlocked } from '../storage.js';
 import { CODE_HASH, Gate } from './Admin.jsx';
 
@@ -151,13 +152,7 @@ export default function Pravachan({ id, itemKey }) {
 
   return (
     <div className="pv">
-      <nav className="chips admin-tabs" aria-label={t('adminTitle')}>
-        <a className="chip" href="#/enabledisablequizes">{t('adminTabToggle')}</a>
-        <a className="chip" href="#/enabledisablequizes/create">{t('adminTabCreate')}</a>
-        <a className="chip" href="#/enabledisablequizes/host">{t('adminTabLive')}</a>
-        <a className="chip" href="#/enabledisablequizes/suggestions">{t('adminTabSuggestions')}</a>
-        <a className="chip on" href="#/pravachan">{t('adminTabPravachan')}</a>
-      </nav>
+      <AdminTabs active="pravachan" />
       <h1>{t('pravachanTitle')}</h1>
       <input
         className="search pv-search"

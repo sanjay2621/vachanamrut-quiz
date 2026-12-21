@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n.js';
 import { getAdminToken, setAdminToken, isAdminUnlocked, setAdminUnlocked } from '../storage.js';
-import PravachanTab from './PravachanTab.jsx';
+import AdminTabs from './AdminTabs.jsx';
 import Custom from './Custom.jsx';
 import LiveHost from './LiveHost.jsx';
 import Suggestions from './Suggestions.jsx';
@@ -285,16 +285,7 @@ export default function Admin({ data, config, onSaved, tab }) {
 
   return (
     <div className="admin">
-      <nav className="chips admin-tabs" aria-label={t('adminTitle')}>
-        <a className={!tab ? 'chip on' : 'chip'} href="#/enabledisablequizes">{t('adminTabToggle')}</a>
-        <a className={tab === 'create' ? 'chip on' : 'chip'} href="#/enabledisablequizes/create">{t('adminTabCreate')}</a>
-        <a className={tab === 'host' ? 'chip on' : 'chip'} href="#/enabledisablequizes/host">{t('adminTabLive')}</a>
-        <a className={tab === 'suggestions' ? 'chip on' : 'chip'} href="#/enabledisablequizes/suggestions">{t('adminTabSuggestions')}</a>
-        <a className={tab === 'prashna' ? 'chip on' : 'chip'} href="#/enabledisablequizes/prashna">{t('adminTabPrashna')}</a>
-        <a className={tab === 'add-prasang' ? 'chip on' : 'chip'} href="#/enabledisablequizes/add-prasang">{t('adminTabPrasang')}</a>
-        <a className={tab === 'builder' ? 'chip on' : 'chip'} href="#/enabledisablequizes/builder">{t('adminTabBuilder')}</a>
-        <PravachanTab />
-      </nav>
+      <AdminTabs active={tab || ''} />
       <h1>{tab === 'builder' ? t('adminTabBuilder') : tab === 'create' ? t('customTitle') : tab === 'host' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : tab === 'add-prasang' ? t('prasangAdminTitle') : t('adminTitle')}</h1>
       <p className="admin-note">{tab === 'builder' ? t('builderIntro') : tab === 'create' ? t('customIntro') : tab === 'host' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : tab === 'add-prasang' ? t('prasangIntro') : t('adminIntro')}</p>
 
