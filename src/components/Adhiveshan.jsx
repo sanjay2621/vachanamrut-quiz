@@ -7,6 +7,8 @@ import { norm, Highlight, snippet, searchTerms, matchesAll } from '../textSearch
 // North America Adhiveshan 2025, copied from anirdesh.com by `npm run build-adhiveshan`
 // into public/data/adhiveshan.json (gu) and adhiveshan.en.json (en):
 // { categories: [{ name, nos }], prasangs: [{ n, cat, title, paras }] }.
+import PickBox from './PickBox.jsx';
+
 const DATA_URL = { gu: '/data/adhiveshan.json', en: '/data/adhiveshan.en.json' };
 
 export default function Adhiveshan({ n }) {
@@ -45,6 +47,7 @@ export default function Adhiveshan({ n }) {
         <a className="pv-back" href="#/adhiveshan">← {t('adhAll')}</a>
         <p className="pv-kicker">{t('adhNumber', { n: num(current.n) })} · {data.categories[current.cat]?.name}</p>
         <h1>{current.title}</h1>
+        <PickBox pick={{ key: `adh-${lang}-${current.n}`, source: `${t('prasangTab')} ${num(current.n)}`, title: current.title, text: current.paras.join('\n') }} />
         {current.paras.map((x, i) => (
           <p key={i} className="pv-p">{x}</p>
         ))}

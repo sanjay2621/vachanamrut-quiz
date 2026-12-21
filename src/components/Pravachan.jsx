@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { norm, Highlight, snippet, searchTerms } from '../textSearch.jsx';
 import { useLang } from '../i18n.js';
+import PickBox from './PickBox.jsx';
 import { isAdminUnlocked, isPravachanUnlocked } from '../storage.js';
 import { CODE_HASH, Gate } from './Admin.jsx';
 
@@ -35,10 +36,14 @@ export default function Pravachan({ id, itemKey }) {
 
   useEffect(() => {
     if (!unlocked) return;
-    fetch('/data/pravachan.json', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : { pravachans: [] }))
-      .then(setLib)
-      .catch(() => setLib({ pravachans: [] }));
+    // The hand-added library plus the pravachans published from the builder
+    const get = (name) =>
+      fetch(`/data/${name}.json`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : { pravachans: [] }))
+        .catch(() => ({ pravachans: [] }));
+    Promise.all([get('pravachan'), get('pravachan-made')]).then(([a, b]) =>
+      setLib({ pravachans: [...(a.pravachans || []), ...(b.pravachans || [])] })
+    );
   }, [unlocked]);
 
   const all = useMemo(() => (lib ? flatten(lib.pravachans) : []), [lib]);
@@ -87,6 +92,7 @@ export default function Pravachan({ id, itemKey }) {
                 return (
                   <div key={key} id={`pv-${key}`} className="pv-prasang">
                     <h3>{it.title}</h3>
+                    <PickBox pick={{ key: `pv-${current.id}-${key}`, source: current.title, title: it.title || current.title, text: it.text }} />
                     {paragraphs(it.text).map((x, i) => <p key={i}>{x}</p>)}
                   </div>
                 );

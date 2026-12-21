@@ -7,6 +7,7 @@ import LiveHost from './LiveHost.jsx';
 import Suggestions from './Suggestions.jsx';
 import Prashna from './Prashna.jsx';
 import PrasangAdmin from './PrasangAdmin.jsx';
+import Builder from './Builder.jsx';
 import { buildCustomQuizzes } from '../customQuizzes.js';
 
 // Hidden admin page (#/enabledisablequizes, not linked anywhere): switch quizzes on/off
@@ -291,10 +292,11 @@ export default function Admin({ data, config, onSaved, tab }) {
         <a className={tab === 'suggestions' ? 'chip on' : 'chip'} href="#/enabledisablequizes/suggestions">{t('adminTabSuggestions')}</a>
         <a className={tab === 'prashna' ? 'chip on' : 'chip'} href="#/enabledisablequizes/prashna">{t('adminTabPrashna')}</a>
         <a className={tab === 'prasang' ? 'chip on' : 'chip'} href="#/enabledisablequizes/prasang">{t('adminTabPrasang')}</a>
+        <a className={tab === 'builder' ? 'chip on' : 'chip'} href="#/enabledisablequizes/builder">{t('adminTabBuilder')}</a>
         <PravachanTab />
       </nav>
-      <h1>{tab === 'create' ? t('customTitle') : tab === 'live' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : tab === 'prasang' ? t('prasangAdminTitle') : t('adminTitle')}</h1>
-      <p className="admin-note">{tab === 'create' ? t('customIntro') : tab === 'live' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : tab === 'prasang' ? t('prasangIntro') : t('adminIntro')}</p>
+      <h1>{tab === 'builder' ? t('adminTabBuilder') : tab === 'create' ? t('customTitle') : tab === 'live' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : tab === 'prasang' ? t('prasangAdminTitle') : t('adminTitle')}</h1>
+      <p className="admin-note">{tab === 'builder' ? t('builderIntro') : tab === 'create' ? t('customIntro') : tab === 'live' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : tab === 'prasang' ? t('prasangIntro') : t('adminIntro')}</p>
 
       {tab !== 'prashna' && (
       <section className="admin-token">
@@ -330,7 +332,9 @@ export default function Admin({ data, config, onSaved, tab }) {
       </section>
       )}
 
-      {tab === 'prashna' ? (
+      {tab === 'builder' ? (
+        <Builder token={token} />
+      ) : tab === 'prashna' ? (
         <Prashna data={data} />
       ) : tab === 'prasang' ? (
         <PrasangAdmin token={token} />

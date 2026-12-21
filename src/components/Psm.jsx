@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLang } from '../i18n.js';
 import { norm, Highlight, snippet, searchTerms, matchesAll } from '../textSearch.jsx';
+import PickBox from './PickBox.jsx';
 
 // PSM જીવનચરિત્ર (#/psm, #/psm/<part>-<n>, #/psm/topic/<topicId>, #/psm/touching): the prasangs of
 // "બ્રહ્મસ્વરૂપ શ્રી પ્રમુખસ્વામી મહારાજ" (one book per part), OCRed and proofread from the PDF.
@@ -127,6 +128,16 @@ export default function Psm({ arg, arg2 }) {
           {current.touching ? <span className="psm-heart" title={t('psmTouching')}> ♥ {t('psmTouching')}</span> : null}
         </p>
         <h1>{current.title}</h1>
+        {paras && (
+          <PickBox
+            pick={{
+              key: `psm-${current.id}`,
+              source: `${partName(partOf(current.part))}, ${t('psmPage', { n: num(current.page) })}`,
+              title: current.title,
+              text: paras.map((x) => (x.startsWith('> ') ? x.slice(2).split(LS).join('\n') : x.replace(/^§ /, '').split(LS).join(' '))).join('\n'),
+            }}
+          />
+        )}
         <div className="chips psm-tags">
           {current.topics.map((tp) => (
             <a key={tp} className="chip" href={`#/psm/topic/${tp}`}>{topicName(tp)}</a>

@@ -15,6 +15,7 @@ import Psm from './components/Psm.jsx';
 import Saar from './components/Saar.jsx';
 import { buildCustomQuizzes } from './customQuizzes.js';
 import { isAdminUnlocked } from './storage.js';
+import { PickBar } from './components/PickBox.jsx';
 import { CODE_HASH } from './components/Admin.jsx';
 import { getTheme, setTheme, getLang, setLang } from './storage.js';
 import { LangContext, makeT } from './i18n.js';
@@ -352,6 +353,7 @@ export default function App() {
           </nav>
         </header>
         <main className="container">{content}</main>
+        <PickBar page={route.page} arg={route.arg} />
         <footer className="footer">
           {t('footerSource')}{' '}
           <a href="https://www.anirdesh.com/vachanamrut/" target="_blank" rel="noreferrer">
