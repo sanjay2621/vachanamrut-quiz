@@ -86,15 +86,26 @@ export default function Builder({ token }) {
     setStatus({ kind: 'busy', msg: t('adminSaving') });
     try {
       const { sha, config } = await ghRead(token, PATH, EMPTY);
+      // Publishing the same subject again replaces that pravachan instead of adding a copy
+      const clean = (x) => x.trim().replace(/\s+/g, ' ');
+      const list = config.pravachans || [];
+      const old = list.find((p) => clean(p.title) === clean(topic));
+      if (old && !window.confirm(t('builderOverwrite'))) {
+        setStatus(null);
+        return;
+      }
       const entry = {
-        id: `made-${Date.now().toString(36)}`,
+        id: old?.id || `made-${Date.now().toString(36)}`,
         subject: topic.trim(),
         title: topic.trim(),
         kind: 'પ્રસંગો પરથી તૈયાર કરેલું પ્રવચન',
         date: new Date().toISOString().slice(0, 10),
         sections: sections.filter((s) => s.items.length),
       };
-      await ghWrite(token, { pravachans: [...(config.pravachans || []), entry] }, sha, `Pravachan: add (${entry.title})`, PATH);
+      const next = old
+        ? list.map((p) => (p === old ? entry : p)).filter((p) => p === entry || clean(p.title) !== clean(topic))
+        : [...list, entry];
+      await ghWrite(token, { pravachans: next }, sha, `Pravachan: ${old ? 'update' : 'add'} (${entry.title})`, PATH);
       setStatus({ kind: 'ok', msg: t('builderPublished') });
     } catch (e) {
       setStatus({ kind: 'err', msg: t('adminSaveFail', { e: e.message }) });

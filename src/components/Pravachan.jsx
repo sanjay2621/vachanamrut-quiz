@@ -178,26 +178,22 @@ export default function Pravachan({ id, itemKey }) {
           {prasangList.map((r) => <ResultRow key={`${r.p.id}-${r.key}`} r={r} />)}
         </section>
       ) : (
-        subjects
-          .filter((s) => subject === 'all' || s === subject)
-          .map((s) => (
-            <section key={s} className="pv-subject">
-              <h2>{s}</h2>
-              <div className="grid">
-                {pravachans
-                  .filter((p) => p.subject === s)
-                  .map((p) => (
-                    <a key={p.id} className="card" href={`#/pravachan/${p.id}`}>
-                      <div className="card-top"><span className="card-sec">{p.kind}</span></div>
-                      <h3>{p.title}</h3>
-                      {p.subtitle && <p className="card-meta">{p.subtitle}</p>}
-                      <p className="card-range">{t('pravachanPrasangs', { n: num(prasangCount(p)) })}{p.date ? ` · ${p.date}` : ''}</p>
-                      <span className="card-cta">{t('pravachanRead')}</span>
-                    </a>
-                  ))}
-              </div>
-            </section>
-          ))
+        // One grid for all cards, so they sit side by side as the screen allows
+        <div className="grid pv-grid">
+          {subjects
+            .filter((s) => subject === 'all' || s === subject)
+            .flatMap((s) => pravachans.filter((p) => p.subject === s))
+            .map((p) => (
+              <a key={p.id} className="card" href={`#/pravachan/${p.id}`}>
+                <div className="card-top"><span className="card-sec">{p.kind}</span></div>
+                <h3>{p.title}</h3>
+                {p.subject !== p.title && <p className="card-meta">{p.subject}</p>}
+                {p.subtitle && <p className="card-meta">{p.subtitle}</p>}
+                <p className="card-range">{t('pravachanPrasangs', { n: num(prasangCount(p)) })}{p.date ? ` · ${p.date}` : ''}</p>
+                <span className="card-cta">{t('pravachanRead')}</span>
+              </a>
+            ))}
+        </div>
       )}
     </div>
   );

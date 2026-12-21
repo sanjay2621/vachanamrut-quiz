@@ -450,6 +450,7 @@ img { -webkit-user-drag: none; }
 .pv .flash { background: var(--ok-bg); }
 .pv-source { color: var(--muted); font-size: .9rem; margin-top: 24px; }
 .pv-subject h2 { font-size: 1.2rem; margin: 22px 0 10px; color: var(--primary); }
+.pv-grid { margin-top: 18px; }
 .pv-results { display: flex; flex-direction: column; gap: 10px; }
 .pv-result { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text); }
 .pv-result:hover { border-color: var(--primary); }
