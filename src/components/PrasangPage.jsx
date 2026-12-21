@@ -61,7 +61,7 @@ export default function PrasangPage() {
               <h2>{g.s}</h2>
               {g.items.map((p) => (
                 <article key={p.id} className="pv-prasang">
-                  <PickBox pick={{ key: `own-${p.id}`, source: t('prasangTitle'), title: `${g.s} — ${p.text.slice(0, 40)}…`, text: p.text }} />
+                  <PickBox pick={{ key: `own-${p.id}`, source: `${t('prasangTitle')}: ${g.s}`, title: `${g.s} — ${p.text.slice(0, 40)}…`, text: p.text }} />
                   {p.text.split(/\n\s*\n/).map((x, i) => (
                     <p key={i} className="prasang-para"><Highlight text={x} terms={terms} /></p>
                   ))}

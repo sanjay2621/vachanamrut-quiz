@@ -92,7 +92,7 @@ export default function Pravachan({ id, itemKey }) {
                 return (
                   <div key={key} id={`pv-${key}`} className="pv-prasang">
                     <h3>{it.title}</h3>
-                    <PickBox pick={{ key: `pv-${current.id}-${key}`, source: current.title, title: it.title || current.title, text: it.text }} />
+                    <PickBox pick={{ key: `pv-${current.id}-${key}`, source: `${t('pickFromPravachan')}: ${current.title}${current.subtitle ? ` (${current.subtitle})` : ''}`, title: it.title || current.title, text: it.text }} />
                     {paragraphs(it.text).map((x, i) => <p key={i}>{x}</p>)}
                   </div>
                 );

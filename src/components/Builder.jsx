@@ -78,7 +78,7 @@ export default function Builder({ token }) {
       else {
         if (!sections.length) sections.push({ heading: '', items: [] });
         const items = sections[sections.length - 1].items;
-        if (b.type === 'prasang') items.push({ type: 'prasang', title: b.title, text: b.text });
+        if (b.type === 'prasang') items.push({ type: 'prasang', title: b.title, text: b.source ? `${b.text}\n— સંદર્ભ: ${b.source}` : b.text });
         else if (b.type === 'ref') items.push({ type: 'quote', text: `${b.text}${b.meaning ? `\n${b.meaning}` : ''}\n— ${b.ref}` });
         else if (b.text.trim()) items.push({ type: 'p', text: b.text.trim() });
       }
@@ -169,6 +169,7 @@ export default function Builder({ token }) {
                 <div className="pv-prasang">
                   <h3>{b.title}</h3>
                   {b.text.split('\n').map((x, k) => <p key={k}>{x}</p>)}
+                  {b.source && <cite>— સંદર્ભ: {b.source}</cite>}
                 </div>
               )}
               {b.type === 'ref' && (

@@ -704,6 +704,7 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .builder-bar { display: flex; justify-content: flex-end; margin-bottom: 4px; }
 .builder-tools { display: inline-flex; gap: 4px; flex: none; }
 .builder-pre { white-space: pre-line; }
+.builder-doc .pv-prasang cite { display: block; text-align: right; margin-top: 8px; font-size: .9rem; color: var(--muted, inherit); }
 .print-only { display: none; }
 @media print {
   /* Printing a built pravachan: nothing but the pravachan itself */
