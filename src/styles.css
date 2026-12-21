@@ -712,4 +712,11 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
   body:has(.builder-doc), body:has(.builder-doc) :has(.builder-doc) { margin: 0; padding: 0; max-width: none; min-height: 0; background: #fff; }
   .builder-doc, .builder-doc * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
   .builder-doc .print-only { display: block; }
+  .builder-doc h1 { text-align: center; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid #000; }
+  .builder-doc h2 { margin: 20px 0 10px; break-after: avoid; }
+  .builder-doc h3 { margin: 0 0 8px; break-after: avoid; }
+  .builder-doc p { text-align: justify; line-height: 1.8; margin: 0 0 10px; orphans: 2; widows: 2; }
+  .builder-doc .pv-quote, .builder-doc .pv-prasang { margin: 0 0 14px; padding: 2px 0 2px 14px; border: 0; border-left: 3px solid #999; border-radius: 0; }
+  .builder-doc cite { display: block; text-align: right; }
 }
+@page { size: A4; margin: 16mm 18mm; }
