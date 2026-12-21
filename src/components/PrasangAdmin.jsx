@@ -4,7 +4,7 @@ import { getGeminiKey, setGeminiKey } from '../storage.js';
 import { readPhoto } from '../ocr.js';
 import { ghRead, ghWrite } from './Admin.jsx';
 
-// Admin tab #/enabledisablequizes/prasang: photo(s) of a printed prasang + its subject.
+// Admin tab #/enabledisablequizes/add-prasang: photo(s) of a printed prasang + its subject.
 // The text is read from the photo, checked against it here, and only the text is
 // published to public/data/prasang.json ({ prasangs: [{ id, subject, text, added }] }).
 const PATH = 'public/data/prasang.json';

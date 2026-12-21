@@ -32,10 +32,25 @@ import { LangContext, makeT } from './i18n.js';
 //              #/prasang   (પ્રસંગ page: prasangs added from photos on the admin page)
 //              #/saar   (વચનામૃત સાર section: subjects of each Vachanamrut with short answers)
 //              #/psm[/<part>-<n> | /topic/<topicId> | /touching]   (PSM જીવનચરિત્ર section: prasangs by topic)
+const ADMIN = 'enabledisablequizes';
+const ADMIN_TABS = ['create', 'host', 'suggestions', 'prashna', 'add-prasang', 'builder'];
+
+// While the admin is unlocked, show the admin prefix on every page's address. replaceState
+// fires no hashchange and adds no history entry, so links and Back work as before.
+function keepAdminUrl() {
+  const { hash } = window.location;
+  if (!isAdminUnlocked(CODE_HASH) || hash.startsWith(`#/${ADMIN}`)) return;
+  const path = hash.replace(/^#\/?/, '') || (hash === '' ? 'prapti' : 'home');
+  window.history.replaceState(window.history.state, '', `#/${ADMIN}/${path}`);
+}
+
 function parseHash() {
   // No hash at all (site opened at its root) lands on પ્રાપ્તિનો વિચાર; explicit #/ is the quiz home
   if (window.location.hash.replace(/^#/, '') === '') return { page: 'prapti', arg: null, arg2: null };
-  const parts = window.location.hash.replace(/^#\/?/, '').split('/');
+  let parts = window.location.hash.replace(/^#\/?/, '').split('/');
+  // In an admin session every page sits under #/enabledisablequizes/<page>; only the names
+  // in ADMIN_TABS are admin tabs, anything else there is the site page itself
+  if (parts[0] === ADMIN && parts[1] && !ADMIN_TABS.includes(parts[1])) parts = parts.slice(1);
   return { page: parts[0] || 'home', arg: parts[1] || null, arg2: parts[2] || null };
 }
 
@@ -139,6 +154,10 @@ export default function App() {
       cancelled = true;
     };
   }, [lang, wantData]);
+
+  useEffect(() => {
+    keepAdminUrl();
+  }, [route]);
 
   useEffect(() => {
     let prev = parseHash();

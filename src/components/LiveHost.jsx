@@ -4,7 +4,7 @@ import { live, liveEnabled, pointsFor, ranking } from '../live/live.js';
 import { shuffle } from '../customQuizzes.js';
 import Podium from './Podium.jsx';
 
-// Host screen of a live game (admin page tab #/enabledisablequizes/live), meant for a big
+// Host screen of a live game (admin page tab #/enabledisablequizes/host), meant for a big
 // screen: pick a quiz → players join with the code on #/live → questions one at a time
 // with a countdown → reveal + leaderboard after each → podium. The host computes scores.
 const HOST_KEY = 'vachanamrut-quiz:live-host';
