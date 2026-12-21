@@ -706,6 +706,10 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .builder-pre { white-space: pre-line; }
 .print-only { display: none; }
 @media print {
-  header, footer, nav, .no-print, .pickbar, .builder ~ * { display: none !important; }
-  .print-only { display: block; }
+  /* Printing a built pravachan: nothing but the pravachan itself */
+  body:has(.builder-doc) :not(:has(.builder-doc)):not(.builder-doc):not(.builder-doc *),
+  .builder-doc .no-print { display: none !important; }
+  body:has(.builder-doc), body:has(.builder-doc) :has(.builder-doc) { margin: 0; padding: 0; max-width: none; min-height: 0; background: #fff; }
+  .builder-doc, .builder-doc * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
+  .builder-doc .print-only { display: block; }
 }
