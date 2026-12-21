@@ -13,6 +13,7 @@ import Videos from './components/Videos.jsx';
 import Sankali from './components/Sankali.jsx';
 import Psm from './components/Psm.jsx';
 import Saar from './components/Saar.jsx';
+import AdminTabs from './components/AdminTabs.jsx';
 import { buildCustomQuizzes } from './customQuizzes.js';
 import { isAdminUnlocked } from './storage.js';
 import { PickBar } from './components/PickBox.jsx';
@@ -371,7 +372,14 @@ export default function App() {
             </button>
           </nav>
         </header>
-        <main className="container">{content}</main>
+        <main className="container">
+          {/* In an admin session the admin tabs stay on top of every site page too
+              (the admin and library pages draw their own) */}
+          {isAdminUnlocked(CODE_HASH) && !['enabledisablequizes', 'pravachan', 'quiz', 'live'].includes(route.page) && (
+            <AdminTabs active={null} />
+          )}
+          {content}
+        </main>
         <PickBar page={route.page} arg={route.arg} />
         <footer className="footer">
           {t('footerSource')}{' '}
