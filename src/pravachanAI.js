@@ -48,7 +48,7 @@ function loadRefs() {
       if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
       return r.json();
     });
-  refsPromise ||= Promise.all(['vachanamrut', 'vato', 'shikshapatri', 'diksha', 'gita', 'yogigita'].map(get)).catch((e) => {
+  refsPromise ||= Promise.all(['vachanamrut', 'vato', 'shikshapatri', 'diksha', 'gita', 'yogigita', 'bhaktachintamani'].map(get)).catch((e) => {
     refsPromise = null;
     throw e;
   });
@@ -57,7 +57,7 @@ function loadRefs() {
 
 // Best-matching reference passages for the keywords, each copied exactly from the source
 export async function findRefs(words) {
-  const [vach, vato, shiksha, diksha, gita, yogi] = await loadRefs();
+  const [vach, vato, shiksha, diksha, gita, yogi, chinta] = await loadRefs();
   const terms = words.map(norm).filter((w) => w.length > 1);
   const score = (hay) => terms.reduce((a, w) => a + (hay.includes(w) ? 3 + Math.min(hay.split(w).length - 1, 3) : 0), 0);
   const top = (list, n) => list.filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, n);
@@ -77,6 +77,7 @@ export async function findRefs(words) {
   // Gita has no Gujarati meaning: matched by the English words, only its shlok is quoted
   const gitaHits = gita.map(([ref, text, english]) => ({ ref, text, hint: english, score: score(norm(english)) }));
   const yogiHits = yogi.map(([ref, text]) => ({ ref, text, score: score(norm(text)) }));
+  const chintaHits = chinta.map(([ref, text]) => ({ ref, text, score: score(norm(text)) }));
 
   return [
     ...top(sentences, 25).map((x, i) => ({ ...x, id: `v${i}` })),
@@ -85,6 +86,7 @@ export async function findRefs(words) {
     ...top(meant(diksha), 10).map((x, i) => ({ ...x, id: `d${i}` })),
     ...top(gitaHits, 10).map((x, i) => ({ ...x, id: `g${i}` })),
     ...top(yogiHits, 10).map((x, i) => ({ ...x, id: `y${i}` })),
+    ...top(chintaHits, 10).map((x, i) => ({ ...x, id: `b${i}` })),
   ];
 }
 
@@ -94,7 +96,7 @@ export async function keywords(key, topic) {
   const j = await askJson(
     key,
     `વિષય: "${topic}" (BAPS સ્વામિનારાયણ સત્સંગ પ્રવચન).
-વચનામૃત, સ્વામીની વાતો, શિક્ષાપત્રી, સત્સંગ દીક્ષા અને યોગી ગીતાના ગુજરાતી લખાણમાં આ વિષયના ફકરા શોધવા માટે ૬ થી ૧૨ શબ્દો આપો (વિષય, સમાનાર્થી, એ ગ્રંથોમાં વપરાતા શબ્દો; એક-એક શબ્દ, મૂળ રૂપ).
+વચનામૃત, સ્વામીની વાતો, શિક્ષાપત્રી, સત્સંગ દીક્ષા, યોગી ગીતા અને ભક્તચિંતામણિના ગુજરાતી લખાણમાં આ વિષયના ફકરા શોધવા માટે ૬ થી ૧૨ શબ્દો આપો (વિષય, સમાનાર્થી, એ ગ્રંથોમાં વપરાતા શબ્દો; એક-એક શબ્દ, મૂળ રૂપ).
 ભગવદ્ ગીતાના અંગ્રેજી અનુવાદમાં શોધવા માટે ૩ થી ૬ અંગ્રેજી શબ્દો પણ "english" માં આપો.
 JSON: {"words": ["…"], "english": ["…"]}`
   );

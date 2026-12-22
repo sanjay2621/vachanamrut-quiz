@@ -7,6 +7,7 @@
 //   public/data/refs/gita.json          [[ref, shlok, english]] Bhagavad Gita; shlok moved from
 //                                       Devanagari to Gujarati script, English only for searching
 //   public/data/refs/yogigita.json      [[ref, text]] Yogi Gita (anirdesh)
+//   public/data/refs/bhaktachintamani.json [[ref, text]] Bhaktachintamani, 4 verses a passage (anirdesh)
 // Gujarati only. Run `npm run fetch-text` first. Downloads are cached in scripts/.cache/.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -173,3 +174,42 @@ for (const [page, name] of [['hrudayni_vato', 'હૃદયની વાતો']
   yogi.push(...blocks.map((text) => [`યોગી ગીતા — ${name}`, text]));
 }
 write('yogigita.json', yogi);
+
+// Bhaktachintamani: 164 prakaran (anirdesh). Verses are numbered inside each prakaran; the
+// text is cut into passages of up to 4 numbered verses, named by prakaran, title and verse range
+const chintamani = [];
+for (let p = 1; p <= 164; p++) {
+  const html = await cached(`chintamani-${p}.html`, `https://www.anirdesh.com/chintamani/index.php?lang=gu&prakaran=${p}`);
+  const title = html.match(/<h1 class="prakaran-title-uni"[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+  const body = html.match(/<div class="prakaran-text-uni" id="text_gu_display">([\s\S]*?)<\/div>/)?.[1];
+  if (!title || !body) throw new Error(`chintamani ${p}: not understood`);
+  const name = decode(title).replace(/^પ્રકરણ\s*[^:]*:\s*/, '').trim();
+  let lines = [];
+  const flush = (from, to) => {
+    if (!lines.length) return;
+    chintamani.push([`ભક્તચિંતામણિ પ્રકરણ ${gu(p)}${name ? ` (${name})` : ''} — પદ ${gu(from)}${to > from ? `-${gu(to)}` : ''}`, lines.join('\n')]);
+    lines = [];
+  };
+  let first = null;
+  let last = null;
+  let count = 0;
+  for (const m of body.matchAll(/<p class="line_uni verse-line">([\s\S]*?)<\/p>/g)) {
+    const text = decode((m[1].match(/<span class="verse-text">([\s\S]*?)<\/span>/) || [])[1] || '');
+    if (!text) continue;
+    lines.push(text);
+    const no = m[1].match(/<span class="verse-number">\s*([^<\s]+)\s*<\/span>/)?.[1];
+    if (no) {
+      const n = Number(no.replace(/[૦-૯]/g, (d) => '૦૧૨૩૪૫૬૭૮૯'.indexOf(d)));
+      if (!Number.isFinite(n)) throw new Error(`chintamani ${p}: verse number ${no}`);
+      first ??= n;
+      last = n;
+      if (++count % 4 === 0) {
+        flush(first, last);
+        first = null;
+      }
+    }
+  }
+  if (lines.length) flush(first ?? last ?? 0, last ?? 0);
+  if (!count) throw new Error(`chintamani ${p}: no numbered verse`);
+}
+write('bhaktachintamani.json', chintamani);
