@@ -8,6 +8,7 @@ const TABS = [
   { id: 'suggestions', label: 'adminTabSuggestions' },
   { id: 'prashna', label: 'adminTabPrashna' },
   { id: 'add-prasang', label: 'adminTabPrasang' },
+  { id: 'shastra', label: 'adminTabShastra' },
 ];
 
 // Tab bar shared by the admin page and the pravachan library, so every tab is reachable

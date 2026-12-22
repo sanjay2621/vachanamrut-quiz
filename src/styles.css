@@ -725,3 +725,18 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
   .builder-doc cite { display: block; text-align: right; }
 }
 @page { size: A4; margin: 8mm; }
+
+/* Akshar-Purushottam reading page (admin): read only, no printing */
+.shastra-doc { margin-top: 14px; }
+.shastra-doc h2 { font-size: 1.1rem; margin: 18px 0 4px; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+.shastra-doc h3 { font-size: 1.2rem; margin: 22px 0 6px; }
+.shastra-doc p { margin: 3px 0 8px; line-height: 1.8; }
+.shastra-doc .n { font-size: .8rem; opacity: .6; margin: 6px 0 0; }
+.shastra-doc .sub, .shastra-doc .note { font-size: .9rem; opacity: .85; }
+.shastra-doc ol { columns: 2; font-size: .9rem; padding-left: 22px; }
+.shastra-doc ol span { opacity: .6; }
+.shastra-doc pre { font-family: inherit; font-size: 1.05rem; white-space: pre-wrap; margin: 4px 0; line-height: 1.8; }
+.shastra-doc b { color: var(--primary); }
+.shastra-doc .m i { font-style: normal; font-weight: 600; }
+@media (max-width: 600px) { .shastra-doc ol { columns: 1; } }
+@media print { .shastra { display: none !important; } }

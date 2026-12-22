@@ -34,7 +34,7 @@ import { LangContext, makeT } from './i18n.js';
 //              #/saar   (વચનામૃત સાર section: subjects of each Vachanamrut with short answers)
 //              #/psm[/<part>-<n> | /topic/<topicId> | /touching]   (PSM જીવનચરિત્ર section: prasangs by topic)
 const ADMIN = 'enabledisablequizes';
-const ADMIN_TABS = ['create', 'host', 'suggestions', 'prashna', 'add-prasang', 'builder'];
+const ADMIN_TABS = ['create', 'host', 'suggestions', 'prashna', 'add-prasang', 'builder', 'shastra'];
 
 // While the admin is unlocked, show the admin prefix on every page's address. replaceState
 // fires no hashchange and adds no history entry, so links and Back work as before.

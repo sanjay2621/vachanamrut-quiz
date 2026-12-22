@@ -3,6 +3,7 @@ import { useLang } from '../i18n.js';
 import { getAdminToken, setAdminToken, isAdminUnlocked, setAdminUnlocked, isPravachanUnlocked } from '../storage.js';
 import AdminTabs from './AdminTabs.jsx';
 import Custom from './Custom.jsx';
+import Shastra from './Shastra.jsx';
 import LiveHost from './LiveHost.jsx';
 import Suggestions from './Suggestions.jsx';
 import Prashna from './Prashna.jsx';
@@ -292,10 +293,10 @@ export default function Admin({ data, config, onSaved, tab }) {
   return (
     <div className="admin">
       <AdminTabs active={tab || ''} />
-      <h1>{tab === 'builder' ? t('adminTabBuilder') : tab === 'create' ? t('customTitle') : tab === 'host' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : tab === 'add-prasang' ? t('prasangAdminTitle') : t('adminTitle')}</h1>
-      <p className="admin-note">{tab === 'builder' ? t('builderIntro') : tab === 'create' ? t('customIntro') : tab === 'host' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : tab === 'add-prasang' ? t('prasangIntro') : t('adminIntro')}</p>
+      <h1>{tab === 'shastra' ? t('shastraTitle') : tab === 'builder' ? t('adminTabBuilder') : tab === 'create' ? t('customTitle') : tab === 'host' ? t('liveTitle') : tab === 'suggestions' ? t('sugTitle') : tab === 'prashna' ? t('prashnaTitle') : tab === 'add-prasang' ? t('prasangAdminTitle') : t('adminTitle')}</h1>
+      <p className="admin-note">{tab === 'shastra' ? t('shastraIntro') : tab === 'builder' ? t('builderIntro') : tab === 'create' ? t('customIntro') : tab === 'host' ? t('liveIntro') : tab === 'prashna' ? t('prashnaIntro') : tab === 'add-prasang' ? t('prasangIntro') : t('adminIntro')}</p>
 
-      {tab !== 'prashna' && (
+      {tab !== 'prashna' && tab !== 'shastra' && (
       <section className="admin-token">
         {token ? (
           <p>
@@ -329,7 +330,9 @@ export default function Admin({ data, config, onSaved, tab }) {
       </section>
       )}
 
-      {tab === 'builder' ? (
+      {tab === 'shastra' ? (
+        <Shastra />
+      ) : tab === 'builder' ? (
         <Builder token={token} />
       ) : tab === 'prashna' ? (
         <Prashna data={data} />
