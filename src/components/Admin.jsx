@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n.js';
-import { getAdminToken, setAdminToken, isAdminUnlocked, setAdminUnlocked } from '../storage.js';
+import { getAdminToken, setAdminToken, isAdminUnlocked, setAdminUnlocked, isPravachanUnlocked } from '../storage.js';
 import AdminTabs from './AdminTabs.jsx';
 import Custom from './Custom.jsx';
 import LiveHost from './LiveHost.jsx';
@@ -199,7 +199,13 @@ export default function Admin({ data, config, onSaved, tab }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, quizzes]);
 
+  // A direct link to the builder before its tab is switched on goes back to the admin page
+  const builderLocked = tab === 'builder' && !isPravachanUnlocked('builder');
+  useEffect(() => {
+    if (builderLocked) window.location.replace('#/enabledisablequizes');
+  }, [builderLocked]);
   if (!unlocked) return <Gate onUnlock={() => setUnlocked(true)} />;
+  if (builderLocked) return null;
 
   const all = quizzes;
   const isOn = (q) => !disabled.has(baseId(q.id));

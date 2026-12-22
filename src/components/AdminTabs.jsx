@@ -8,7 +8,6 @@ const TABS = [
   { id: 'suggestions', label: 'adminTabSuggestions' },
   { id: 'prashna', label: 'adminTabPrashna' },
   { id: 'add-prasang', label: 'adminTabPrasang' },
-  { id: 'builder', label: 'adminTabBuilder' },
 ];
 
 // Tab bar shared by the admin page and the pravachan library, so every tab is reachable
@@ -22,6 +21,7 @@ export default function AdminTabs({ active = '' }) {
           {t(x.label)}
         </a>
       ))}
+      <PravachanTab to="#/enabledisablequizes/builder" label="adminTabBuilder" which="builder" active={active === 'builder'} />
       {active === 'pravachan' ? <a className="chip on" href="#/pravachan">{t('adminTabPravachan')}</a> : <PravachanTab />}
     </nav>
   );

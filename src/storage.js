@@ -121,20 +121,21 @@ export function setAdminUnlocked(hash) {
   }
 }
 
-// Pravachan tab, switched on by tapping it (kept until the browser tab is closed)
-const PRAVACHAN_KEY = 'vachanamrut-quiz:pravachan-tab';
+// Pravachan library tab and pravachan builder tab, each switched on by tapping it on its own
+// (kept until the browser tab is closed). which: 'library' (default) or 'builder'
+const PRAVACHAN_KEY = { library: 'vachanamrut-quiz:pravachan-tab', builder: 'vachanamrut-quiz:builder-tab' };
 
-export function isPravachanUnlocked() {
+export function isPravachanUnlocked(which = 'library') {
   try {
-    return sessionStorage.getItem(PRAVACHAN_KEY) === '1';
+    return sessionStorage.getItem(PRAVACHAN_KEY[which]) === '1';
   } catch {
     return false;
   }
 }
 
-export function setPravachanUnlocked() {
+export function setPravachanUnlocked(which = 'library') {
   try {
-    sessionStorage.setItem(PRAVACHAN_KEY, '1');
+    sessionStorage.setItem(PRAVACHAN_KEY[which], '1');
   } catch {
     /* ignore */
   }
