@@ -38,7 +38,7 @@ export default function Results({ quiz, answers, review, onRetry, onRetryWrong }
             </button>
           )}
           <button className="btn btn-ghost" onClick={onRetry}>{t('playAgain')}</button>
-          <a className="btn btn-ghost" href={quiz.back || (quiz.kind ? `#/home/${quiz.kind}` : '#/')}>{t('otherQuiz')}</a>
+          <a className="btn btn-ghost" href={quiz.back || (quiz.kind ? `#/home/${quiz.kind}` : '#/home')}>{t('otherQuiz')}</a>
         </div>
       </div>
 

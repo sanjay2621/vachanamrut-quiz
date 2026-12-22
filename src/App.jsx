@@ -41,13 +41,13 @@ const ADMIN_TABS = ['create', 'host', 'suggestions', 'prashna', 'add-prasang', '
 function keepAdminUrl() {
   const { hash } = window.location;
   if (!isAdminUnlocked(CODE_HASH) || hash.startsWith(`#/${ADMIN}`)) return;
-  const path = hash.replace(/^#\/?/, '') || (hash === '' ? 'prapti' : 'home');
+  const path = hash.replace(/^#\/?/, '') || 'prapti';
   window.history.replaceState(window.history.state, '', `#/${ADMIN}/${path}`);
 }
 
 function parseHash() {
-  // No hash at all (site opened at its root) lands on પ્રાપ્તિનો વિચાર; explicit #/ is the quiz home
-  if (window.location.hash.replace(/^#/, '') === '') return { page: 'prapti', arg: null, arg2: null };
+  // The site root, with or without #/, lands on પ્રાપ્તિનો વિચાર; the quiz home is #/home
+  if (['', '/'].includes(window.location.hash.replace(/^#/, ''))) return { page: 'prapti', arg: null, arg2: null };
   let parts = window.location.hash.replace(/^#\/?/, '').split('/');
   // In an admin session every page sits under #/enabledisablequizes/<page>; only the names
   // in ADMIN_TABS are admin tabs, anything else there is the site page itself
@@ -191,7 +191,7 @@ export default function App() {
   const toggleLang = () => {
     const next = lang === 'gu' ? 'en' : 'gu';
     // Quiz ids differ per language, so leave a running quiz for the home page
-    if (route.page === 'quiz') navigate('/');
+    if (route.page === 'quiz') navigate('/home');
     setLangState(next);
     setLang(next);
   };
@@ -266,7 +266,7 @@ export default function App() {
 
   const notFound = (
     <div className="center-msg">
-      {t('notFound')} <a href="#/">{t('goHome')}</a>
+      {t('notFound')} <a href="#/home">{t('goHome')}</a>
     </div>
   );
 
@@ -340,7 +340,7 @@ export default function App() {
             {/* Sections: Vachanamrut Quiz, પ્રાપ્તિનો વિચાર, અધિવેશન પ્રસંગ, PSM જીવનચરિત્ર, આશીર્વાદ વિડિયો */}
             <span className="sections" role="tablist" aria-label={t('sectionsLabel')}>
               <a href="#/prapti" className={route.page === 'prapti' ? 'section on' : 'section'}>{t('sectionPrapti')}</a>
-              <a href="#/" className={!OTHER_SECTIONS.includes(route.page) ? 'section on' : 'section'}>{t('sectionQuiz')}</a>
+              <a href="#/home" className={!OTHER_SECTIONS.includes(route.page) ? 'section on' : 'section'}>{t('sectionQuiz')}</a>
               <a href="#/saar" className={route.page === 'saar' ? 'section on' : 'section'}>{t('sectionSaar')}</a>
               <a href="#/prasang" className={['prasang', 'adhiveshan'].includes(route.page) ? 'section on' : 'section'}>{t('sectionPrasang')}</a>
               <a href="#/psm" className={route.page === 'psm' ? 'section on' : 'section'}>{t('sectionPsm')}</a>
@@ -348,7 +348,7 @@ export default function App() {
             </span>
             {!OTHER_SECTIONS.includes(route.page) && (
               <>
-                <a href="#/" className={route.page === 'home' ? 'active' : ''}>{t('navQuiz')}</a>
+                <a href="#/home" className={route.page === 'home' ? 'active' : ''}>{t('navQuiz')}</a>
                 <a href="#/subjects" className={route.page === 'subjects' ? 'active' : ''}>{t('navSubjects')}</a>
                 <a href="#/sankali" className={route.page === 'sankali' ? 'active' : ''}>{t('navSankali')}</a>
                 <a href="#/titles" className={route.page === 'titles' ? 'active' : ''}>{t('navTitles')}</a>

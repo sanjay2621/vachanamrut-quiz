@@ -93,7 +93,7 @@ export default function Quiz({ quiz, onNewSet }) {
   return (
     <div className="quiz">
       <div className="quiz-head">
-        <a href={quiz.back || (quiz.kind ? `#/home/${quiz.kind}` : '#/')} className="back" aria-label={t('back')}>←</a>
+        <a href={quiz.back || (quiz.kind ? `#/home/${quiz.kind}` : '#/home')} className="back" aria-label={t('back')}>←</a>
         <div className="quiz-title">
           <h2>{round.review ? t('reviewTitle') : quiz.title}</h2>
           <small>

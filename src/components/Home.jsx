@@ -13,7 +13,7 @@ export default function Home({ data, mode: requested = 'quiz' }) {
   const kindOf = (q) => q.kind || 'quiz';
   const countOf = (k) => data.quizzes.filter((q) => kindOf(q) === k).length;
   const ALL_MODES = [
-    { id: 'quiz', href: '#/', label: 'knowledgeQuiz', sub: 'heroSubQuiz' },
+    { id: 'quiz', href: '#/home', label: 'knowledgeQuiz', sub: 'heroSubQuiz' },
     { id: 'titles', href: '#/home/titles', label: 'titleQuiz', sub: 'heroSubTitles' },
     { id: 'topics', href: '#/home/topics', label: 'topicQuiz', sub: 'heroSubTopics' },
     { id: 'study', href: '#/home/study', label: 'studyQuiz', sub: 'heroSubStudy' },
