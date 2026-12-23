@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLang } from '../i18n.js';
 import { norm, searchTerms, matchesAll } from '../textSearch.jsx';
-import { customPool, pickQuestions } from '../customQuizzes.js';
+import { customPool, pickQuestions, granthKey } from '../customQuizzes.js';
 
 // Custom quiz builder, shown inside the admin page: pick any Vachanamrut (all
 // questions, hidden quizzes included), question kinds and a size, generate a fixed
@@ -28,6 +28,7 @@ export default function Custom({ data, onCreate, busy }) {
   const [draft, setDraft] = useState(null); // generated questions awaiting "add"
   const [pPicked, setPPicked] = useState(() => new Set()); // Adhiveshan prasang numbers
   const [pQuery, setPQuery] = useState('');
+  const [gPicked, setGPicked] = useState(() => new Set()); // granth shloks/passages, keys "sp:45"
 
   const vByNo = useMemo(() => new Map(data.vachanamruts.map((v) => [v.vachno, v])), [data]);
   const order = useMemo(() => new Map(data.vachanamruts.map((v, i) => [v.vachno, i])), [data]);
@@ -37,8 +38,37 @@ export default function Custom({ data, onCreate, busy }) {
   );
   const nos = [...picked].sort((a, b) => order.get(a) - order.get(b));
   const prasangs = [...pPicked].sort((a, b) => a - b);
-  const pool = customPool(data.quizzes, nos, kinds, prasangs);
-  const total = nos.length + prasangs.length;
+  const granth = [...gPicked];
+  const pool = customPool(data.quizzes, nos, kinds, prasangs, granth);
+  const total = nos.length + prasangs.length + granth.length;
+
+  // Yogi Gita / Shikshapatri / Satsang Diksha: every shloka (passage) found in the granth quizzes,
+  // grouped by book
+  const granthGroups = useMemo(() => {
+    const parts = data.epics?.granth?.parts || [];
+    const byKey = new Map();
+    for (const q of data.quizzes) {
+      if (q.kind !== 'granth') continue;
+      for (const x of q.questions) {
+        const key = granthKey(x.id);
+        if (!key) continue;
+        const p = byKey.get(key) || { key, no: Number(key.split(':')[1]), label: x.ref, section: q.section, count: 0 };
+        p.count++;
+        byKey.set(key, p);
+      }
+    }
+    return parts
+      .map((part) => ({ ...part, items: [...byKey.values()].filter((p) => p.section === part.id).sort((a, b) => a.no - b.no) }))
+      .filter((g) => g.items.length);
+  }, [data]);
+  const toggleGranth = (items, on) =>
+    change(() =>
+      setGPicked((prev) => {
+        const next = new Set(prev);
+        for (const p of items) on ? next.add(p.key) : next.delete(p.key);
+        return next;
+      })
+    );
 
   // Adhiveshan prasangs found in the prasang quizzes, grouped by category
   const prasangGroups = useMemo(() => {
@@ -92,7 +122,11 @@ export default function Custom({ data, onCreate, busy }) {
   const toggleKind = (k) => change(() => setKinds((prev) => (prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k])));
   const allListed = list.length > 0 && list.every((v) => picked.has(v.vachno));
   const autoTitle = () => {
-    const refs = [...nos.map((no) => vByNo.get(no)?.ref), ...prasangs.map((n) => `${t('prasangTab')} ${n}`)];
+    const refs = [
+      ...nos.map((no) => vByNo.get(no)?.ref),
+      ...prasangs.map((n) => `${t('prasangTab')} ${n}`),
+      ...granthGroups.filter((g) => g.items.some((p) => gPicked.has(p.key))).map((g) => g.name),
+    ];
     return `${t('customQuizTab')} — ${refs.slice(0, 3).join(', ')}${refs.length > 3 ? ' …' : ''}`;
   };
 
@@ -104,12 +138,14 @@ export default function Custom({ data, onCreate, busy }) {
       ...(titleEn.trim() ? { titleEn: titleEn.trim() } : {}),
       nos,
       ...(prasangs.length ? { prasangs } : {}),
+      ...(granth.length ? { granth } : {}),
       questions: draft.map((q) => q.id),
       created: new Date().toISOString().slice(0, 10),
     }, enable);
     if (!ok) return;
     setPicked(new Set());
     setPPicked(new Set());
+    setGPicked(new Set());
     setTitle('');
     setTitleEn('');
     setDraft(null);
@@ -122,8 +158,8 @@ export default function Custom({ data, onCreate, busy }) {
 
       <div className="custom-picked">
         <div className="custom-picked-head">
-          <strong>{t('customPicked', { n: num(nos.length) })}{prasangs.length > 0 && ` · ${t('customPrasangPicked', { n: num(prasangs.length) })}`}</strong>
-          {total > 0 && <button type="button" className="chip" onClick={() => change(() => { setPicked(new Set()); setPPicked(new Set()); })}>{t('customClear')}</button>}
+          <strong>{t('customPicked', { n: num(nos.length) })}{prasangs.length > 0 && ` · ${t('customPrasangPicked', { n: num(prasangs.length) })}`}{granth.length > 0 && ` · ${t('customGranthPicked', { n: num(granth.length) })}`}</strong>
+          {total > 0 && <button type="button" className="chip" onClick={() => change(() => { setPicked(new Set()); setPPicked(new Set()); setGPicked(new Set()); })}>{t('customClear')}</button>}
         </div>
         {total > 0 ? (
           <div className="custom-tags">
@@ -132,6 +168,14 @@ export default function Custom({ data, onCreate, busy }) {
                 {t('prasangTab')} {num(n)} ✕
               </button>
             ))}
+            {granthGroups.map((g) => {
+              const n = g.items.filter((p) => gPicked.has(p.key)).length;
+              return n ? (
+                <button key={g.id} type="button" className="chip on" onClick={() => toggleGranth(g.items, false)}>
+                  {g.name}: {num(n)} ✕
+                </button>
+              ) : null;
+            })}
             {nos.map((no) => (
               <button key={no} type="button" className="chip on" onClick={() => toggle(no)} title={vByNo.get(no)?.title}>
                 {vByNo.get(no)?.ref} ✕
@@ -242,6 +286,33 @@ export default function Custom({ data, onCreate, busy }) {
                   </label>
                 ))}
               </div>
+            );
+          })}
+        </div>
+      )}
+      {granthGroups.length > 0 && (
+        <div className="custom-prasang">
+          <h3>{t('customGranthTitle')}</h3>
+          <p className="admin-note">{t('customGranthHint')}</p>
+          {granthGroups.map((g) => {
+            const allOn = g.items.every((p) => gPicked.has(p.key));
+            const n = g.items.filter((p) => gPicked.has(p.key)).length;
+            return (
+              <details key={g.id} className="custom-list">
+                <summary>
+                  <strong>{g.name}</strong> <small>({num(n)} / {num(g.items.length)})</small>{' '}
+                  <button type="button" className="chip custom-all" onClick={(e) => { e.preventDefault(); toggleGranth(g.items, !allOn); }}>
+                    {allOn ? t('customUnselectShown') : t('customSelectShown', { n: num(g.items.length) })}
+                  </button>
+                </summary>
+                {g.items.map((p) => (
+                  <label key={p.key} className={gPicked.has(p.key) ? 'admin-row on' : 'admin-row'}>
+                    <input type="checkbox" checked={gPicked.has(p.key)} onChange={() => toggleGranth([p], !gPicked.has(p.key))} />
+                    <strong className="custom-ref">{p.label.includes('—') ? `${t('customGranthPart', { n: num(p.no) })}` : num(p.no)}</strong>
+                    <span>{p.label.includes('—') ? p.label : p.label} <small>({num(p.count)})</small></span>
+                  </label>
+                ))}
+              </details>
             );
           })}
         </div>
