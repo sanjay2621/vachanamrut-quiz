@@ -7,6 +7,8 @@ export default function Home({ data, mode: requested = 'quiz' }) {
   const { t, num } = useLang();
   const [section, setSection] = useState('all');
   const [subjectFilter, setSubjectFilter] = useState('all');
+  // Books ticked for the random mix quiz of the granth tab (ids without the "gr-" prefix)
+  const [books, setBooks] = useState(() => ['yg', 'sp', 'sd']);
   const scores = useMemo(() => getScores(), []);
 
   // Quiz kinds: knowledge ('quiz', no kind field), 'titles', 'topics', 'study', 'subject'
@@ -22,6 +24,7 @@ export default function Home({ data, mode: requested = 'quiz' }) {
     { id: 'ramayan', href: '#/home/ramayan', label: 'ramayanTab', sub: 'heroSubRamayan' },
     { id: 'mahabharat', href: '#/home/mahabharat', label: 'mahabharatTab', sub: 'heroSubMahabharat' },
     { id: 'prasang', href: '#/home/prasang', label: 'prasangTab', sub: 'heroSubPrasang' },
+    { id: 'granth', href: '#/home/granth', label: 'granthTab', sub: 'heroSubGranth' },
   ];
   // Tabs with no visible quizzes (all switched off on the admin page) are hidden; if the
   // requested tab is one of them, the first tab that has quizzes opens instead
@@ -75,9 +78,33 @@ export default function Home({ data, mode: requested = 'quiz' }) {
               {t('prasangMix')}
             </a>
           )}
+          {mode === 'granth' && quizzes.length > 0 && (
+            <a
+              className={books.length ? 'btn btn-primary' : 'btn btn-primary disabled'}
+              aria-disabled={!books.length}
+              href={books.length ? `#/granth-mix/${books.join(',')}` : undefined}
+            >
+              {t('granthMix')}
+            </a>
+          )}
           {liveEnabled && <a className="btn btn-ghost" href="#/live">{t('liveJoinCta')}</a>}
           <a className="btn btn-ghost" href="#/titles">{t('viewList')}</a>
         </div>
+        {mode === 'granth' && epic && (
+          <div className="chips granth-pick" aria-label={t('granthPick')}>
+            <span className="granth-pick-label">{t('granthPick')}</span>
+            {epic.parts.map((p) => {
+              const k = p.id.replace(/^gr-/, '');
+              const on = books.includes(k);
+              return (
+                <label key={p.id} className={on ? 'chip on' : 'chip'}>
+                  <input type="checkbox" checked={on} onChange={() => setBooks((b) => (on ? b.filter((x) => x !== k) : [...b, k]))} />
+                  {p.name}
+                </label>
+              );
+            })}
+          </div>
+        )}
         <div className="overall">
           <div className="overall-bar"><span style={{ width: `${quizzes.length ? (done / quizzes.length) * 100 : 0}%` }} /></div>
           <small>{t('progress', { a: done, b: quizzes.length })}</small>

@@ -740,3 +740,10 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .shastra-doc .m i { font-style: normal; font-weight: 600; }
 @media (max-width: 600px) { .shastra-doc ol { columns: 1; } }
 @media print { .shastra { display: none !important; } }
+
+/* Granth quiz: tick the books for the random quiz */
+.granth-pick { align-items: center; margin: 12px 0 4px; }
+.granth-pick-label { font-weight: 600; margin-right: 4px; }
+.granth-pick .chip { cursor: pointer; }
+.granth-pick .chip input { margin-right: 6px; }
+.btn.disabled { opacity: .5; pointer-events: none; }

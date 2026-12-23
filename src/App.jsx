@@ -23,7 +23,7 @@ import { LangContext, makeT } from './i18n.js';
 
 // Hash routes: (no hash) → prapti   #/  #/home/titles  #/home/topics  #/home/study  #/home/subject  #/quiz/<id>  #/practice/<sectionId|all>  #/titles
 //              #/sankali[/<themeId>] (Vachanamrut Sankali)
-//              #/subjects  #/subjects/<subjectId>  #/subject-quiz/<subjectId>  #/title-mix (20 random titles, all sections)  #/prasang-mix[/<categoryId>] (25 random prasang questions)
+//              #/subjects  #/subjects/<subjectId>  #/subject-quiz/<subjectId>  #/title-mix (20 random titles, all sections)  #/prasang-mix[/<categoryId>] (25 random prasang questions)  #/granth-mix[/yg,sp,sd] (25 random questions from the picked books)
 //              #/prapti  #/prapti/<from yyyy-mm-dd>   (પ્રાપ્તિનો વિચાર section, one tab per date range)
 //              #/enabledisablequizes   (hidden admin page: quiz visibility, behind an access code)
 //              #/pravachan[/<id>[/<itemKey>]]   (pravachan library, linked only from the admin page)
@@ -134,10 +134,11 @@ export default function App() {
     let cancelled = false;
     setData(null);
     setError(null);
-    // Adhiveshan prasang quizzes are Gujarati only and live in their own file
-    const extra = lang === 'gu'
-      ? fetch('/data/adhiveshan-quiz.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      : Promise.resolve(null);
+    // Adhiveshan prasang quizzes and Yogi Gita / Shikshapatri / Satsang Diksha quizzes are
+    // Gujarati only and live in their own files
+    const own = (file) => (lang === 'gu' ? fetch(file).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null));
+    const extra = own('/data/adhiveshan-quiz.json');
+    const extra2 = own('/data/granth-quiz.json');
     fetch(DATA_URL[lang])
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -145,9 +146,11 @@ export default function App() {
       })
       .then(async (d) => {
         const x = await extra;
-        return x?.quizzes?.length
-          ? { ...d, quizzes: [...d.quizzes, ...x.quizzes], epics: { ...d.epics, prasang: x.epic } }
-          : d;
+        const g = await extra2;
+        let out = d;
+        if (x?.quizzes?.length) out = { ...out, quizzes: [...out.quizzes, ...x.quizzes], epics: { ...out.epics, prasang: x.epic } };
+        if (g?.quizzes?.length) out = { ...out, quizzes: [...out.quizzes, ...g.quizzes], epics: { ...out.epics, granth: g.epic } };
+        return out;
       })
       .then((d) => !cancelled && setData(d))
       .catch((e) => !cancelled && setError(e.message));
@@ -206,7 +209,7 @@ export default function App() {
       if (!subject) return null;
       const inSubject = new Set(subject.vachnos);
       const pool = data.quizzes
-        .filter((q) => !['titles', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang'].includes(q.kind))
+        .filter((q) => !['titles', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang', 'granth'].includes(q.kind))
         .flatMap((q) => q.questions)
         .filter((q) => inSubject.has(q.vachno) && !['date', 'asker'].includes(q.type));
       if (!pool.length) return null;
@@ -234,6 +237,25 @@ export default function App() {
         questions: shuffle([...byId.values()]).slice(0, 25),
       };
     }
+    if (route.page === 'granth-mix') {
+      // Random mix of Yogi Gita / Shikshapatri / Satsang Diksha questions from the books picked
+      // on the quiz page (route.arg = comma list of book ids, none = all); unscored like practice
+      const parts = data.epics?.granth?.parts || [];
+      const want = new Set((route.arg || '').split(',').filter(Boolean));
+      const chosen = parts.filter((p) => !want.size || want.has(p.id.replace(/^gr-/, '')));
+      const byId = new Map();
+      for (const q of data.quizzes.filter((x) => x.kind === 'granth' && chosen.some((p) => p.id === x.section))) {
+        for (const x of q.questions) byId.set(x.id, x);
+      }
+      if (!byId.size) return null;
+      return {
+        id: 'practice-granth-mix',
+        kind: 'granth',
+        title: `${chosen.map((p) => p.name).join(' + ')} — ${t('granthMixTitle')}`,
+        back: '#/home/granth',
+        questions: shuffle([...byId.values()]).slice(0, 25),
+      };
+    }
     if (route.page === 'title-mix') {
       // Mixed title quiz: 20 random title questions across every section (only
       // from title quizzes that are switched on); unscored like practice.
@@ -252,7 +274,7 @@ export default function App() {
     if (route.page !== 'practice') return null;
     const sec = data.sections.find((s) => s.id === route.arg);
     const pool = data.quizzes
-      .filter((q) => !['titles', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang'].includes(q.kind) && (!sec || q.section === sec.id))
+      .filter((q) => !['titles', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang', 'granth'].includes(q.kind) && (!sec || q.section === sec.id))
       .flatMap((q) => q.questions);
     if (!pool.length) return null;
     return {
@@ -308,7 +330,7 @@ export default function App() {
     content = <Sankali data={data} themeId={route.arg} />;
   } else if (route.page === 'subjects') {
     content = <Subjects data={data} subjectId={route.arg} />;
-  } else if (['practice', 'subject-quiz', 'title-mix', 'prasang-mix'].includes(route.page)) {
+  } else if (['practice', 'subject-quiz', 'title-mix', 'prasang-mix', 'granth-mix'].includes(route.page)) {
     content = practiceQuiz ? (
       <Quiz
         key={`${lang}-${practiceQuiz.id}-${practiceKey}`}
@@ -322,7 +344,7 @@ export default function App() {
   } else if (route.page === 'titles') {
     content = <TitleIndex data={data} />;
   } else {
-    content = <Home key={lang} data={data} mode={['titles', 'topics', 'study', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang'].includes(route.arg) ? route.arg : 'quiz'} />;
+    content = <Home key={lang} data={data} mode={['titles', 'topics', 'study', 'subject', 'custom', 'ramayan', 'mahabharat', 'prasang', 'granth'].includes(route.arg) ? route.arg : 'quiz'} />;
   }
 
   return (

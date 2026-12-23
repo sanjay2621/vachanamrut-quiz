@@ -139,6 +139,8 @@ export default function Quiz({ quiz, onNewSet }) {
             {/* Ramayan / Mahabharat questions cite the Kanda / Parva instead of a Vachanamrut */}
             {q.type === 'epic' ? (
               <span>{t('epicRef', { r: q.ref })}</span>
+            ) : q.type === 'granth' ? (
+              <span>{t('granthRef', { r: q.ref })}</span>
             ) : q.type === 'prasang' ? (
               <span>
                 {t('prasangRef', { r: q.ref, t: q.title })}{' '}
