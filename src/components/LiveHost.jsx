@@ -36,9 +36,26 @@ export default function LiveHost({ quizzes: base }) {
   const quizzes = useMemo(() => {
     const byId = new Map();
     for (const q of base) if (q.kind === 'prasang') for (const x of q.questions) byId.set(x.id, x);
-    return byId.size
-      ? [...base, { id: 'prasang-mix-all', kind: 'prasang', title: t('prasangMixTitle'), questions: [...byId.values()] }]
-      : base;
+    const extra = byId.size ? [{ id: 'prasang-mix-all', kind: 'prasang', title: t('prasangMixTitle'), questions: [...byId.values()] }] : [];
+    // Yogi Gita / Shikshapatri / Satsang Diksha: one random-mix pool for every combination of the
+    // books (7), so a game can use just the books wanted. Book name = start of the quiz title.
+    const books = new Map();
+    for (const q of base) {
+      if (q.kind !== 'granth') continue;
+      if (!books.has(q.section)) books.set(q.section, { name: q.title.split('—')[0].trim(), qs: new Map() });
+      for (const x of q.questions) books.get(q.section).qs.set(x.id, x);
+    }
+    const ids = [...books.keys()].sort();
+    for (let m = 1; m < 1 << ids.length; m++) {
+      const chosenBooks = ids.filter((_, i) => m & (1 << i)).map((id) => books.get(id));
+      extra.push({
+        id: `granth-mix-${m}`,
+        kind: 'granth',
+        title: `${t('granthTab')} — ${t('granthMixTitle')}: ${chosenBooks.map((b) => b.name).join(' + ')}`,
+        questions: chosenBooks.flatMap((b) => [...b.qs.values()]),
+      });
+    }
+    return extra.length ? [...base, ...extra] : base;
   }, [base, t]);
   const [code, setCode] = useState(() => {
     try {
