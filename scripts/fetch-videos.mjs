@@ -66,6 +66,15 @@ if (list.length < 100) throw new Error(`only ${list.length} videos read; not ove
 
 // Keep videos that dropped off the playlist, right after the video they followed before
 const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : [];
+// A blocked or cut-short read (YouTube throttling, consent page, missing continuation) returns
+// fewer videos than we already have: stop without touching the file.
+const totalNum = total ? Number(total[1].replace(/,/g, '')) : 0;
+if (list.length < old.length * 0.95 || (totalNum && list.length < totalNum * 0.95)) {
+  throw new Error(
+    `only ${list.length} videos read (file has ${old.length}, YouTube says ${totalNum || '?'}); ` +
+      'looks blocked or incomplete, not overwriting',
+  );
+}
 // Reuse the old entry when its title is unchanged (keeps its key order, so no spurious diff)
 const oldById = new Map(old.map((o) => [o.id, o]));
 const out = list.map((v) => (oldById.get(v.id)?.title === v.title ? oldById.get(v.id) : v));
