@@ -409,6 +409,7 @@ const STRINGS = {
     'type.teaching': 'ઉપદેશ',
     'type.asker': 'પ્રશ્નકર્તા',
     'type.other': 'પ્રશ્ન',
+    'type.granth': 'ગ્રંથ',
     // Results
     msg100: 'અદ્ભુત! સંપૂર્ણ ગુણ — જય સ્વામિનારાયણ!',
     msg80: 'ખૂબ સરસ! વચનામૃતનું ઉત્તમ જ્ઞાન.',
@@ -844,6 +845,7 @@ const STRINGS = {
     'type.teaching': 'Teaching',
     'type.asker': 'Questioner',
     'type.other': 'Question',
+    'type.granth': 'Scripture',
     msg100: 'Amazing! Full marks — Jay Swaminarayan!',
     msg80: 'Excellent! Great knowledge of the Vachanamrut.',
     msg50: 'Good! Read a little more.',
