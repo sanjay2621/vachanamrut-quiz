@@ -15,6 +15,17 @@ import { CODE_HASH, Gate } from './Admin.jsx';
 
 const paragraphs = (text) => text.split('\n');
 
+// Sub-tabs: long and short library pravachans, and the ones made in the builder (custom).
+// A library entry may set length: 'short' | 'long'; otherwise up to 15 minutes counts as short.
+const GROUPS = ['long', 'short', 'custom'];
+const GU_DIGITS = '૦૧૨૩૪૫૬૭૮૯';
+function minutes(duration) {
+  const m = String(duration || '').replace(/[૦-૯]/g, (d) => GU_DIGITS.indexOf(d)).match(/\d+/);
+  return m ? Number(m[0]) : null;
+}
+const groupOf = (p) => p.group || p.length || (minutes(p.duration) !== null && minutes(p.duration) <= 15 ? 'short' : 'long');
+const GROUP_KEY = 'vachanamrut-quiz:pravachan-group';
+
 // Every item, flattened with its place in the pravachan, for search and jumping
 function flatten(pravachans) {
   const out = [];
@@ -34,6 +45,23 @@ export default function Pravachan({ id, itemKey }) {
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('all');
   const [prasangOnly, setPrasangOnly] = useState(false);
+  const [group, setGroupState] = useState(() => {
+    try {
+      const g = sessionStorage.getItem(GROUP_KEY);
+      return GROUPS.includes(g) ? g : 'long';
+    } catch {
+      return 'long';
+    }
+  });
+  const setGroup = (g) => {
+    setGroupState(g);
+    setSubject('all');
+    try {
+      sessionStorage.setItem(GROUP_KEY, g);
+    } catch {
+      /* ignore */
+    }
+  };
 
   useEffect(() => {
     if (!unlocked) return;
@@ -43,7 +71,12 @@ export default function Pravachan({ id, itemKey }) {
         .then((r) => (r.ok ? r.json() : { pravachans: [] }))
         .catch(() => ({ pravachans: [] }));
     Promise.all([get('pravachan'), get('pravachan-made')]).then(([a, b]) =>
-      setLib({ pravachans: [...(a.pravachans || []), ...(b.pravachans || [])] })
+      setLib({
+        pravachans: [
+          ...(a.pravachans || []),
+          ...(b.pravachans || []).map((p) => ({ ...p, group: 'custom' })),
+        ],
+      })
     );
   }, [unlocked]);
 
@@ -128,9 +161,10 @@ export default function Pravachan({ id, itemKey }) {
     );
   }
 
-  const subjects = [...new Set(pravachans.map((p) => p.subject))];
+  const inGroup = pravachans.filter((p) => groupOf(p) === group);
+  const subjects = [...new Set(inGroup.map((p) => p.subject))];
   const terms = norm(query).split(/\s+/).filter(Boolean);
-  const inSubject = (p) => subject === 'all' || p.subject === subject;
+  const inSubject = (p) => groupOf(p) === group && (subject === 'all' || p.subject === subject);
   const results = terms.length
     ? all.filter(
         (r) =>
@@ -154,6 +188,13 @@ export default function Pravachan({ id, itemKey }) {
     <div className="pv">
       <AdminTabs active="pravachan" />
       <h1>{t('pravachanTitle')}</h1>
+      <nav className="chips prapti-tabs prapti-subtabs pv-groups" role="tablist">
+        {GROUPS.map((g) => (
+          <button key={g} role="tab" aria-selected={group === g} className={group === g ? 'chip on' : 'chip'} onClick={() => setGroup(g)}>
+            {t(`pravachanGroup_${g}`)} ({num(pravachans.filter((p) => groupOf(p) === g).length)})
+          </button>
+        ))}
+      </nav>
       <input
         className="search pv-search"
         type="search"
@@ -186,7 +227,7 @@ export default function Pravachan({ id, itemKey }) {
         <div className="grid pv-grid">
           {subjects
             .filter((s) => subject === 'all' || s === subject)
-            .flatMap((s) => pravachans.filter((p) => p.subject === s))
+            .flatMap((s) => inGroup.filter((p) => p.subject === s))
             .map((p) => (
               <a key={p.id} className="card" href={`#/pravachan/${p.id}`}>
                 <div className="card-top"><span className="card-sec">{p.kind}</span></div>
@@ -197,6 +238,7 @@ export default function Pravachan({ id, itemKey }) {
                 <span className="card-cta">{t('pravachanRead')}</span>
               </a>
             ))}
+          {!inGroup.length && <p className="pv-meta">{t('pravachanGroupEmpty')}</p>}
         </div>
       )}
     </div>
