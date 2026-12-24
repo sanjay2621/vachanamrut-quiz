@@ -87,11 +87,13 @@ function neighbours(texts, mode) {
 }
 
 // Right option plus 3 wrong ones drawn at random from the like items; null when not enough
-function pick(i, like, text, r) {
+// skip(j): items that would also be right (Diksha prints one meaning for several shloks)
+function pick(i, like, text, r, skip = () => false) {
   const right = text(i);
   const seen = new Set([right]);
   const pool = [];
   for (const j of like[i]) {
+    if (skip(j)) continue;
     const s = text(j);
     if (seen.has(s)) continue;
     seen.add(s);
@@ -118,13 +120,13 @@ const CONCEPTS = {
     ['m', 'હરિભક્ત', 'ભક્ત', 'સત્સંગી'],
   ],
   virtue: [
-    ['f', 'ભક્તિ'], ['f', 'સેવા'], ['m', 'ધર્મ'], ['n', 'વૈરાગ્ય'], ['n', 'જ્ઞાન'], ['m', 'નિશ્ચય'], ['f', 'નિષ્ઠા'],
+    ['f', 'ભક્તિ'], ['m', 'ધર્મ'], ['n', 'વૈરાગ્ય'], ['n', 'જ્ઞાન'], ['m', 'નિશ્ચય'], ['f', 'નિષ્ઠા'],
     ['m', 'મહિમા'], ['f', 'આજ્ઞા'], ['f', 'ઉપાસના'], ['m', 'દિવ્યભાવ'], ['f', 'નિર્દોષબુદ્ધિ'], ['m', 'સુહૃદભાવ'],
     ['f', 'પ્રીતિ', 'પ્રેમ'], ['f', 'શ્રદ્ધા', 'વિશ્વાસ'], ['m', 'સત્સંગ'], ['m', 'આશ્રય'], ['m', 'નિયમ'],
     ['m', 'સદાચાર'], ['m', 'સંયમ'], ['f', 'સમજણ'], ['f', 'આત્મનિષ્ઠા'], ['f', 'નમ્રતા'], ['f', 'સ્મૃતિ'],
   ],
   practice: [
-    ['f', 'પૂજા'], ['n', 'દર્શન'], ['n', 'કીર્તન'], ['f', 'પ્રાર્થના'], ['m', 'ઉપવાસ'], ['n', 'વ્રત'], ['n', 'તપ'],
+    ['f', 'સેવા'], ['f', 'પૂજા'], ['n', 'દર્શન'], ['n', 'કીર્તન'], ['f', 'પ્રાર્થના'], ['m', 'ઉપવાસ'], ['n', 'વ્રત'], ['n', 'તપ'],
     ['n', 'દાન'], ['n', 'ધ્યાન'], ['n', 'ભજન'], ['f', 'કથા'],
   ],
   fault: [
@@ -156,13 +158,13 @@ function buildForms(texts) {
   }
 }
 // 3 wrong words for stem+ending, none meaning the same as the answer or found in "shownStems"
-function conceptWrong(stem, end, shownStems, r) {
+function conceptWrong(stem, end, shownStems, r, gendered) {
   const me = STEM.get(stem);
   const ok = (st) => {
     const o = STEM.get(st);
     // nothing whose meaning is already in the shown text (ભગવાન shown: no શ્રીકૃષ્ણ either)
     const shownSet = [...shownStems].some((x) => STEM.get(x).cls === o.cls && STEM.get(x).set === o.set);
-    return !shownSet && !(o.cls === me.cls && o.set === me.set) && (end !== '' || o.g === me.g);
+    return !shownSet && !(o.cls === me.cls && o.set === me.set) && (end !== '' || !gendered || o.g === me.g);
   };
   const classes = me.cls === 'person' ? ['person'] : me.cls === 'fault' ? ['fault'] : [me.cls, me.cls === 'virtue' ? 'practice' : 'virtue'];
   for (let c = 1; c <= classes.length; c++) {
@@ -180,6 +182,11 @@ function conceptWrong(stem, end, shownStems, r) {
     return shuffled(used.slice(0, Math.min(used.length, 5)), r).slice(0, 3).map((st) => mk(st, end));
   }
   return null;
+}
+// Does the word after the blank agree in gender with it (કરવો / કરવી / કરવું, થયો / થઈ)? "કરું", "છે" do not.
+function genderedNext(sent, ti) {
+  const next = (sent.split(/(\s+)/)[ti + 2] || '').replace(PUNCT, '');
+  return /(વો|વી|વું|વાં|યો|યું|યાં|ઈ|ેલો|ેલી|ેલું)$/.test(next);
 }
 // Up to "count" concept blanks from one passage (the sentence and its neighbour are shown)
 function concepts(part, tag, name, ref, evidence, text, k, count, label) {
@@ -211,9 +218,9 @@ function concepts(part, tag, name, ref, evidence, text, k, count, label) {
       for (const st of STEMS) if (bare.startsWith(st + 'ઓ') || bare.startsWith(st + 'ો')) shownStems.add(st);
     }
     // the same word elsewhere in what is shown would give the answer away
-    const same = words(shown.join(' ')).filter((w) => split(w)?.[0] === stem).length;
+    const same = words(shown.join(' ')).filter((w) => w.replace(ZW, '').includes(stem)).length; // also inside other words (ગુરુધર્મ, અધર્મ)
     if (same > 1) continue;
-    const wrong = conceptWrong(stem, end, shownStems, rng(`gr-${part}-${tag}-${k}-${si}-${ti}`));
+    const wrong = conceptWrong(stem, end, shownStems, rng(`gr-${part}-${tag}-${k}-${si}-${ti}`), genderedNext(sents[si], ti));
     if (!wrong) continue;
     usedStem.add(stem);
     chosen.push([si, ti, core, mk(stem, end), wrong, si > 0 ? si - 1 : si, shown.length]);
@@ -250,16 +257,19 @@ function shlokBook(part, name, rows, cleanMeaning, cleanShlok) {
   const half = (x) => Math.floor(x.lines.length / 2);
   items.forEach((x, k) => {
     const id = (t) => `gr-${part}-${t}-${x.no}`;
+    const sameMeaning = (j) => items[j].meaning === x.meaning;
     const ref = `${name} ${gu(x.no)}`;
+    // a meaning shared by several shloks is asked (A, C, K) only once, for its first shlok
+    const first = items.findIndex((y) => y.meaning === x.meaning) === k;
     // A: meaning -> shlok number
-    add(part, id('a'), `નીચેનો ભાવાર્થ ${name}ના કયા શ્લોકનો છે? “${x.meaning}”`,
-      pick(k, byMeaning, (j) => `શ્લોક ${gu(items[j].no)}`, rng(id('a'))), ref, name, x.shlok);
+    if (first) add(part, id('a'), `નીચેનો ભાવાર્થ ${name}ના કયા શ્લોકનો છે? “${x.meaning}”`,
+      pick(k, byMeaning, (j) => `શ્લોક ${gu(items[j].no)}`, rng(id('a')), sameMeaning), ref, name, x.shlok);
     // B: shlok -> meaning
     add(part, id('b'), `${name}નો આ શ્લોક: “${x.shlok}” — તેનો ભાવાર્થ કયો?`,
       pick(k, byMeaning, (j) => items[j].meaning, rng(id('b'))), ref, name, x.shlok);
     // C: meaning -> shlok text
-    add(part, id('c'), `${name}નો કયો શ્લોક આ ભાવાર્થ ધરાવે છે? “${x.meaning}”`,
-      pick(k, byMeaning, (j) => items[j].shlok, rng(id('c'))), ref, name, x.shlok);
+    if (first) add(part, id('c'), `${name}નો કયો શ્લોક આ ભાવાર્થ ધરાવે છે? “${x.meaning}”`,
+      pick(k, byMeaning, (j) => items[j].shlok, rng(id('c')), sameMeaning), ref, name, x.shlok);
     // D: first half of the shlok -> its second half
     if (x.lines.length > 1) {
       const sec = (j) => items[j].lines.slice(half(items[j])).join(' / ');
@@ -267,10 +277,10 @@ function shlokBook(part, name, rows, cleanMeaning, cleanShlok) {
         pick(k, bySecond, sec, rng(id('d'))), ref, name, x.shlok);
     }
     // K: key word of the meaning blanked (wrong options: other key words of the same kind)
-    concepts(part, 'k', name, ref, x.shlok, x.meaning, x.no, 2, `${name}ના શ્લોક ${gu(x.no)}ના ભાવાર્થનું વાક્ય પૂર્ણ કરો`);
+    if (first) concepts(part, 'k', name, ref, x.shlok, x.meaning, x.no, 2, `${name}ના શ્લોક ${gu(x.no)}ના ભાવાર્થનું વાક્ય પૂર્ણ કરો`);
     // E: shlok number -> meaning
     add(part, id('e'), `${name}ના ${gu(x.no)} મા શ્લોકનો ભાવાર્થ કયો?`,
-      pick(k, byMeaning, (j) => items[j].meaning, rng(id('e'))), ref, name, x.shlok);
+      pick(k, byMeaning, (j) => items[j].meaning, rng(id('e')), sameMeaning), ref, name, x.shlok);
   });
 }
 
