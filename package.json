@@ -19,6 +19,7 @@
     "fetch-adhiveshan": "node scripts/fetch-adhiveshan.mjs",
     "build-refs": "node scripts/build-refs.mjs",
     "build-adhiveshan": "node scripts/build-adhiveshan.mjs",
+    "fetch-videos": "node scripts/fetch-videos.mjs",
     "build-videos": "node scripts/build-videos.mjs",
     "build-prashna": "node scripts/build-prashna.mjs",
     "build-saar": "node scripts/build-saar.mjs",
