@@ -103,6 +103,105 @@ function pick(i, like, text, r) {
   return { options, answer: options.indexOf(right) };
 }
 
+
+// ---- Cloze: wrong words are real words of the books that fit the same slot.
+// Each word gets a context vector (PPMI of the words within 4 places of it, over all three books),
+// so a wrong word is one used in the same kind of sentence (e.g. ભગવાનની / સત્પુરુષની / દિવ્યભાવની),
+// has the same ending (so grammar gives nothing away) and is common enough to be a real word.
+let VEC = null;
+const SUF = new Map();
+const GFREQ = new Map();
+function buildContext(texts) {
+  const co = new Map();
+  const tot = new Map();
+  let N = 0;
+  for (const t of texts) for (const sent of t.split(/(?<=[.?!।])\s+/)) {
+    const w = words(sent);
+    for (const x of w) GFREQ.set(x, (GFREQ.get(x) || 0) + 1);
+    w.forEach((x, i) => {
+      for (let j = Math.max(0, i - 4); j <= Math.min(w.length - 1, i + 4); j++) {
+        if (j === i) continue;
+        if (!co.has(x)) co.set(x, new Map());
+        const m = co.get(x);
+        m.set(w[j], (m.get(w[j]) || 0) + 1);
+        tot.set(x, (tot.get(x) || 0) + 1);
+        N++;
+      }
+    });
+  }
+  VEC = new Map();
+  for (const [x, m] of co) {
+    if (GFREQ.get(x) < 3) continue;
+    const v = new Map();
+    let n2 = 0;
+    for (const [c, k] of m) {
+      if (GFREQ.get(c) < 3) continue;
+      const p = Math.log((k * N) / (tot.get(x) * tot.get(c)));
+      if (p > 0) { v.set(c, p); n2 += p * p; }
+    }
+    if (v.size) VEC.set(x, { v, n: Math.sqrt(n2) });
+  }
+  for (const x of VEC.keys()) {
+    const k = x.slice(-2);
+    if (!SUF.has(k)) SUF.set(k, []);
+    SUF.get(k).push(x);
+  }
+}
+const cosine = (a, b) => {
+  const A = VEC.get(a), B = VEC.get(b);
+  if (!A || !B) return 0;
+  const [s, l] = A.v.size < B.v.size ? [A, B] : [B, A];
+  let d = 0;
+  for (const [c, p] of s.v) if (l.v.has(c)) d += p * l.v.get(c);
+  return d / (A.n * B.n || 1);
+};
+// 3 wrong words for "core" inside a passage with word set "pass"; null when fewer than 3 good ones
+function wrongWords(core, pass, r) {
+  if (!VEC.has(core)) return null;
+  const base = (SUF.get(core.slice(-2)) || []).filter(
+    (w) => w !== core && !pass.has(w) && GFREQ.get(w) <= 60 && w.length >= 4 && Math.abs(w.length - core.length) <= 3 && !w.includes(core) && !core.includes(w)
+  );
+  // same 3-letter ending first (same grammar), 2 letters only when that gives too few
+  for (const [n, min] of [[3, 0.04], [2, 0.08]]) {
+    const cands = base.filter((w) => w.slice(-n) === core.slice(-n));
+    const top = cands.map((w) => [w, cosine(core, w)]).filter((x) => x[1] > min).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, 7);
+    if (top.length >= 3) return shuffled(top.map((x) => x[0]), r).slice(0, 3);
+  }
+  return null;
+}
+// Up to "count" cloze questions from one passage (sentence window shown, not the whole passage)
+function clozes(part, tag, name, ref, evidence, text, k, count, label) {
+  const sents = text.split(/(?<=[.?!।])\s+/).filter(Boolean);
+  const inPass = new Map();
+  for (const w of words(text)) inPass.set(w, (inPass.get(w) || 0) + 1);
+  const pass = new Set(inPass.keys());
+  const cand = [];
+  sents.forEach((st, si) => st.split(/(\s+)/).forEach((tk, ti) => {
+    const core = tk.replace(PUNCT, '');
+    if (core.length >= 5 && inPass.get(core) === 1 && GFREQ.get(core) <= 60 && VEC.has(core) && !/^\s+$/.test(tk) && core === tk.replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, '')) cand.push([si, ti]);
+  }));
+  const chosen = [];
+  for (const [si, ti] of shuffled(cand, rng(`gr-${part}-${tag}-${k}`))) {
+    if (chosen.some(([a, b]) => a === si && Math.abs(b - ti) <= 8)) continue;
+    const toks = sents[si].split(/(\s+)/);
+    const core = toks[ti].replace(PUNCT, '');
+    const wrong = wrongWords(core, pass, rng(`gr-${part}-${tag}-${k}-${si}-${ti}`));
+    if (!wrong) continue;
+    chosen.push([si, ti, core, wrong]);
+    if (chosen.length === count) break;
+  }
+  chosen.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([si, ti, core, wrong], n) => {
+    const id = `gr-${part}-${tag}-${k}-${n + 1}`;
+    const r = rng(id);
+    const toks = sents[si].split(/(\s+)/);
+    toks[ti] = toks[ti].replace(core, '_____');
+    let shown = [...(si > 0 ? [sents[si - 1]] : []), toks.join('')];
+    if (words(shown.join(' ')).length < 12 && si + 1 < sents.length) shown.push(sents[si + 1]);
+    const options = shuffled([core, ...wrong], r);
+    add(part, id, `${label}: “${shown.join(' ')}”`, { options, answer: options.indexOf(core) }, ref, name, evidence);
+  });
+}
+
 const questions = []; // { part, id, question, options, answer, ref, title, evidence }
 const add = (part, id, q, opt, ref, title, evidence) => {
   if (!opt) return;
@@ -138,6 +237,8 @@ function shlokBook(part, name, rows, cleanMeaning, cleanShlok) {
       add(part, id('d'), `${name}ના આ શ્લોકની શરૂઆત: “${x.lines.slice(0, half(x)).join(' / ')}” — તેની આગળની પંક્તિ કઈ?`,
         pick(k, bySecond, sec, rng(id('d'))), ref, name, x.shlok);
     }
+    // F: complete the meaning (wrong words are look-alikes from the books)
+    clozes(part, 'f', name, ref, x.shlok, x.meaning, x.no, 2, `${name}ના શ્લોક ${gu(x.no)}ના ભાવાર્થનું વાક્ય પૂર્ણ કરો`);
     // E: shlok number -> meaning
     add(part, id('e'), `${name}ના ${gu(x.no)} મા શ્લોકનો ભાવાર્થ કયો?`,
       pick(k, byMeaning, (j) => items[j].meaning, rng(id('e'))), ref, name, x.shlok);
@@ -161,16 +262,6 @@ const CLEAN = {
 // ---- Yogi Gita: [ref, passage]
 function yogi(part, name, rows) {
   const items = rows.map(([ref, text], i) => ({ i, ref, text: text.replace(/\s*\n\s*/g, ' ').trim() }));
-  const freq = new Map();
-  const vocab = new Set();
-  for (const x of items) for (const w of words(x.text)) {
-    freq.set(w, (freq.get(w) || 0) + 1);
-    vocab.add(w);
-  }
-  // Words of the other two books widen the supply of look-alike wrong words
-  for (const [, , m] of [...refs('shikshapatri'), ...refs('diksha')]) for (const w of words(m)) vocab.add(w);
-  const common = new Set([...freq].sort((a, b) => b[1] - a[1]).slice(0, 40).map((x) => x[0]));
-  const vocabList = [...vocab].sort();
   const sentences = items.map((x) => x.text.split(/(?<=[.?!।])\s+/).filter(Boolean));
   const allSent = items.flatMap((x, i) => sentences[i].map((s) => ({ s, i })));
   const sentTri = allSent.map((x) => trigrams(x.s));
@@ -178,39 +269,8 @@ function yogi(part, name, rows) {
   items.forEach((x, k) => {
     const part2 = x.ref.split('—')[1]?.trim() || '';
     const ref = `${name}${part2 ? ` — ${part2}` : ''}`;
-    // C: complete the sentence (up to 3 words per passage)
-    const toks = x.text.split(/(\s+)/);
-    const cand = [];
-    const inPassage = new Map();
-    for (const w of words(x.text)) inPassage.set(w, (inPassage.get(w) || 0) + 1);
-    toks.forEach((tk, ti) => {
-      const core = tk.replace(PUNCT, '');
-      // a word that appears twice would be given away by its other place
-      if (core.length >= 5 && inPassage.get(core) === 1 && !common.has(core) && !/^\s+$/.test(tk) && core === tk.replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, '')) cand.push(ti);
-    });
-    const r0 = rng(`gr-${part}-c-${k}`);
-    const chosen = [];
-    for (const ti of shuffled(cand, r0)) {
-      if (chosen.every((c) => Math.abs(c - ti) > 4)) chosen.push(ti);
-      if (chosen.length === 3) break;
-    }
-    chosen.sort((a, b) => a - b).forEach((ti, n) => {
-      const id = `gr-${part}-c-${k + 1}-${n + 1}`;
-      const r = rng(id);
-      const tk = toks[ti];
-      const core = tk.replace(PUNCT, '');
-      const pass = new Set(words(x.text));
-      for (const suffix of [2, 1]) {
-        const tail = core.slice(-suffix);
-        const pool = vocabList.filter((w) => w !== core && !pass.has(w) && w.endsWith(tail) && Math.abs(w.length - core.length) <= 2 && w.length >= 4);
-        if (pool.length < 3) continue;
-        const wrong = shuffled(pool, r).slice(0, 3);
-        const options = shuffled([core, ...wrong], r);
-        const blanked = toks.map((t, i) => (i === ti ? tk.replace(core, '_____') : t)).join('');
-        add(part, id, `${name}નું આ વાક્ય પૂર્ણ કરો: “${blanked}”`, { options, answer: options.indexOf(core) }, ref, name, x.text);
-        break;
-      }
-    });
+    // C: complete the sentence (up to 3 per passage)
+    clozes(part, 'c', name, ref, x.text, x.text, k + 1, 3, `${name}નું આ વાક્ય પૂર્ણ કરો`);
     // N: the sentence that follows
     const ss = sentences[k];
     if (ss.length > 1) {
@@ -240,6 +300,7 @@ function yogi(part, name, rows) {
 const sp = refs('shikshapatri');
 const sd = refs('diksha');
 const yg = refs('yogigita');
+buildContext([...yg.map((r) => r[1].replace(/\s*\n\s*/g, ' ')), ...sp.map((r) => CLEAN.sp(r[2])), ...sd.map((r) => CLEAN.sd(r[2]))]);
 shlokBook('sp', 'શિક્ષાપત્રી', sp, CLEAN.sp, CLEAN.same);
 shlokBook('sd', 'સત્સંગ દીક્ષા', sd, CLEAN.sd, CLEAN.sdShlok);
 yogi('yg', 'યોગી ગીતા', yg);
