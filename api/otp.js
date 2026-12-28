@@ -44,15 +44,22 @@ async function sendMail({ key, from, to, otp }) {
       htmlContent: `<p>Your Akshargnan admin login code is</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${otp}</p><p>It expires in 5 minutes.</p><p style="color:#888">If you did not try to log in, someone knows the access code: change it.</p>`,
     }),
   });
-  if (!r.ok) throw new Error(`mail ${r.status}`);
+  if (!r.ok) {
+    // Brevo's reason (e.g. unknown key, unrecognised IP) helps the admin fix the setup
+    const j = await r.json().catch(() => ({}));
+    throw new Error(`Brevo ${r.status}${j.message ? `: ${j.message}` : ''}`.slice(0, 300));
+  }
 }
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-  const { BREVO_API_KEY: key, OTP_SECRET: secret, ADMIN_EMAIL: to, OTP_FROM_EMAIL: fromEmail } = process.env;
+  // Trim: values pasted into Vercel's box can carry a trailing space or line break,
+  // which makes the API key an invalid header
+  const env = (name) => (process.env[name] || '').trim();
+  const [key, secret, to, fromEmail] = ['BREVO_API_KEY', 'OTP_SECRET', 'ADMIN_EMAIL', 'OTP_FROM_EMAIL'].map(env);
   if (!key || !secret || !to || !fromEmail) return res.status(503).json({ error: 'not-configured' });
-  const from = { email: fromEmail, name: process.env.OTP_FROM_NAME || 'Akshargnan' };
+  const from = { email: fromEmail, name: env('OTP_FROM_NAME') || 'Akshargnan' };
 
   let body = req.body;
   if (typeof body === 'string') {
@@ -73,8 +80,9 @@ export default async function handler(req, res) {
     const payload = b64url(JSON.stringify({ exp: Date.now() + TTL_MS, n: b64url(crypto.randomBytes(12)) }));
     try {
       await sendMail({ key, from, to, otp });
-    } catch {
-      return res.status(502).json({ error: 'mail' });
+    } catch (e) {
+      console.error('otp mail failed:', e.message);
+      return res.status(502).json({ error: 'mail', detail: e.message });
     }
     return res.status(200).json({ token: `${payload}.${sign(secret, payload, otp)}` });
   }

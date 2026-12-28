@@ -107,7 +107,7 @@ const KINDS = [
 async function otpCall(body) {
   const r = await fetch('/api/otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || String(r.status));
+  if (!r.ok) throw Object.assign(new Error(j.error || String(r.status)), { detail: j.detail });
   return j;
 }
 
@@ -120,8 +120,8 @@ export function Gate({ onUnlock, title }) {
   const [busy, setBusy] = useState(false);
 
   const errText = (e) =>
-    ({ code: t('adminWrongCode'), otp: t('otpWrong'), expired: t('otpExpired'), mail: t('otpMailFail'), 'not-configured': t('otpNotConfigured') })[e.message] ||
-    t('otpFail', { e: e.message });
+    (({ code: t('adminWrongCode'), otp: t('otpWrong'), expired: t('otpExpired'), mail: t('otpMailFail'), 'not-configured': t('otpNotConfigured') })[e.message] ||
+      t('otpFail', { e: e.message })) + (e.detail ? ` (${e.detail})` : '');
 
   const sendCode = async () => {
     setBusy(true);
