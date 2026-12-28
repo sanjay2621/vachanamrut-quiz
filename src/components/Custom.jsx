@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLang } from '../i18n.js';
 import { norm, searchTerms, matchesAll } from '../textSearch.jsx';
-import { customPool, pickQuestions, granthKey } from '../customQuizzes.js';
+import { customPool, pickQuestions, granthKey, EPIC_KINDS } from '../customQuizzes.js';
 
 // Custom quiz builder, shown inside the admin page: pick any Vachanamrut (all
 // questions, hidden quizzes included), question kinds and a size, generate a fixed
@@ -29,6 +29,7 @@ export default function Custom({ data, onCreate, busy }) {
   const [pPicked, setPPicked] = useState(() => new Set()); // Adhiveshan prasang numbers
   const [pQuery, setPQuery] = useState('');
   const [gPicked, setGPicked] = useState(() => new Set()); // granth shloks/passages, keys "sp:45"
+  const [ePicked, setEPicked] = useState(() => new Set()); // Ramayan/Mahabharat parts, keys "ramayan:bal"
 
   const vByNo = useMemo(() => new Map(data.vachanamruts.map((v) => [v.vachno, v])), [data]);
   const order = useMemo(() => new Map(data.vachanamruts.map((v, i) => [v.vachno, i])), [data]);
@@ -39,8 +40,31 @@ export default function Custom({ data, onCreate, busy }) {
   const nos = [...picked].sort((a, b) => order.get(a) - order.get(b));
   const prasangs = [...pPicked].sort((a, b) => a - b);
   const granth = [...gPicked];
-  const pool = customPool(data.quizzes, nos, kinds, prasangs, granth);
-  const total = nos.length + prasangs.length + granth.length;
+  const epicParts = [...ePicked];
+  const pool = customPool(data.quizzes, nos, kinds, prasangs, granth, epicParts);
+  const total = nos.length + prasangs.length + granth.length + epicParts.length;
+
+  // Ramayan / Mahabharat: one row per kanda/parva, with its question count
+  const epicGroups = useMemo(
+    () =>
+      EPIC_KINDS.map((kind) => {
+        const epic = data.epics?.[kind];
+        if (!epic) return null;
+        const count = {};
+        for (const q of data.quizzes) if (q.kind === kind) count[q.section] = (count[q.section] || 0) + q.questions.length;
+        const items = epic.parts.filter((p) => count[p.id]).map((p) => ({ key: `${kind}:${p.id}`, name: p.name, count: count[p.id] }));
+        return items.length ? { id: kind, name: epic.name, items } : null;
+      }).filter(Boolean),
+    [data]
+  );
+  const toggleEpic = (items, on) =>
+    change(() =>
+      setEPicked((prev) => {
+        const next = new Set(prev);
+        for (const p of items) on ? next.add(p.key) : next.delete(p.key);
+        return next;
+      })
+    );
 
   // Yogi Gita / Shikshapatri / Satsang Diksha: every shloka (passage) found in the granth quizzes,
   // grouped by book
@@ -126,6 +150,7 @@ export default function Custom({ data, onCreate, busy }) {
       ...nos.map((no) => vByNo.get(no)?.ref),
       ...prasangs.map((n) => `${t('prasangTab')} ${n}`),
       ...granthGroups.filter((g) => g.items.some((p) => gPicked.has(p.key))).map((g) => g.name),
+      ...epicGroups.flatMap((g) => g.items.filter((p) => ePicked.has(p.key)).map((p) => p.name)),
     ];
     return `${t('customQuizTab')} — ${refs.slice(0, 3).join(', ')}${refs.length > 3 ? ' …' : ''}`;
   };
@@ -139,6 +164,7 @@ export default function Custom({ data, onCreate, busy }) {
       nos,
       ...(prasangs.length ? { prasangs } : {}),
       ...(granth.length ? { granth } : {}),
+      ...(epicParts.length ? { epics: epicParts } : {}),
       questions: draft.map((q) => q.id),
       created: new Date().toISOString().slice(0, 10),
     }, enable);
@@ -146,6 +172,7 @@ export default function Custom({ data, onCreate, busy }) {
     setPicked(new Set());
     setPPicked(new Set());
     setGPicked(new Set());
+    setEPicked(new Set());
     setTitle('');
     setTitleEn('');
     setDraft(null);
@@ -158,8 +185,8 @@ export default function Custom({ data, onCreate, busy }) {
 
       <div className="custom-picked">
         <div className="custom-picked-head">
-          <strong>{t('customPicked', { n: num(nos.length) })}{prasangs.length > 0 && ` · ${t('customPrasangPicked', { n: num(prasangs.length) })}`}{granth.length > 0 && ` · ${t('customGranthPicked', { n: num(granth.length) })}`}</strong>
-          {total > 0 && <button type="button" className="chip" onClick={() => change(() => { setPicked(new Set()); setPPicked(new Set()); setGPicked(new Set()); })}>{t('customClear')}</button>}
+          <strong>{t('customPicked', { n: num(nos.length) })}{prasangs.length > 0 && ` · ${t('customPrasangPicked', { n: num(prasangs.length) })}`}{granth.length > 0 && ` · ${t('customGranthPicked', { n: num(granth.length) })}`}{epicParts.length > 0 && ` · ${t('customEpicPicked', { n: num(epicParts.length) })}`}</strong>
+          {total > 0 && <button type="button" className="chip" onClick={() => change(() => { setPicked(new Set()); setPPicked(new Set()); setGPicked(new Set()); setEPicked(new Set()); })}>{t('customClear')}</button>}
         </div>
         {total > 0 ? (
           <div className="custom-tags">
@@ -176,6 +203,13 @@ export default function Custom({ data, onCreate, busy }) {
                 </button>
               ) : null;
             })}
+            {epicGroups.flatMap((g) =>
+              g.items.filter((p) => ePicked.has(p.key)).map((p) => (
+                <button key={p.key} type="button" className="chip on" onClick={() => toggleEpic([p], false)}>
+                  {p.name} ✕
+                </button>
+              ))
+            )}
             {nos.map((no) => (
               <button key={no} type="button" className="chip on" onClick={() => toggle(no)} title={vByNo.get(no)?.title}>
                 {vByNo.get(no)?.ref} ✕
@@ -313,6 +347,28 @@ export default function Custom({ data, onCreate, busy }) {
                   </label>
                 ))}
               </details>
+            );
+          })}
+        </div>
+      )}
+      {epicGroups.length > 0 && (
+        <div className="custom-prasang">
+          <h3>{t('customEpicTitle')}</h3>
+          <p className="admin-note">{t('customEpicHint')}</p>
+          {epicGroups.map((g) => {
+            const allOn = g.items.every((p) => ePicked.has(p.key));
+            return (
+              <div key={g.id} className="custom-list">
+                <button type="button" className="chip custom-all" onClick={() => toggleEpic(g.items, !allOn)}>
+                  {g.name} — {allOn ? t('customUnselectShown') : t('customSelectShown', { n: num(g.items.length) })}
+                </button>
+                {g.items.map((p) => (
+                  <label key={p.key} className={ePicked.has(p.key) ? 'admin-row on' : 'admin-row'}>
+                    <input type="checkbox" checked={ePicked.has(p.key)} onChange={() => toggleEpic([p], !ePicked.has(p.key))} />
+                    <span>{p.name} <small>({num(p.count)})</small></span>
+                  </label>
+                ))}
+              </div>
             );
           })}
         </div>

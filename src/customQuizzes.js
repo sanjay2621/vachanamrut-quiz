@@ -1,6 +1,7 @@
 // Admin-made custom quizzes. Built on the admin page from any Vachanamrut (all
 // questions, hidden quizzes included) and saved in public/data/quiz-config.json as
-//   custom: [{ id: 'custom-…', title, titleEn?, nos: [vachno…], prasangs?: [prasang no…], granth?: ["sp:45"…], questions: [questionId…], created }]
+//   custom: [{ id: 'custom-…', title, titleEn?, nos: [vachno…], prasangs?: [prasang no…], granth?: ["sp:45"…],
+//              epics?: ["ramayan:bal"…], questions: [questionId…], created }]
 // Question ids are shared by both languages, so one saved quiz works in gu and en;
 // questions that exist in only one language (e.g. content questions) are skipped in
 // the other. Visibility uses the same `disabled` list as every other quiz.
@@ -21,16 +22,29 @@ export const granthKey = (id) => {
   return m ? `${m[1]}:${m[2]}` : null;
 };
 
+// Ramayan / Mahabharat quizzes (kind 'ramayan' | 'mahabharat', section = kanda/parva id):
+// a part is picked as "<kind>:<section>"
+export const EPIC_KINDS = ['ramayan', 'mahabharat'];
+const epicKeyOfQuestion = (id) => {
+  const m = /^(ramayan|mahabharat)-(\w+)-q/.exec(id);
+  return m ? `${m[1]}:${m[2]}` : null;
+};
+
 // Questions about the given Vachanamrut from the given quiz kinds, plus the questions of
 // the given Adhiveshan prasangs (kind 'prasang') and granth shloks/passages (kind 'granth'),
-// one per question id
-export function customPool(quizzes, nos, kinds, prasangs = [], granth = []) {
+// and the Ramayan / Mahabharat parts, one per question id
+export function customPool(quizzes, nos, kinds, prasangs = [], granth = [], epics = []) {
   const pick = new Set(nos);
   const pPick = new Set(prasangs);
   const gPick = new Set(granth);
+  const ePick = new Set(epics);
   const byId = new Map();
   for (const q of quizzes) {
     if (q.kind === 'custom') continue;
+    if (EPIC_KINDS.includes(q.kind)) {
+      if (ePick.has(`${q.kind}:${q.section}`)) for (const x of q.questions) byId.set(x.id, x);
+      continue;
+    }
     if (q.kind === 'prasang') {
       for (const x of q.questions) if (pPick.has(x.n)) byId.set(x.id, x);
       continue;
@@ -50,7 +64,8 @@ export function customPool(quizzes, nos, kinds, prasangs = [], granth = []) {
 export function pickQuestions(pool, count) {
   const byNo = new Map();
   for (const q of shuffle(pool)) {
-    const key = q.vachno ?? (q.n != null ? `p${q.n}` : granthKey(q.id) ? `g${granthKey(q.id)}` : q.id);
+    const key =
+      q.vachno ?? (q.n != null ? `p${q.n}` : granthKey(q.id) ? `g${granthKey(q.id)}` : epicKeyOfQuestion(q.id) || q.id);
     if (!byNo.has(key)) byNo.set(key, []);
     byNo.get(key).push(q);
   }
@@ -79,6 +94,7 @@ export function buildCustomQuizzes(quizzes, customs, lang) {
         covers: [...new Set(questions.map((q) => q.vachno).filter((v) => v != null))],
         ...(c.prasangs?.length ? { prasangs: c.prasangs } : {}),
         ...(c.granth?.length ? { granth: c.granth } : {}),
+        ...(c.epics?.length ? { epics: c.epics } : {}),
         questions,
       };
     })
