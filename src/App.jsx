@@ -14,6 +14,7 @@ import Sankali from './components/Sankali.jsx';
 import Psm from './components/Psm.jsx';
 import Saar from './components/Saar.jsx';
 import AdminTabs from './components/AdminTabs.jsx';
+import HighlightsPage, { HighlightBar } from './components/Highlights.jsx';
 import { buildCustomQuizzes } from './customQuizzes.js';
 import { isAdminUnlocked } from './storage.js';
 import { PickBar } from './components/PickBox.jsx';
@@ -33,6 +34,8 @@ import { LangContext, makeT } from './i18n.js';
 //              #/prasang   (પ્રસંગ page: prasangs added from photos on the admin page)
 //              #/saar   (વચનામૃત સાર section: subjects of each Vachanamrut with short answers)
 //              #/psm[/<part>-<n> | /topic/<topicId> | /touching]   (PSM જીવનચરિત્ર section: prasangs by topic)
+//              #/highlights   (text the reader highlighted, kept in this browser)
+//              #/prapti/build   (admin: make the next પ્રાપ્તિનો વિચાર range from site prasangs)
 const ADMIN = 'enabledisablequizes';
 const ADMIN_TABS = ['create', 'host', 'suggestions', 'prashna', 'add-prasang', 'builder', 'shastra'];
 
@@ -69,7 +72,7 @@ function shuffle(arr) {
 }
 
 // Header sections other than the quiz one
-const OTHER_SECTIONS = ['prapti', 'saar', 'adhiveshan', 'prasang', 'psm', 'videos'];
+const OTHER_SECTIONS = ['prapti', 'saar', 'adhiveshan', 'prasang', 'psm', 'videos', 'highlights'];
 
 // Each language has its own generated data file
 const DATA_URL = { gu: '/data/quizzes.json', en: '/data/quizzes.en.json' };
@@ -305,6 +308,8 @@ export default function App() {
     content = <Psm arg={route.arg} arg2={route.arg2} />;
   } else if (route.page === 'pravachan') {
     content = <Pravachan id={route.arg} itemKey={route.arg2} />;
+  } else if (route.page === 'highlights') {
+    content = <HighlightsPage />;
   } else if (error) {
     content = <div className="center-msg">{t('loadError', { e: error })}</div>;
   } else if (!data) {
@@ -376,6 +381,11 @@ export default function App() {
                 <a href="#/titles" className={route.page === 'titles' ? 'active' : ''}>{t('navTitles')}</a>
               </>
             )}
+            <a href="#/highlights" className={route.page === 'highlights' ? 'icon-btn on' : 'icon-btn'} aria-label={t('hlTitle')} title={t('hlTitle')}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="currentColor" d="M15.2 3.4 20.6 8.8 11 18.4l-5.4-5.4 9.6-9.6zM4.9 13.7l5.4 5.4-1.6 1.6H3.3v-5.4l1.6-1.6zM3 22h18v-1.5H3V22z" />
+              </svg>
+            </a>
             <button
               className="lang-btn"
               onClick={toggleLang}
@@ -403,6 +413,7 @@ export default function App() {
           {content}
         </main>
         <PickBar page={route.page} arg={route.arg} />
+        <HighlightBar />
         <footer className="footer">
           {t('footerSource')}{' '}
           <a href="https://www.anirdesh.com/vachanamrut/" target="_blank" rel="noreferrer">

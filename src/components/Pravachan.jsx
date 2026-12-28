@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { norm, Highlight, snippet, searchTerms } from '../textSearch.jsx';
 import { useLang } from '../i18n.js';
 import PickBox from './PickBox.jsx';
+import { Highlightable } from './Highlights.jsx';
 import AdminTabs from './AdminTabs.jsx';
 import { isAdminUnlocked, isPravachanUnlocked } from '../storage.js';
 import { CODE_HASH, Gate } from './Admin.jsx';
@@ -117,6 +118,7 @@ export default function Pravachan({ id, itemKey }) {
         <p className="pv-meta">
           {[current.kind, current.date, current.duration && `${t('pravachanTime')} ${current.duration}`].filter(Boolean).join(' · ')}
         </p>
+        <Highlightable id={`pv-${current.id}`} title={current.title}>
         {current.sections.map((s, si) => (
           <section key={si} className="pv-section">
             {s.heading && <h2>{s.heading}</h2>}
@@ -156,6 +158,7 @@ export default function Pravachan({ id, itemKey }) {
             })}
           </section>
         ))}
+        </Highlightable>
         {current.source && <p className="pv-source">{t('praptiSource')} {current.source}</p>}
       </article>
     );

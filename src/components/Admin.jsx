@@ -17,8 +17,9 @@ import { buildCustomQuizzes } from '../customQuizzes.js';
 // only in this browser, and Vercel redeploys the site.
 //
 // The access code is only a gate for the page. It is checked in the browser
-// against its SHA-256 hash, so the code itself is not in the site files, but this
-// is not real security: the GitHub token is what actually protects the data.
+// against its SHA-256 hash, so the code itself is not in the site files; a second
+// step emails a one-time code (api/otp.js). The unlock itself is still a flag in
+// this browser, so the GitHub token is what actually protects the data.
 export const CODE_HASH = '460d7b810b0ab8e55d8519736ed6d40e651a3392e0a0dc1cc798a332facdcc34';
 const REPO = 'sanjay2621/vachanamrut-quiz';
 const BRANCH = 'main';
@@ -100,22 +101,93 @@ const KINDS = [
   { id: 'granth', label: 'granthTab' },
 ];
 
+// Two steps: the access code, then a one-time code emailed to the admin by the
+// serverless function api/otp.js (see there). In `npm run dev` there is no /api, so
+// the second step is skipped locally; the production build always needs it.
+async function otpCall(body) {
+  const r = await fetch('/api/otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || String(r.status));
+  return j;
+}
+
 export function Gate({ onUnlock, title }) {
   const { t } = useLang();
   const [code, setCode] = useState('');
-  const [wrong, setWrong] = useState(false);
-  const submit = async (e) => {
-    e.preventDefault();
-    const h = await sha256(code);
-    if (h === CODE_HASH) {
-      setAdminUnlocked(h);
-      onUnlock();
-    } else {
-      setWrong(true);
+  const [otp, setOtp] = useState('');
+  const [token, setToken] = useState(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const errText = (e) =>
+    ({ code: t('adminWrongCode'), otp: t('otpWrong'), expired: t('otpExpired'), mail: t('otpMailFail'), 'not-configured': t('otpNotConfigured') })[e.message] ||
+    t('otpFail', { e: e.message });
+
+  const sendCode = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      const j = await otpCall({ action: 'send', code });
+      setToken(j.token);
+      setOtp('');
+    } catch (e) {
+      setError(errText(e));
+    } finally {
+      setBusy(false);
     }
   };
+
+  const submitCode = async (e) => {
+    e.preventDefault();
+    const h = await sha256(code);
+    if (h !== CODE_HASH) return setError(t('adminWrongCode'));
+    if (import.meta.env.DEV) {
+      setAdminUnlocked(h);
+      return onUnlock();
+    }
+    sendCode();
+  };
+
+  const submitOtp = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await otpCall({ action: 'verify', token, otp });
+      setAdminUnlocked(CODE_HASH);
+      onUnlock();
+    } catch (err) {
+      setError(errText(err));
+      setBusy(false);
+    }
+  };
+
+  if (token)
+    return (
+      <form className="admin-gate" onSubmit={submitOtp}>
+        <h1>{title || t('adminTitle')}</h1>
+        <p className="admin-note">{t('otpSent')}</p>
+        <label htmlFor="admin-otp">{t('otpLabel')}</label>
+        <input
+          id="admin-otp"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={6}
+          autoFocus
+          value={otp}
+          onChange={(e) => {
+            setOtp(e.target.value.replace(/\D/g, ''));
+            setError('');
+          }}
+        />
+        {error && <p className="admin-error">{error}</p>}
+        <button className="btn btn-primary" type="submit" disabled={otp.length !== 6 || busy}>{t('otpLogin')}</button>
+        <button className="btn btn-ghost" type="button" onClick={sendCode} disabled={busy}>{t('otpResend')}</button>
+      </form>
+    );
+
   return (
-    <form className="admin-gate" onSubmit={submit}>
+    <form className="admin-gate" onSubmit={submitCode}>
       <h1>{title || t('adminTitle')}</h1>
       <label htmlFor="admin-code">{t('adminCode')}</label>
       <input
@@ -126,11 +198,11 @@ export function Gate({ onUnlock, title }) {
         value={code}
         onChange={(e) => {
           setCode(e.target.value);
-          setWrong(false);
+          setError('');
         }}
       />
-      {wrong && <p className="admin-error">{t('adminWrongCode')}</p>}
-      <button className="btn btn-primary" type="submit" disabled={!code}>{t('adminUnlock')}</button>
+      {error && <p className="admin-error">{error}</p>}
+      <button className="btn btn-primary" type="submit" disabled={!code || busy}>{busy ? t('otpSending') : t('adminUnlock')}</button>
     </form>
   );
 }

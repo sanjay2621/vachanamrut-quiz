@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.js';
 import PickBox from './PickBox.jsx';
+import { Highlightable } from './Highlights.jsx';
 import PraptiGuide from './PraptiGuide.jsx';
 import PraptiVideos from './PraptiVideos.jsx';
 import PraptiQuotes from './PraptiQuotes.jsx';
-import { isPraptiDone, setPraptiDone } from '../storage.js';
+import PraptiBuilder from './PraptiBuilder.jsx';
+import { isPraptiDone, setPraptiDone, isAdminUnlocked } from '../storage.js';
+import { CODE_HASH } from './Admin.jsx';
 
 const MINUTES = 15;
 
@@ -101,16 +104,20 @@ export default function Prapti({ prapti, date }) {
   const videos = date === 'videos';
   const krutarth = date === 'krutarth';
   const hari = SHOW_HARILILAMRUT && date === 'harililamrut';
+  // Builder for the next range: unlocked admin only
+  const admin = isAdminUnlocked(CODE_HASH);
+  const build = admin && date === 'build';
   return (
     <div className="prapti">
       <nav className="chips prapti-tabs prapti-subtabs">
-        <a className={guide || videos || krutarth || hari ? 'chip' : 'chip on'} href="#/prapti">{t('praptiTabDaily')}</a>
+        <a className={guide || videos || krutarth || hari || build ? 'chip' : 'chip on'} href="#/prapti">{t('praptiTabDaily')}</a>
         <a className={guide ? 'chip on' : 'chip'} href="#/prapti/guide">{t('praptiTabGuide')}</a>
         <a className={videos ? 'chip on' : 'chip'} href="#/prapti/videos">{t('praptiTabVideos')}</a>
         <a className={krutarth ? 'chip on' : 'chip'} href="#/prapti/krutarth">{t('praptiTabKrutarth')}</a>
         {SHOW_HARILILAMRUT && <a className={hari ? 'chip on' : 'chip'} href="#/prapti/harililamrut">{t('praptiTabHarililamrut')}</a>}
+        {admin && <a className={build ? 'chip on' : 'chip'} href="#/prapti/build">{t('praptiTabBuild')}</a>}
       </nav>
-      {guide ? <PraptiGuide /> : videos ? <PraptiVideos /> : krutarth ? <PraptiQuotes file="prapti-krutarth" /> : hari ? <PraptiQuotes file="prapti-harililamrut" /> : <Daily prapti={prapti} date={date} />}
+      {build ? <PraptiBuilder /> : guide ? <PraptiGuide /> : videos ? <PraptiVideos /> : krutarth ? <PraptiQuotes file="prapti-krutarth" /> : hari ? <PraptiQuotes file="prapti-harililamrut" /> : <Daily prapti={prapti} date={date} />}
     </div>
   );
 }
@@ -162,6 +169,7 @@ function Daily({ prapti, date }) {
       </section>
 
       {lang !== 'gu' && <p className="subject-note">{t('praptiGuOnly')}</p>}
+      <Highlightable id={`prapti-${fromOf(day)}`} title={day.title}>
       {day.intro && <p className="prapti-intro">{day.intro}</p>}
 
       <h2 className="prapti-h">{t('praptiPrasangs')}</h2>
@@ -184,10 +192,11 @@ function Daily({ prapti, date }) {
       </ol>
 
       <h2 className="prapti-h">{t('praptiVichar')}</h2>
-      <p className="subject-note">{t('praptiHow', { n: MINUTES })}</p>
+      <p className="subject-note" data-hl-skip>{t('praptiHow', { n: MINUTES })}</p>
       <ul className="vichar-list">
         {day.vichar.map((v, i) => <li key={i}>{v}</li>)}
       </ul>
+      </Highlightable>
 
       <Timer key={doneKey} dateKey={doneKey} />
 

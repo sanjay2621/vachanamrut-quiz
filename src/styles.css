@@ -747,3 +747,58 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .granth-pick .chip { cursor: pointer; }
 .granth-pick .chip input { margin-right: 6px; }
 .btn.disabled { opacity: .5; pointer-events: none; }
+
+/* Highlighter (components/Highlights.jsx): drawn with the CSS Custom Highlight API */
+[data-hl] { -webkit-user-select: text; user-select: text; }
+[data-hl] [data-hl-skip] { -webkit-user-select: none; user-select: none; }
+::highlight(hl-yellow) { background-color: #ffe56b; color: #1a1a1a; }
+::highlight(hl-green) { background-color: #b6f0b0; color: #1a1a1a; }
+::highlight(hl-pink) { background-color: #ffc2dc; color: #1a1a1a; }
+:root[data-theme='dark'] ::highlight(hl-yellow) { background-color: #8a7400; color: #fff; }
+:root[data-theme='dark'] ::highlight(hl-green) { background-color: #2f6b2a; color: #fff; }
+:root[data-theme='dark'] ::highlight(hl-pink) { background-color: #8a2f57; color: #fff; }
+.hl-bar { position: fixed; z-index: 60; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); }
+.hl-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; }
+.hl-dot-yellow { background: #ffe56b; }
+.hl-dot-green { background: #b6f0b0; }
+.hl-dot-pink { background: #ffc2dc; }
+.hl-remove { font: inherit; font-size: .9rem; border: 0; background: none; color: var(--text); cursor: pointer; padding: 2px 6px; }
+.icon-btn.on { color: var(--primary); border-color: var(--primary); }
+.topnav a.icon-btn { padding: 0; }
+.hl-page h1 { font-size: 1.4rem; }
+.hl-group { margin: 18px 0; }
+.hl-group h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.hl-group h2 small { color: var(--muted); font-weight: 400; }
+.hl-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hl-item { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); border-left: 6px solid #ffe56b; }
+.hl-item-green { border-left-color: #b6f0b0; }
+.hl-item-pink { border-left-color: #ffc2dc; }
+
+/* Prasang subjects (PickBox TagBox) */
+.tagbox { margin: 0 0 10px; }
+.tagbox .chip.tag, .chip.tag { font-size: .82rem; padding: 3px 10px; }
+.tagbox-label { font-size: .85rem; color: var(--muted); align-self: center; }
+.tagbox-input { font: inherit; font-size: .9rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); min-width: 140px; }
+.btn-sm { padding: 4px 12px; font-size: .85rem; }
+
+/* Prapti builder (components/PraptiBuilder.jsx) */
+.pb h1 { font-size: 1.4rem; }
+.pb-form { display: grid; gap: 10px; margin: 10px 0; }
+.pb label { display: grid; gap: 4px; font-size: .9rem; color: var(--muted); }
+.pb input:not([type='checkbox']), .pb textarea { font: inherit; color: var(--text); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); width: 100%; box-sizing: border-box; }
+.pb-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pb-picked { display: grid; gap: 12px; padding-left: 22px; }
+.pb-picked li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; }
+.pb-picked-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.pb-picked-head small { color: var(--muted); }
+.pb-results { list-style: none; padding: 0; display: grid; gap: 10px; }
+.pb-results li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.pb-results li.on { border-color: var(--primary); }
+.pb .pb-result-head { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: 1rem; cursor: pointer; }
+.pb-result-head span { display: grid; }
+.pb-result-head small { color: var(--muted); }
+.pb-snippet, .pb-text p { font-size: .92rem; margin: 6px 0; }
+.link-btn { font: inherit; border: 0; background: none; color: var(--primary); cursor: pointer; padding: 0; }
+.pb-actions { display: flex; gap: 10px; margin: 14px 0; }
+.pb-more-topics { margin: 6px 0; }
+.pb-more-topics summary { cursor: pointer; color: var(--muted); font-size: .9rem; }

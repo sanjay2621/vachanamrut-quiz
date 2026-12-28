@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
 import PickBox from './PickBox.jsx';
+import { Highlightable } from './Highlights.jsx';
 
 // Sub-tabs of Prapti no Vichar that list quotes in sections: #/prapti/krutarth (prapti-krutarth.json, by guru)
 // and #/prapti/harililamrut (prapti-harililamrut.json, by theme).
@@ -23,7 +24,7 @@ export default function PraptiQuotes({ file }) {
   if (!data) return <div className="center-msg">{t('loading')}</div>;
 
   return (
-    <>
+    <Highlightable id={file} title={data.sections[0]?.title || file}>
       {data.sections.map((s, si) => (
     <section key={s.title} className="prasang prapti-block">
       <h2 className="prapti-h">{s.title}</h2>
@@ -48,6 +49,6 @@ export default function PraptiQuotes({ file }) {
     </section>
       ))}
       {data.source && <p className="prapti-source">{t('praptiSource')} {data.source}</p>}
-    </>
+    </Highlightable>
   );
 }

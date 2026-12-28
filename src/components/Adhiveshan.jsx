@@ -8,6 +8,7 @@ import { norm, Highlight, snippet, searchTerms, matchesAll } from '../textSearch
 // into public/data/adhiveshan.json (gu) and adhiveshan.en.json (en):
 // { categories: [{ name, nos }], prasangs: [{ n, cat, title, paras }] }.
 import PickBox from './PickBox.jsx';
+import { Highlightable } from './Highlights.jsx';
 
 const DATA_URL = { gu: '/data/adhiveshan.json', en: '/data/adhiveshan.en.json' };
 
@@ -48,9 +49,11 @@ export default function Adhiveshan({ n }) {
         <p className="pv-kicker">{t('adhNumber', { n: num(current.n) })} · {data.categories[current.cat]?.name}</p>
         <h1>{current.title}</h1>
         <PickBox pick={{ key: `adh-${lang}-${current.n}`, source: `${t('prasangTab')} ${num(current.n)}`, title: current.title, text: current.paras.join('\n') }} />
-        {current.paras.map((x, i) => (
-          <p key={i} className="pv-p">{x}</p>
-        ))}
+        <Highlightable id={`adh-${lang}-${current.n}`} title={current.title}>
+          {current.paras.map((x, i) => (
+            <p key={i} className="pv-p">{x}</p>
+          ))}
+        </Highlightable>
         <nav className="adh-nav">
           {prev ? <a className="btn btn-ghost" href={`#/adhiveshan/${prev.n}`}>← {num(prev.n)}. {prev.title}</a> : <span />}
           {next && <a className="btn btn-ghost" href={`#/adhiveshan/${next.n}`}>{num(next.n)}. {next.title} →</a>}

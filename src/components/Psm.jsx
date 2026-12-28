@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLang } from '../i18n.js';
 import { norm, Highlight, snippet, searchTerms, matchesAll } from '../textSearch.jsx';
 import PickBox from './PickBox.jsx';
+import { Highlightable } from './Highlights.jsx';
 
 // PSM જીવનચરિત્ર (#/psm, #/psm/<part>-<n>, #/psm/topic/<topicId>, #/psm/touching): the prasangs of
 // "બ્રહ્મસ્વરૂપ શ્રી પ્રમુખસ્વામી મહારાજ" (one book per part), OCRed and proofread from the PDF.
@@ -144,7 +145,9 @@ export default function Psm({ arg, arg2 }) {
           ))}
         </div>
         {paras ? (
-          paras.map((x, k) => <Para key={k} text={x} />)
+          <Highlightable id={`psm-${current.id}`} title={current.title}>
+            {paras.map((x, k) => <Para key={k} text={x} />)}
+          </Highlightable>
         ) : (
           <div className="center-msg">{t('loading')}</div>
         )}

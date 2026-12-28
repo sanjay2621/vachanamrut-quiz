@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
 import PickBox from './PickBox.jsx';
+import { Highlightable } from './Highlights.jsx';
 import PrasangTabs from './PrasangTabs.jsx';
 import { norm, Highlight, searchTerms, matchesAll } from '../textSearch.jsx';
 
@@ -62,9 +63,11 @@ export default function PrasangPage() {
               {g.items.map((p) => (
                 <article key={p.id} className="pv-prasang">
                   <PickBox pick={{ key: `own-${p.id}`, source: `${t('prasangTitle')}: ${g.s}`, title: `${g.s} — ${p.text.slice(0, 40)}…`, text: p.text }} />
-                  {p.text.split(/\n\s*\n/).map((x, i) => (
-                    <p key={i} className="prasang-para"><Highlight text={x} terms={terms} /></p>
-                  ))}
+                  <Highlightable id={`own-${p.id}`} title={g.s}>
+                    {p.text.split(/\n\s*\n/).map((x, i) => (
+                      <p key={i} className="prasang-para"><Highlight text={x} terms={terms} /></p>
+                    ))}
+                  </Highlightable>
                 </article>
               ))}
             </section>

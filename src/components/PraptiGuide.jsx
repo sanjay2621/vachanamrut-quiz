@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
 import PickBox from './PickBox.jsx';
+import { Highlightable } from './Highlights.jsx';
 
 // #/prapti/guide: the "પ્રાપ્તિનો વિચાર" booklet (public/data/prapti-guide.json). Its charts
 // are nested lists ({ t, c: [children] }). Gujarati in both languages.
@@ -33,7 +34,7 @@ export default function PraptiGuide() {
   if (!guide) return <div className="center-msg">{t('loading')}</div>;
 
   return (
-    <>
+    <Highlightable id="prapti-guide" title={t('praptiTabGuide')}>
       {guide.blocks.map((b, i) => {
         if (b.type === 'tree') {
           return (
@@ -61,6 +62,6 @@ export default function PraptiGuide() {
         );
       })}
       {guide.source && <p className="prapti-source">{t('praptiSource')} {guide.source}</p>}
-    </>
+    </Highlightable>
   );
 }
