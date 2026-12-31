@@ -364,7 +364,7 @@ export default function App() {
             </span>
           </a>
           <nav className="topnav">
-            {/* Sections: Vachanamrut Quiz, પ્રાપ્તિનો વિચાર, અધિવેશન પ્રસંગ, PSM જીવનચરિત્ર, આશીર્વાદ વિડિયો */}
+            {/* Sections: Quiz, પ્રાપ્તિનો વિચાર, અધિવેશન પ્રસંગ, PSM જીવનચરિત્ર, આશીર્વાદ વિડિયો */}
             <span className="sections" role="tablist" aria-label={t('sectionsLabel')}>
               <a href="#/prapti" className={route.page === 'prapti' ? 'section on' : 'section'}>{t('sectionPrapti')}</a>
               <a href="#/home" className={!OTHER_SECTIONS.includes(route.page) ? 'section on' : 'section'}>{t('sectionQuiz')}</a>
