@@ -32,3 +32,27 @@ S27@5=પ્રભુભક્તિ ઉપર ઘણો પ્યાર|bhakti,
 S28|bhido,seva,gnan|1|five vehicles to Kathmandu; gives water to thirsty labourers himself; "look at the cause (God), not only the scenery"; "from satsang a fall is harder to recover"
 S29|bhakti,mahima|0|Kathmandu to Pokhara; Nilkanth Varni places, orange tree legend at Seti Ganga
 S30|bhakti|0|Annapurna view, Butol (Butwal) of Nilkanth Varni, return to India
+S31|bhido,bhakti,seva|0|Ayodhya, Chhapaiya on nirjala ekadashi, feeds devotees farali and shows every place; heat exhaustion on way to Varanasi
+S32|gnan,nirmani,samp|1|Allahabad boat ride: "charanamrut is in agna"; "owner is God, we are sadhus"; jumps from two-storey human pyramid into Triveni; "let hurtful things flow away"
+S33|bhakti,kalji|1|leaving Allahabad: was anything taken for Thakorji's evening offering; checks vegetables, flour, forgotten chillies; boards sants on moving train
+S34|sahan,nirmani|1|steps out of second class at Khandwa; three wedding processions pass through his sabha, sits unruffled
+S35|kalji,samjan,bhakti|0|Indore: saves devotees' taxi fare; "keep Thakorji's murti ahead"; consoles host whose business opening fell through
+S36|sahan,nirmani|2|other branch temple sants speak against him seeing him; he does darshan and bows to the speaker with Jai Swaminarayan
+S37|gnan,samaj,bhido,samp|1|adivasi villages, seven villages on nirjala; new rug first for Thakorji; keep the side of a haribhakta even if he speaks ill
+S37@9=સંત વિના સાચી કોણ કહે|dharma,gnan|0|Mokhadi: stands till women's seating maryada arranged; horsemen swept into river story
+S37@17=સત્‌-યુગની એંધાણી|utsav,samaj|1|International bal mahotsav at Vidyanagar; adivasi boy's speech on how parents gave up liquor
+S38|nirmani,dharma|1|after grand stage sits on bare planks behind curtain to talk to devotee; jumps sideways off step to avoid woman
+S39|utsav,prerna|0|bal mahotsav competitions, remand home boys' de-addiction skit, child health camp
+S40|karuna,het,seva|2|blind Manilal brings saved Rs 429 to repay grain sent by mandir; Swami refuses: "not help but duty"; tells him give a twentieth, not tenth
+S41|seva,prerna|0|Machhi samaj hostel bhumipujan, returns their 101 rupees as Thakorji's gift
+S41@10=માથાં નમાવતું કાર્ય|utsav,nirmani|0|bal mahotsav closing on his 29th pramukh varni day; ministers praise, he gives credit to God
+S42|vairagya,ramuj|1|asked where the pramukh shawl is: "check the panchang, it is year 2006"; never asked after any award or city key
+S43|bhakti,bhido|1|padharamnis in summer heat; umbrella offered: "hold it over Thakorji, everything is included"
+S44|mahima,het|1|slow-minded sevak Mahiji teased by youths: "stay here, nobody lets me rest either"; calls such sevaks muktas
+S44@4=કરે પારમપાર પ્યાર|het,ramuj|2|child cries he missed the competition due to illness; Swami stops letters, watches his mono-acting, laughs
+S45|samaj|1|Rampura: liquor village turned satsangi, Chhagan mama's account "body is the house of the jiv"
+S46|dharma,kalji,bhido|1|huts by torchlight; wash chulha; checks no garlic in food at new mumukshu's house
+S47|karuna,samaj,bhido,het|2|walks in rain hut to hut, seated on buffalo trough; "leaving addictions is lakhs of rupees to us"; embraces adivasis
+S48|karuna,het,bhido|2|Naginbhai went blind before darshan; Swami walks through rain and mud to Dholikui and gives kanthi
+S49|bhido,prerna|0|walks in mud to Samapur; "we must prepare karyakars"; eye check finds cataract coming
+S50|kalji,gnan,nirmani|1|headlights fail, driver ignores advice, car in pit; baby says let's do Pramukh Swami's arti: "say Shriji Maharaj's"; "radio of bhakti"
