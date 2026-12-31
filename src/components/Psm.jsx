@@ -57,6 +57,7 @@ export default function Psm({ arg, arg2 }) {
   const [texts, setTexts] = useState({});
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('all');
+  const [part, setPart] = useState('all');
 
   useEffect(() => {
     if (indexCache) return undefined;
@@ -165,16 +166,17 @@ export default function Psm({ arg, arg2 }) {
   // List: filtered by route (topic / touching), year chips and search
   const topic = arg === 'topic' ? arg2 : null;
   const touchingOnly = arg === 'touching';
-  const base = idx.prasangs.filter((p) => (!topic || p.topics.includes(topic)) && (!touchingOnly || p.touching));
+  const inPart = part === 'all' ? idx.prasangs : idx.prasangs.filter((p) => p.part === part);
+  const base = inPart.filter((p) => (!topic || p.topics.includes(topic)) && (!touchingOnly || p.touching));
   const shown = base.filter((p) => year === 'all' || p.year === year);
   const searching = terms.length > 0;
   const loadingText = searching && needParts.some((part) => !texts[part]);
   const results = searching
     ? shown.filter((p) => (hay.has(p.id) ? matchesAll(hay.get(p.id), terms) : matchesAll(norm(p.title), terms)))
     : [];
-  const touching = idx.prasangs.filter((p) => p.touching);
+  const touching = inPart.filter((p) => p.touching);
   const today = touching[todayIndex(touching.length)];
-  const count = (f) => idx.prasangs.filter(f).length;
+  const count = (f) => inPart.filter(f).length;
   const years = idx.years.filter((y) => base.some((p) => p.year === y.year));
 
   return (
@@ -184,7 +186,7 @@ export default function Psm({ arg, arg2 }) {
       <p className="pv-meta">
         {topic || touchingOnly
           ? t('psmFiltered', { n: num(base.length) })
-          : t('psmIntro', { n: num(idx.prasangs.length), a: num(touching.length) })}
+          : t('psmIntro', { n: num(inPart.length), a: num(touching.length) })}
       </p>
       {(topic || touchingOnly) && <a className="pv-back" href="#/psm">← {t('psmAll')}</a>}
 
@@ -194,6 +196,25 @@ export default function Psm({ arg, arg2 }) {
           <strong>{today.title}</strong>
           <span>{today.topics.map(topicName).join(' · ')}</span>
         </a>
+      )}
+
+      {idx.parts.length > 1 && (
+        <div className="sections psm-parts">
+          {['all', ...idx.parts.map((p) => p.n)].map((n) => (
+            <button
+              key={n}
+              type="button"
+              className={part === n ? 'section on' : 'section'}
+              aria-pressed={part === n}
+              onClick={() => {
+                setPart(n);
+                setYear('all');
+              }}
+            >
+              {n === 'all' ? t('all') : t('psmPart', { n: num(n) })}
+            </button>
+          ))}
+        </div>
       )}
 
       <input

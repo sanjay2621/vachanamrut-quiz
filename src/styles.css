@@ -472,6 +472,9 @@ img { -webkit-user-drag: none; }
 .psm .chips a.chip { text-decoration: none; color: inherit; }
 .psm .chips a.chip.on { color: var(--primary-ink); }
 .psm-topics, .psm-years { margin: 6px 0 10px; }
+.psm-parts { margin: 6px 0 12px; }
+.psm-parts button.section { border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.psm-parts button.section.on { background: var(--primary); }
 .psm-tags { margin: 6px 0 16px; }
 .psm-touch { border-color: #c0392b; color: #c0392b !important; }
 .psm-heart { color: #c0392b; }
