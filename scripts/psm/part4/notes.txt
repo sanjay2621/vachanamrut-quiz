@@ -364,3 +364,26 @@ S328|utsav,guru|0|Amreli mandir pratishtha; memory of Dhasa station
 S328@6=સુખ ઈચ્છે તે સંસારનું|gnan,nirmani,dharma|1|"the murti is being carved within"; dislikes welcomes
 S329|dharma,guru|1|keep dharma in business; Shastriji Maharaj and Nirgun Swami quarrel
 S330|bhakti,kalji,seva|2|shade for Thakorji; youth drops paan shop plan and serves satsang
+S331|guru,samjan|1|pratishthas; Mahant Swami: Maharaj is present through one gate
+S332|sahan,seva|2|long speech till one; then 45 home visits before eating
+S333|samjan,gnan|1|"set" means going wherever the saint moves you; Muslim optician's devotion
+S333@6=સાધુતાની સુવર્ણમુદ્રા|nirmani,vairagya,sahan|1|refuses silver coin, has it placed before Thakorji
+S333@10=સુખ કરે ને દુઃખ હરે|karuna,utsav|1|full dakshina to the old Brahmin; pours water at the rain festival
+S334|gnan,guru|1|"sent by Maharaj"; childhood questions
+S335|guru,utsav|1|to Abu; Yogi Jayanti talks and Yogiji memories
+S335@10=આશારૂપી ભભૂતિ લગાવવી|dharma,gnan,sahan|1|smear the ash of command; offer yourself to the yagna
+S336|dharma,guru|1|does not let an old woman wash his feet; Guru Shikhar by doli
+S337|gnan,samjan|1|talks at Abu on upasana and being good to please God
+S338|gnan,samjan,dharma|1|questions and answers; "God is ours and we are God's"
+S339|guru,nirmani|2|corrects a kirtan line that put his name in place of Yogiji Maharaj
+S340|guru,gnan|1|most memorable event: meeting Shastriji Maharaj
+S341|seva,nirmani|1|on his Pramukh anniversary sits with sadhus shelling beans
+S342|nirmani,bhakti|1|avoids the flower swing and crown; stands to sing prayer
+S343|nirmani,samp|2|"you are like the crown on my head"
+S344|karuna,mahima|1|"his running has paid off": rabari gets darshan
+S345|vairagya,gnan|0|"we cast no spell": youths becoming sadhus
+S346|sahan,kalji|1|truck: load eleven tons; 98 villages in 55 days after the festival
+S347|samp,seva,mahima|1|hand the secretariat to him; camp on mandir management
+S348|samjan,seva,bhakti|1|no fault in God; correct rather than find faults
+S349|guru,seva,samp|1|seeds of Gunatit bicentenary; keep old satsang
+S350|karuna,nirmani,seva|2|answers concern for his health: the body is meant to be worn out
