@@ -28,15 +28,22 @@ async function ask(model, key, prompt) {
   return JSON.parse(text);
 }
 
+// Busy (503) and rate-limit (429) answers usually pass, so both models are tried again
+const WAITS = [0, 5000, 15000, 30000];
+
 async function askJson(key, prompt) {
   let last;
-  for (const model of MODELS) {
-    try {
-      return await ask(model, key, prompt);
-    } catch (e) {
-      last = e;
-      if (e.status && !RETRY_NEXT.includes(e.status)) break;
+  for (const wait of WAITS) {
+    if (wait) await new Promise((done) => setTimeout(done, wait));
+    for (const model of MODELS) {
+      try {
+        return await ask(model, key, prompt);
+      } catch (e) {
+        last = e;
+        if (e.status && !RETRY_NEXT.includes(e.status)) throw e;
+      }
     }
+    if (!RETRY_NEXT.includes(last.status) || last.status === 404) break;
   }
   throw last;
 }
