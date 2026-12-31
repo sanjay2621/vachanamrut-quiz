@@ -483,3 +483,33 @@ S442|karuna,kalji,samp|2|thorn in foot; climbs stairs to see an injured driver
 S443|nirmani,guru|1|"it all came through Shastriji Maharaj"
 S444|seva,nirmani,samjan|2|one who worships God is great; accept any seva or change
 S445|dharma,gnan|1|the true meaning of truth; keep the vows
+S446|samjan,seva,sahan|2|sow while it is time; serve village mandirs, manage with what you get
+S447|gnan,bhakti,samjan|1|keep bhajan in every work; bind to the Satpurush, not the activity
+S448|mahima,nirmani,kalji|1|"our country is Akshardham"; visits a sick parshad daily
+S449|bhakti,prerna|2|starts katha though everyone is busy preparing the rathyatra
+S450|utsav,bhakti|0|Rathyatra at Sarangpur
+S451|vairagya,nirmani|2|refuses the new car for days; "without katha the atma weakens"
+S452|bhakti|2|grieves at missing both artis
+S453|seva,prerna,samp|2|what can we do for the Sanstha; one thought, one aim
+S454|prerna,seva,guru|2|shibir talk on satsang tours: make this message last thousands of years
+S455|karuna,nirmani,samp|2|writes condolence to the family of a bitter critic
+S456|bhakti,mahima|1|British professor: "I feel only the joy of God"
+S457|het,sahan|1|leaves the Mercedes for a rickety matador; 70 padhramnis
+S458|dharma,bhakti|1|love with niyam; darshan of Thakorji first
+S459|seva,prerna,samjan|2|youths' questions: why he travels despite hardship
+S460|gnan,mahima|1|"I turn the mala for you"; the sant is Hari himself
+S461|vairagya|1|will not wear spectacle frames that look like gold
+S462|samjan,kalji|1|be practical; make allowances for devotees
+S463|dharma|1|goes down wet stairs to keep niyam
+S464|het,karuna,kalji|2|takes a youth along in his own car; do not delay arti
+S465|bhakti,dharma|1|accepts no garland, sends all to Thakorji
+S466|karuna,sahan|2|rides home in the rickshaw of a new devotee through rain
+S467|bhakti,gnan|1|the mandir and Maharaj-Swami are our world
+S468|bhakti,seva|1|only an ideal servant can swing God
+S469|karuna,het,kalji|2|hospital visits one after another; gives cashews to a beggar
+S470|chamatkar|1|knows the patient is in the general ward
+S471|nirmani,samp,gnan|1|honours Shankaracharya; "if you want God come here"
+S472|vairagya,utsav|1|"why this bother?" at the decorated seat
+S473|vairagya|1|asks for the plain hand fan
+S474|nirmani,mahima|2|"why not Maharaj's photo? we are all right without"
+S475|vairagya,prerna,seva|1|has flowers removed for a plain stool; organised work is no burden
