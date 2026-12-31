@@ -387,3 +387,24 @@ S347|samp,seva,mahima|1|hand the secretariat to him; camp on mandir management
 S348|samjan,seva,bhakti|1|no fault in God; correct rather than find faults
 S349|guru,seva,samp|1|seeds of Gunatit bicentenary; keep old satsang
 S350|karuna,nirmani,seva|2|answers concern for his health: the body is meant to be worn out
+S351|seva,dharma,bhakti|1|balance accounts monthly; "you are our internal auditor"
+S352|guru,samjan,samp,seva|2|"from the start my aim was to please Shastriji Maharaj"
+S353|bhakti,samjan|1|put Thakorji first; command is realisation
+S354|guru,prerna|0|talks to new sadhus; God makes satsang as he wills
+S355|gnan,utsav|1|"met Hari face to face": what it means
+S356|nirmani,samp|1|"my own wish cannot rule"
+S357|bhakti,dharma|1|look at Thakorji, was it offered; arti to the murti not to him
+S358|sahan,dharma,kalji|2|car breaks in rain; pushes it, keeps midnight rule
+S358@7=...આવતો નથી વળી અંત|bhakti,sahan,dharma|1|sings godi while travelling; reaches Nadiad after nine hours
+S359|vairagya|1|takes ektana vow despite health
+S360|seva,mahima|0|Gandhian praises the management of the Nagar
+S361|samjan,gnan|1|Maharaj did it; story of the king and the brahmin's son
+S362|samjan,samp|1|why things are disorderly: to remove our nature
+S363|chamatkar,vairagya|1|youth's 104 stones pass; Swami keeps fasting
+S364|guru,nirmani|2|"do not put my name in place of Yogiji Maharaj"
+S365|bhakti,guru|1|mandir is greater than home; memory of Shastriji Maharaj at Kandari
+S366|vairagya,sahan|1|breaking the vow made him ill
+S367|sahan,samjan|1|mother Diwaliba passes away
+S368|seva,prerna|1|satsang is God's job: give an hour daily
+S369|guru,gnan|0|keep prasad; Shastriji Maharaj and the empty tin
+S370|karuna,gnan|1|gives fruit to poor children first; living by command is progress
