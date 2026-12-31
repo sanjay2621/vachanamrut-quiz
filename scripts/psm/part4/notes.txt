@@ -1,7 +1,7 @@
 # S|topics|touch(0-2)|summary  (touch 2 = હૃદયસ્પર્શી)
 S1|bhakti,dharma,seva|0|new year 1979: rose garland at Bhayli saved to offer Thakorji; fasts on ekadashi but works; padharamni by rickshaw in narrow lanes of Kapadvanj; 15 villages in 10 days
 S2|bhido,samjan,kalji|2|car broke down going to Pithai katha; Swami walks to crossroads and waves at trucks himself, none stop; reaches 1:15, sweet katha; same face when 8 cars escort him later
-S3|chamatkar,bhakti,samp|1|Sokhada pratishtha: coin stuck in child's throat out with Akshar Deri water; new dentures offered to Thakorji first; Thikariya: Nawab and Gunatitanand story, "all are ours"
+S3|chamatkar,bhakti|1|Sokhada pratishtha: coin stuck in child's throat comes out with Akshar Deri water; new dentures offered to Thakorji first
 S4|samaj,gnan,prerna|1|teachers' shibir at Pratapnagar: teacher freed from drink weeps at his feet; "first become rich in virtues"
 S5|bhido,guru,seva|1|120 padharamnis in a day; memory of running to hold train seat for Shastriji Maharaj; tribals at Moti Bej ready to hear katha till 4 am, "I see God in you all"
 S6|karuna,samaj,nirmani|2|tribal villages: liquor to sadachar, 120 children given kanthi sing "Swami showed us the way"; stops devotee praising him: "I asked you to do katha"
@@ -563,3 +563,4 @@ S486@15=નવલાં તે નેહ વધારિયા|het,chamatkar|1|u
 S487@7=ભક્તવત્સલ દીનબંધુ નામ રે|het,kalji|2|finds a devotee's chappal in the New Year crowd
 S487@13=ભગવાનનું બધું મધુર|gnan,mahima|1|all that is God's is divine
 S504@5=રહેશે એનું અવિચળ નામ|mahima,dharma|2|honours pilgrims; fasts on seeing an eclipse
+S3@9=બધા આપણા અને આપણે બધાના|samp,mahima,chamatkar|1|Thikariya pratishtha welcomed by Muslim brothers; Nawab and Gunatitanand story: "all are ours"
