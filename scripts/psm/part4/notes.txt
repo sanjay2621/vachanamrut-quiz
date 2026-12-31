@@ -197,3 +197,38 @@ S187|karuna,het,samaj|2|after lunch with envoys blesses two African dishwashers:
 S188|vairagya|1|will not recline first-class seat: why indulge for a little while
 S189|nirmani,seva|2|on his pramukh varni day sets the microphone for a singing sadhu
 S190|gnan,het|0|asked to touch the dilruba: "let us play raga Sukhiyo"
+S191|samaj,seva|1|raas with Africans in a church: removing poverty is human duty, religions should work together
+S192|gnan,kalji|1|"written blessing is of no use, only what is in the jiv"; asks whether the sadhu needs his shawl
+S193|vairagya,dharma|1|9,000 at Royal Albert Hall; on farali day wishes it were nirjala
+S194|nirmani|1|teases the sadhu asking for Mercedes: at home you were breaking clods
+S195|dharma|1|eats in the garden rather than on a carpet that spoils purity of food
+S196|vairagya|0|asks not to lay out so much annakut prasad: put two or three things
+S197|samp,samjan|1|Englishman: learnt in four hours what 26 years had not; "do not wet kumkum"
+S198|dharma,samp,gnan|1|"such talk should not reach me"; do not leave satsang if your suggestion fails; take the murti inside
+S199|vairagya,sahan|2|refuses new air conditioner; "eyes are quite gone" yet tours until cataract ripens
+S200|gnan,bhakti|1|BBC and ITV show him; "joy of God comes like joy of food and sleep"
+S201|samaj,utsav|0|World Religions Conference at Wembley: as rivers go to the sea all dharmas lead to God
+S201@8=વિના ચમત્કાર, અહીં નમસ્કાર|nirmani,samaj|1|"Maharaj was capable, we are his das"; Chief Rabbi walks him to the door
+S202|vairagya,prerna|0|"becoming a sadhu is the best of works"
+S203|het,chamatkar|1|three-year-old sings; "go, I give you God's murti"
+S204|bhakti,mahima|1|keeps Maharaj ahead of himself on stage; "I am here", pointing to the murti
+S204@8=દેવળે ડંકા વાગે|samaj,dharma|1|meets Archbishop of Canterbury: let a Christian be a true Christian, a Hindu a true Hindu
+S205|utsav,prerna|0|youth exchange tie with mayor and carry Swami on shoulders
+S205@9=અમારા માનવંતા મહેમાન|mahima|0|Air Tanzania puts his picture on its stall as honoured guest
+S205@12=સુહૃદભાવનું શિખર|samp,nirmani|2|late pathramni causes quarrel; he says the fault is mine, forgive me
+S206|utsav|0|Alperton: helicopter showers flowers before the elephant procession
+S207|bhakti,nirmani,utsav|2|on elephant in rain holds umbrella over Thakorji and gets drenched himself
+S207@10=મેલી તન સુખની તાણ|sahan,vairagya|1|refuses salt bath for fatigue: "living in dust, what taste for scented oil"
+S208|nirmani,bhakti|1|"his wish prevails", pointing to Thakorji
+S209|het,kalji|2|on the day of the great procession listens to a youth sing a whole kirtan over phone from Germany
+S210|dharma,gnan|1|scolds untidy kitchen; darshan of prasadi Shikshapatri in Bodleian: only joy
+S211|mahima|0|after the London procession: praised as pragat Brahmaswarup
+S212|samp,prerna,nirmani|1|"stay small and you will become great"; speaks to youth on nirjala night
+S213|nirmani,gnan|1|"write anyway; insult is felt by a king, we are not that"
+S214|mahima,samaj,utsav|0|Muktananda Baba of Siddha Yoga: he is the very form of Yogiji Maharaj
+S215|bhakti,prerna|0|children ask what he likes most; "no holiday in bhajan"
+S216|vairagya,nirmani|1|dislikes photo sessions: "why keep clicking?"
+S217|dharma,vairagya|1|would not wear a raincoat to see Niagara; serve during bicentenary
+S218|gnan,vairagya|1|no sharbat during katha; "just renounce, God and sant will bring vairagya"
+S219|chamatkar,samaj|1|Canadian Solicitor General: his words that Trudeau would return came true
+S220|vairagya,samjan|2|suitcase used as stool: "whatever is there will do"
