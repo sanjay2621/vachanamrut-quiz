@@ -296,3 +296,23 @@ S272|bhakti,kalji|2|keeps the utsav murti with him for seven months; will not si
 S273|utsav|0|foundation of Swaminarayan Nagar for the bicentenary
 S274|utsav,bhakti|1|Vadodara procession: "Maharaj is seated on the elephant"
 S275|nirmani,utsav|2|diamond jubilee: "you all give me blessings"
+S276|utsav,mahima|1|Vadodara festival; scholar: "he is a chintamani to free us from worry"; first meal at 3 pm
+S277|dharma|2|girls come near the stage; deeply pained, bathes and fasts
+S278|nirmani,gnan|1|"a spiritual wonderland"; honour given to God
+S278@7=એટલે ઊભો થઈને બોલું છું|seva,nirmani,samp,prerna|1|stands to teach volunteers to serve humbly without expecting comfort
+S279|seva,nirmani,dharma|1|sleep on floor, give beds to guests; returns the Brahmins' donation with more
+S280|mahima,gnan|0|a sixteen-anna Satpurush is needed
+S281|nirmani,seva|1|"send us for oil, we go for oil"; leader follows
+S282|utsav,sahan,bhakti|0|grand reception in Gondal; "our heads are offered for God"
+S283|karuna,het|2|visits a half-built house, lifts a plank himself, sits on a cement sack
+S284|vairagya|1|starts phalahar on each sud nom without announcing greatness
+S285|bhakti,nirmani|1|seats Thakorji on the sofa and sits on mattress
+S285@4=નાની પણ નોંધનીય ઘટના|bhakti,utsav|1|village children give saved pocket money
+S286|utsav,seva,dharma|1|"we will die but please God"; cuts long tassel of his mala
+S287|karuna,prerna|2|goes to the shop himself to accept seva; son who opposed falls at his feet
+S287@10=નવી ભાત પાડતો ધર્મ|seva,utsav,mahima|0|rally of two thousand volunteers in Surat
+S288|het,kalji|2|does not miss a devotee waiting for him despite rush
+S289|karuna,kalji|1|walks dusty ravine villages against doctors' orders
+S289@5=અવગુણ ન જુએ અર્ભના|karuna,dharma,sahan|1|travels far for one devotee's vow; insists new sadhus shave head
+S289@14=ત્રણેયનું એક સ્વરૂપ|seva,sahan,bhakti|1|seven villages, seventy-five home visits in a day, unburdened by the festival
+S290|sahan|1|"it is not in my fate to eat hot food"
