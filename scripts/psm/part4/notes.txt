@@ -9,3 +9,26 @@ S7|chamatkar,karuna,bhido|1|60 padharamnis in mud huts, showers flowers even at 
 S8|het,chamatkar|2|Derol visit cancelled by organisers, devotee waits and goes home; jeep breaks down exactly at Derol, mechanic is his nephew, Swami spends half hour at his house
 S9|bhido,kalji,nirmani|2|nirjala padharamnis till 3:15; "take the photo in Akshardham"; changes dhotiyu away from the lamp so Narayan Bhagat can keep reading
 S10|het,samaj,samp|1|Zinzavadar, Lakhiyani: 70 padharamnis, ends addictions on village feast day; tells Kariyani kothari to ask for whatever is needed from Sarangpur
+S11|bhakti,kalji|1|Ugamedi procession: Thakorji cramped on tractor bench, Swami makes proper seat with pillows before sitting easy
+S12|bhakti,bhido,vairagya|1|110 padharamnis at Damnagar, same face walking or in Impala; washes grapes one by one for Thakorji; "shine the petromax on Thakorji's rath, not me"
+S13|bhakti,dharma,kalji|2|after 83 padharamnis and procession, sants say cheshta was done; he catches it, gets up from bed and sings cheshta, sleeps at 1 am
+S14|nirmani,seva,samjan|1|advice: village dharmado goes to main mandir first; lifts Doctor Swami's used plate himself, pours water for Narayan Bhagat
+S15|bhido,dharma,bhakti|1|nirjala ekadashi: 16 hours, about six villages, pratishtha, padharamnis, sabha till 11:15
+S16|utsav,samaj,nirmani|0|Bhagatji Maharaj 150th at Mahuva: grand procession; "celebrating is easy, his humility is hard"; donates for hospital X-ray machine
+S17|samaj,karuna,het|2|Talaja: Rishubha "sarkar", drunk, ashamed to come near; "come sit close, we came for you"; gives up liquor in two minutes, keeps vow for life
+S18|bhakti,dharma|2|finds murtis not bathed after eclipse, scolds pujari; "bapa, what are you doing" - "this bapo is nothing without that Bapa (Thakorji)"
+S19|vairagya|1|wants torn dhotiyu stitched rather than new; next day stands in the wet cloth until old dhotiyu is brought
+S20|gnan,mahima,utsav|0|Mumbai: "we are all in one train to Akshardham"; katha on mahima of sant; inaugurates Swaminarayan Chowk
+S21|bhakti,dharma|1|Mumbai: Yogiji's open door; skips dinner and water since Thakorji is asleep; "has the cap been offered to Thakorji?"; addict to take niyam before Thakorji, not him
+S22|gnan,bhakti|0|Raipur, Durg, Rourkela: nishkam bhakti, Vyapakanand Swami revived a mare and Shriji disliked it
+S23|utsav,seva|0|Calcutta bicentenary: 400+ devotees, procession, Chitrakoot janmotsav, eye camp in Sundarban
+S23@6=શિર સાટે કંઠી રાખવી|dharma|1|Hamiragachhi shibir game: team removes two youths' kanthis; "never take it off, even in play"; firm in niyam, check children's rooms
+S24|nirmani,guru,kalji|0|sants sing no shloks at meals, stops praise of himself: ashtak of Maharaj-Swami and guru parampara first; teaches "jay" order
+S25|seva,karuna,het|1|Calcutta felicitations; at Dhanbad asks a glass of sharbat be sent to the driver first
+S25@7=એક યાદગાર સંધ્યા|karuna,samaj|2|Ganga by boat; asks extra ten rupees for boatmen, poor (some Muslim) refuse all 63: "your blessing is worth more", give it to your mandir; "we will do mahapuja for you"
+S26|bhido,nirmani,kalji|2|pushing cars on river sand; at night carries own mattress to terrace at 3 am without waking attendant; enters Nepal
+S27|bhakti,utsav|0|Adivarah pilgrimage by boat and climb; turns car back for Mahant Swami left behind
+S27@5=પ્રભુભક્તિ ઉપર ઘણો પ્યાર|bhakti,dharma,kalji|2|khichdi not offered to Thakorji, sant says yes; Swami finds out, goes without food; "never forget Maharaj when coming to me"
+S28|bhido,seva,gnan|1|five vehicles to Kathmandu; gives water to thirsty labourers himself; "look at the cause (God), not only the scenery"; "from satsang a fall is harder to recover"
+S29|bhakti,mahima|0|Kathmandu to Pokhara; Nilkanth Varni places, orange tree legend at Seti Ganga
+S30|bhakti|0|Annapurna view, Butol (Butwal) of Nilkanth Varni, return to India
