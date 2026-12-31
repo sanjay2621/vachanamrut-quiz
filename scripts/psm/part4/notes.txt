@@ -56,3 +56,54 @@ S47|karuna,samaj,bhido,het|2|walks in rain hut to hut, seated on buffalo trough;
 S48|karuna,het,bhido|2|Naginbhai went blind before darshan; Swami walks through rain and mud to Dholikui and gives kanthi
 S49|bhido,prerna|0|walks in mud to Samapur; "we must prepare karyakars"; eye check finds cataract coming
 S50|kalji,gnan,nirmani|1|headlights fail, driver ignores advice, car in pit; baby says let's do Pramukh Swami's arti: "say Shriji Maharaj's"; "radio of bhakti"
+S51|kalji,nirmani|2|Surat puja: "pray to Maharaj, not to bapa"; stops waste of kanku and nadachhadi threads
+S52|vairagya,bhakti|1|keep Akshar-Purushottam photo in car; picks the plainest spectacle frame: "this suits us"
+S53|dharma|1|kirtan aradhana tickets mixed: "I come only if women sit separately"
+S54|karuna,het,nirmani|2|prays Skylab falls in sea; waits in garage to meet host's brother-in-law; gets out of car, squats on road for polio child
+S55|nirmani,samjan,seva|2|in rain holds umbrella himself over sant carrying Thakorji; "we put the burden on God" - why calm under crown
+S56|bhakti,gnan|1|places Thakorji on the high seat and sits below; "education without character devours"
+S57|gnan,sahan|0|Atladara ekadashi: bearing is tapas, accept niyam's bond
+S58|karuna,samaj|1|day with abandoned, disabled, mentally challenged and remand home children; recalls carrying stones for Atladara mandir
+S59|het,kalji|1|Guru Punam: notices Ravjibhai got no arti thali, has Mahant Swami give his
+S60|gnan,samjan|1|"running a house even dogs do; renouncing is the brave one's work"; gives katha while unwell
+S61|gnan,karuna|0|Narada pursues old man through bull, frog, dog, snake births: great men do not give up on a jiv
+S62|het,kalji|1|asks after a devotee's son who stays away, calls him back to seva; recognises old classmate
+S63|guru,nirmani,ramuj|1|steps up every house in Khambhat; takes bus right to Purushottampura; history of pramukh varni shawl; "mine was in a 60,000 bus, Shastriji walked with bundles"
+S64|gnan,karuna|0|visits sick devotee then ravisabha; "sitting in mandir is our forest"
+S65|prerna,mahima|1|crosses mud on brick stubs: "walk behind me, nothing will go wrong"
+S66|prerna,dharma|0|Bhadran youth talk: bicentenary must come even in sleep; keep correcting children
+S67|het,bhido|2|old devotee came panting through mud; Swami himself drives him to bus stand and waits till he boards
+S68|gnan,samjan|0|raksha bandhan: blind and lame looters story, keep faith unblinking
+S69|gnan,mahima|0|firm nishtha is samadhi; his shoe falling into Kosi gorge; human body is the boat
+S70|samaj,karuna|1|Vadodara jail satsang sabha, 600 prisoners sing and weep; same evening kirtan at Laxmivilas palace
+S71|seva,samaj,karuna|2|Morbi flood: volunteers clean 1,361 buildings in mud and corpses, hand in valuables, feed 5,000 Muslims on Eid
+S72|bhakti,dharma|1|arrives early for parayan; performs arti with a child; "please Maharaj with fasting"; not even a thought of sweets
+S73|gnan,dharma,samjan|1|carpenter analogy: give your mind to God and wait; everything lies in obedience
+S73@6=સાદા-સરળ શબ્દોની પ્રચંડ શક્તિ|samaj,seva,mahima|1|radio appeal for Morbi volunteers brings a flood of devotees; new books
+S74|karuna,samaj,seva|2|tours flooded Morbi, comforts victims, "we have come to give, not to take"
+S75|karuna,samaj,seva|2|tailor who lost seven in family; asks volunteers to see victims as family, serve to please God
+S76|het,kalji,bhido|2|Manibhai dies: night drive, bathes body, shoulders palanquin barefoot, "consider me your father"
+S77|gnan,nirmani,prerna|1|children's question and answer: "we are servants, not God"
+S78|het,sahan,kalji|1|keeps home visits despite chest pain; asks lame aspirant be seated in front of car
+S79|dharma,gnan|1|three things to note in diary: why we took initiation, obedience, discipline
+S80|dharma,bhakti|1|climbs ladder to help with spire stones; will not eat coconut before it is offered to Thakorji
+S81|het,mahima|1|guides a child's hand to write his first numeral; says 22 maunds of dudhpak and exactly the cook's extra is left
+S82|het,dharma|2|skips farali until an elder saint's loving trick; stops in the dark until devotees from Africa catch up
+S83|gnan,samjan|1|"we got a fine share": pure saint and nishchay; sit the full two hours of sabha
+S84|vairagya,nirmani,samjan|1|pours water out of silver glass into steel; car breaks down, arrives in a rickshaw
+S85|het,kalji,nirmani|2|two youths fall off motorbike; during his own welcome sabha takes the injured foot in hand and blesses
+S86|bhakti,sahan|2|stays in school without electricity; gives own seat for Thakorji; installs amalsara on smruti mandir
+S87|bhakti,sahan|1|first volume of Shriji's full biography; pathramni by lantern, needs a hand to walk at night
+S88|dharma,samaj|1|has welcome cloth removed so no woman treads on it; police training centre welcome, gives Shikshapatri
+S89|gnan,seva,kalji|1|makes sure milk is served; annakut: that darbar gives lakhs, this one gives Akshardham
+S90|kalji,prerna,bhakti|2|remembers ghee for khichdi and whether it is warm; presses for Akshardham plans: "think of it even in sleep"
+S91|gnan,bhakti|1|student-day memories of rations; "wash the nutcracker before breaking sugar for Thakorji"
+S92|nirmani,bhakti,mahima|1|"we have come to take blessings"; goes back for darshan a second time
+S93|sahan,prerna|0|two "certificates" of health from doctor and police: no objection to touring now
+S94|sahan,dharma,seva|1|eyesight dimming yet keeps touring; dispensary that became Surat hospital; saves needless fare
+S95|bhakti,seva,mahima|1|foundation stone of Mumbai shikharbaddha mandir: this seva is written in Akshardham
+S96|samjan,gnan|1|"we carry no burden, we have placed it on Shriji and our gurus"
+S97|utsav|0|59th birthday festival at Rajkot with 10,000 devotees; rests at one in the night
+S98|utsav,bhakti|0|Shri Hari Jayanti: 200 arti, "happiness like sitting in Akshardham"
+S99|nirmani,samjan|2|car runs out of fuel; takes a hired rickshaw days after the grand procession
+S100|nirmani,bhakti,seva|1|"Junagadh's jogi has been found"; sits on floor, not cot, while thal is offered on floor
