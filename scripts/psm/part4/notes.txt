@@ -408,3 +408,28 @@ S367|sahan,samjan|1|mother Diwaliba passes away
 S368|seva,prerna|1|satsang is God's job: give an hour daily
 S369|guru,gnan|0|keep prasad; Shastriji Maharaj and the empty tin
 S370|karuna,gnan|1|gives fruit to poor children first; living by command is progress
+S371|bhakti,guru|2|asks surgery time be changed so Thakorji need not be woken early
+S372|sahan,bhakti|2|gallbladder surgery; "all is fine", sends Thakorji to the utsav
+S373|guru,sahan,mahima|1|talks over two hours on Shastriji Maharaj from the hospital bed
+S374|vairagya,bhakti|1|"no need for such a showy room"
+S375|het,nirmani|2|"I mix with you so you can speak freely; I would wear out my body"
+S376|kalji,dharma,sahan|1|night train darshan at every station; bathe Thakorji in clean water
+S377|gnan,guru|1|the guru's seat is never vacant
+S378|het,nirmani|2|shows the surgery wound to sadhus; "they have a right"
+S379|utsav,guru|1|flag for the Gunatit bicentenary
+S380|samjan,gnan|1|see success even in failure
+S381|kalji,seva|1|inspection of mandir works, remembers every detail
+S382|het|0|"You all go in puja"
+S383|kalji,karuna|2|takes Thakorji himself so a barefoot sadhu is not pricked
+S384|prerna,samjan|1|diary: put into life what you write
+S385|nirmani|0|"first time I got it wrong"
+S386|bhakti,guru|2|pained that the katha was cut short
+S387|utsav,het,seva|1|Loya shakotsav: rolls rotlas and serves
+S388|karuna,sahan|2|squeezes into the back seat to give an old devotee a place
+S389|bhakti,dharma,samjan|1|asks for katha again; no moksha elsewhere; no shoes in old days
+S390|nirmani,samjan|2|gives first garland to another; refused entry, unmoved
+S391|het,guru|1|remembers old companions
+S392|guru|0|story of "lagrik"
+S393|karuna,sahan|1|rides a rickshaw; names all 23 bungalows
+S394|karuna,vairagya,prerna|1|returns half the donation; sarpanch gives up liquor
+S395|dharma,samaj|1|no compromise on prohibition
