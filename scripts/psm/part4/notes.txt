@@ -316,3 +316,28 @@ S289|karuna,kalji|1|walks dusty ravine villages against doctors' orders
 S289@5=અવગુણ ન જુએ અર્ભના|karuna,dharma,sahan|1|travels far for one devotee's vow; insists new sadhus shave head
 S289@14=ત્રણેયનું એક સ્વરૂપ|seva,sahan,bhakti|1|seven villages, seventy-five home visits in a day, unburdened by the festival
 S290|sahan|1|"it is not in my fate to eat hot food"
+S291|karuna,seva,prerna|1|visits Harijan quarter and mother's native village
+S291@10=મને ઊભો કરો !|sahan,bhakti,seva|2|legs stiffen: "help me stand"; stays in a school room; bathe Thakorji too
+S292|karuna,seva|1|helps a poor Brahmin; how the name Pramukh Swami began
+S293|dharma,gnan,sahan|1|no food after midnight; "this brahmagnan is false" about addiction
+S294|bhakti,prerna|0|boredom at the mandir is the lowest
+S295|utsav,seva|0|"this is happening for the first time": bicentenary preparation
+S296|utsav|0|description of Swaminarayan Nagar
+S297|samjan,samp|1|festival goes on despite riots; "Maharaj will make all well"
+S298|utsav|0|bicentenary festival inaugurated
+S299|nirmani,vairagya|1|goes to the conference in an ordinary jeep
+S300|samp,utsav|0|sadhus of all traditions gather
+S301|nirmani,samp,mahima|1|chairman of welcome yet sits in a corner; sadhus praise him
+S302|kalji,sahan|1|gout, yet goes to every corner; will eat first so servers need not wait
+S303|utsav,mahima|0|visitors feel his greatness amid troubled Ahmedabad
+S304|utsav|0|music programmes and poem on the Nagar
+S304@7=માણસ માણસે ઝઘડવું નહીં|samp,utsav|1|dogs fight; man should not fight man
+S304@13=આપે પરને માન તે ઘણું|nirmani,guru,kalji|2|prostrates to his old teacher in front of the crowd
+S305|chamatkar,prerna|1|bootlegger Mahadev gives up addictions through darshan
+S306|kalji,sahan|2|water tank bursts; laughs and comforts the sadhu in charge
+S307|chamatkar,mahima|2|gives kanthi fulfilling Yogiji Maharaj's promise eleven years on
+S307@12=આવનાર ગુણ લેશે તો સેવા|seva,het|1|climbs four floors to a devotee; blesses volunteers
+S308|utsav,het|1|takes the inner route to meet devotees; main festival and procession
+S308@11=અહો આપણાં ભાગ્ય અપાર|utsav,bhakti|1|grand procession; keeps eyes lowered until mandir darshan
+S309|karuna,prerna,utsav|1|life prisoners sing bhajans at the festival
+S310|utsav,mahima,gnan|0|yagna; "Shriji Maharaj is not absent"
