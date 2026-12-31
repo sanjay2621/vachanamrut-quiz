@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
 import { getGeminiKey, setGeminiKey } from '../storage.js';
 import { setPicks, usePicks } from '../picks.js';
-import { keywords, findRefs, compose, assemble } from '../pravachanAI.js';
+import { keywords, findRefs, compose, assemble, selectPrasangs } from '../pravachanAI.js';
+import { findPrasangs } from '../prasangPool.js';
 import { ghRead, ghWrite } from './Admin.jsx';
 
 // Admin tab #/enabledisablequizes/builder: a pravachan from the ticked prasangs.
@@ -10,6 +11,8 @@ import { ghRead, ghWrite } from './Admin.jsx';
 const PATH = 'public/data/pravachan-made.json';
 const DRAFT = 'vachanamrut-quiz:builder-draft';
 const EMPTY = { pravachans: [] };
+const MIN = 2;
+const MAX = 30;
 
 const readDraft = () => {
   try {
@@ -26,7 +29,7 @@ const move = (list, i, by) => {
 };
 
 export default function Builder({ token }) {
-  const { t, num } = useLang();
+  const { t, num, lang } = useLang();
   const picks = usePicks();
   const [draft, setDraft] = useState(() => ({ topic: '', blocks: null, refs: [], extras: [], ...readDraft() }));
   const [key, setKey] = useState(getGeminiKey);
@@ -34,6 +37,8 @@ export default function Builder({ token }) {
   const [status, setStatus] = useState(null);
   const busy = status?.kind === 'busy';
   const { topic, blocks, refs, extras } = draft;
+  const count = draft.count ?? '10';
+  const validCount = Number.isInteger(Number(count)) && count >= MIN && count <= MAX;
   const patch = (x) => setDraft((d) => ({ ...d, ...x }));
 
   useEffect(() => {
@@ -44,18 +49,50 @@ export default function Builder({ token }) {
     }
   }, [draft]);
 
-  const make = async () => {
-    if (blocks && !window.confirm(t('builderRemake'))) return;
+  // The links and scripture lines for these prasangs, in this order
+  const write = async (list, words) => {
+    setStatus({ kind: 'busy', msg: t('builderFinding') });
+    const found = await findRefs(words);
+    setStatus({ kind: 'busy', msg: t('builderWriting') });
+    const j = await compose(key, topic.trim(), list, found);
+    patch({ blocks: assemble(j, list, found), refs: found, extras: j.extras || [] });
+  };
+
+  const run = async (job) => {
     try {
-      setStatus({ kind: 'busy', msg: t('builderFinding') });
-      const found = await findRefs(await keywords(key, topic.trim()));
-      setStatus({ kind: 'busy', msg: t('builderWriting') });
-      const j = await compose(key, topic.trim(), picks, found);
-      patch({ blocks: assemble(j, picks, found), refs: found, extras: j.extras || [] });
-      setStatus({ kind: 'ok', msg: t('builderCheck') });
+      await job();
     } catch (e) {
       setStatus({ kind: 'err', msg: t('builderFail', { e: e.message }) });
     }
+  };
+
+  // From the ticked prasangs
+  const make = () => {
+    if (blocks && !window.confirm(t('builderRemake'))) return;
+    run(async () => {
+      setStatus({ kind: 'busy', msg: t('builderFinding') });
+      await write(picks, await keywords(key, topic.trim()));
+      setStatus({ kind: 'ok', msg: t('builderCheck') });
+    });
+  };
+
+  // From the subject alone: the prasangs are chosen too, replacing the ticked ones
+  const create = () => {
+    if ((blocks || picks.length) && !window.confirm(t('builderReplace'))) return;
+    run(async () => {
+      const n = Number(count);
+      setStatus({ kind: 'busy', msg: t('builderChoosing') });
+      const words = await keywords(key, topic.trim());
+      const candidates = await findPrasangs(words, { t, num, lang }, Math.max(n * 3, 30));
+      if (!candidates.length) {
+        setStatus({ kind: 'err', msg: t('builderNone') });
+        return;
+      }
+      const list = await selectPrasangs(key, topic.trim(), words, candidates, n);
+      setPicks(list);
+      await write(list, words);
+      setStatus({ kind: 'ok', msg: list.length < n ? `${t('builderFew', { n: num(list.length) })} ${t('builderCheck')}` : t('builderCheck') });
+    });
   };
 
   // Added blocks go just before સમાપન
@@ -149,6 +186,20 @@ export default function Builder({ token }) {
       )}
 
       <section className="no-print">
+        <label className="custom-field">
+          <strong>{t('builderTopic')}</strong>
+          <input value={topic} onChange={(e) => patch({ topic: e.target.value })} />
+        </label>
+        <label className="custom-field">
+          <strong>{t('builderCount', { min: num(MIN), max: num(MAX) })}</strong>
+          <input type="number" min={MIN} max={MAX} value={count} onChange={(e) => patch({ count: e.target.value })} />
+        </label>
+        <div className="custom-create">
+          <button type="button" className="btn btn-primary" disabled={busy || !key || !validCount || !topic.trim()} onClick={create}>
+            {t('builderCreate')}
+          </button>
+        </div>
+
         <h2>{t('builderPicked', { n: num(picks.length) })}</h2>
         {!picks.length && <p className="admin-note">{t('builderNoPicks')}</p>}
         {picks.map((p, i) => (
@@ -157,15 +208,13 @@ export default function Builder({ token }) {
             {tools(picks, i, setPicks)}
           </div>
         ))}
-        <label className="custom-field">
-          <strong>{t('builderTopic')}</strong>
-          <input value={topic} onChange={(e) => patch({ topic: e.target.value })} />
-        </label>
-        <div className="custom-create">
-          <button type="button" className="btn btn-primary" disabled={busy || !key || !picks.length || !topic.trim()} onClick={make}>
-            {t('builderMake')}
-          </button>
-        </div>
+        {picks.length > 0 && (
+          <div className="custom-create">
+            <button type="button" className="btn btn-ghost" disabled={busy || !key || !topic.trim()} onClick={make}>
+              {t('builderMake')}
+            </button>
+          </div>
+        )}
       </section>
 
       {status && <p className={`admin-status ${status.kind} no-print`}>{status.msg}</p>}

@@ -92,6 +92,31 @@ export async function findRefs(words) {
 
 const cut = (s, n) => (s.length > n ? `${s.slice(0, n)} …` : s);
 
+// Part of the prasang around the first keyword, enough for the AI to judge it
+function excerpt(text, terms) {
+  const at = Math.min(...terms.map((w) => text.indexOf(w)).filter((i) => i >= 0), text.length);
+  const start = at < text.length ? Math.max(0, at - 200) : 0;
+  return cut(text.slice(start), 700);
+}
+
+// The n candidates that fit the subject best, in the order they should be told
+export async function selectPrasangs(key, topic, words, candidates, n) {
+  if (candidates.length <= 1) return candidates;
+  const want = Math.min(n, candidates.length);
+  const j = await askJson(
+    key,
+    `BAPS સ્વામિનારાયણ સત્સંગ પ્રવચન. વિષય: "${topic}".
+નીચેના પ્રસંગોમાંથી વિષયને સૌથી સારી રીતે સમજાવતા બરાબર ${want} પ્રસંગો પસંદ કરો અને પ્રવચનમાં કહેવાના ક્રમમાં ગોઠવો. એક જ ઘટના બે વાર ન લો.
+JSON: {"ids": [પ્રસંગ નંબર, …]}
+
+${candidates.map((p, i) => `[${i + 1}] ${p.title}\n${excerpt(p.text, words)}`).join('\n\n')}`
+  );
+  const picked = [...new Set((j.ids || []).map(Number))].map((i) => candidates[i - 1]).filter(Boolean);
+  // A short answer is filled up with the best keyword matches
+  for (const p of candidates) if (picked.length < want && !picked.includes(p)) picked.push(p);
+  return picked.slice(0, want);
+}
+
 export async function keywords(key, topic) {
   const j = await askJson(
     key,
