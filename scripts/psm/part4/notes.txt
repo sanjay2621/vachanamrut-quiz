@@ -257,3 +257,26 @@ S237|samjan,gnan|1|how to be free of worry: leave everything to Maharaj
 S238|kalji,dharma|2|youth taking eggs for TB: "we are very hurt"; youth gives up all addictions
 S239|gnan,bhakti|1|under anaesthesia saw only sadhus and Thakorji
 S240|vairagya|0|"I never form any habit"
+S241|bhakti,kalji|1|even in illness: celebrate the bicentenary grandly; "have all devotees eaten?"
+S242|mahima,gnan,samjan|1|keep hearing names of devotees; "your faults too will be removed without your knowing"
+S243|dharma|1|second eye operation; keeps dharma and arti even in hospital
+S244|gnan,vairagya|1|listens to scripture constantly; comet will destroy earth: no fear for us
+S245|vairagya,gnan,seva|1|refuses new footwear; talks on obeying like Bhagatji
+S246|bhakti,mahima,karuna|1|"only ten, read a little more"; climbs stairs against doctors' orders for a devotee
+S247|vairagya,seva|1|will not let a bigger van be hired despite hitting the head
+S248|bhakti,dharma,mahima|1|fine climate is where devotees are; "write offered to Thakorji"; goes to mandir despite cold
+S249|vairagya,nirmani|1|corrects a letter in dim light; objects to new footwear bought for him
+S249@4=ગમગીનીમાં પડઘાતી ગુરુભક્તિ|guru,het|2|weeps on hearing of Shastriji Maharaj's passing
+S249@12=પીઝાનો પ્રેમ, ઉપવાસનો નેમ|het,prerna|1|feeds youths pizza, then asks for waterless ekadashi fast
+S250|nirmani,het|1|gives prasad to children generously; "we used to graze cattle"
+S251|bhakti,vairagya|1|new spectacles offered to Thakorji first; indifferent to body over gallstone surgery
+S252|utsav,gnan|1|Sharad utsav: "raas is that in which the world is forgotten"
+S253|utsav,bhakti|0|katha late into the night; childhood poem about lightning
+S254|mahima,seva,prerna|2|widow mother gives only son to Swami to become a sadhu
+S254@8=આવા સંત તણી બલિહારી|gnan,mahima|1|catches one wrong word in a kirtan
+S255|bhakti,gnan|1|will not eat until thal is offered; "is God being remembered or forgotten?"
+S256|bhakti,dharma|1|photo of reading must be real reading
+S257|mahima,bhakti|1|child asks if he talks with God: "always"
+S258|nirmani,mahima|2|"those virtues are because of Maharaj"; unchanged by praise
+S259|bhakti,utsav,het|1|dandvat and annakut on new year; farewell from America
+S260|het,bhakti,utsav|1|arrives in London; "of course I wish to come" to satsang
