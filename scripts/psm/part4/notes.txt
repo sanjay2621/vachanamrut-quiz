@@ -280,3 +280,19 @@ S257|mahima,bhakti|1|child asks if he talks with God: "always"
 S258|nirmani,mahima|2|"those virtues are because of Maharaj"; unchanged by praise
 S259|bhakti,utsav,het|1|dandvat and annakut on new year; farewell from America
 S260|het,bhakti,utsav|1|arrives in London; "of course I wish to come" to satsang
+S261|nirmani,samjan|1|takes on himself the fault of late-rising attendants; difficulties remind us the world is painful
+S262|nirmani,sahan|2|asks forgiveness for inconvenience though not at fault
+S263|het,utsav,seva|1|London farewell: "do come to India for the bicentenary"
+S264|dharma,vairagya|1|waterless fast after long flight
+S264@6=ભાવે કરી ભોગવિયે દુઃખ|sahan,karuna,seva|2|eye medicine forgotten, no rebuke; steps over sleeping attendants so as not to wake them
+S265|bhakti,kalji|1|Shikshapatri translations; "arti must not be missed"
+S266|chamatkar,samjan,mahima|1|answers English question before translation; journalist understands his Gujarati
+S267|bhakti,nirmani,utsav|1|first weighing ceremony: "first place Thakorji"
+S268|mahima,samp,karuna|1|"in Akshardham we will be ahead"; Kenyan minister's home
+S269|utsav,samp|0|raas in Nairobi; end of seven-month foreign tour
+S270|utsav,mahima|0|grand welcome in Mumbai
+S271|gnan,samjan,vairagya|1|son wanted for generation after generation: "this is called samsar"
+S272|bhakti,kalji|2|keeps the utsav murti with him for seven months; will not sign plans after Thakorji is asleep
+S273|utsav|0|foundation of Swaminarayan Nagar for the bicentenary
+S274|utsav,bhakti|1|Vadodara procession: "Maharaj is seated on the elephant"
+S275|nirmani,utsav|2|diamond jubilee: "you all give me blessings"
