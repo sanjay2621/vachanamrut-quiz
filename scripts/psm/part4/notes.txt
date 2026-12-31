@@ -433,3 +433,28 @@ S392|guru|0|story of "lagrik"
 S393|karuna,sahan|1|rides a rickshaw; names all 23 bungalows
 S394|karuna,vairagya,prerna|1|returns half the donation; sarpanch gives up liquor
 S395|dharma,samaj|1|no compromise on prohibition
+S396|karuna,prerna,samjan|2|drunk man bent on violence gives up liquor after one darshan
+S397|seva,kalji|1|51 villages in 13 days, then three hours settling a family quarrel
+S398|samp,dharma,bhakti|1|calms angry relatives; keeps the devotee's side
+S399|mahima,gnan,utsav|1|Gunatit diksha samaiyo; eclipse bhajan
+S400|dharma,bhakti,seva|1|"do arti at the mandir"; goes begging alms at Bamangam
+S401|seva,nirmani,karuna|2|gives his car to another acharya and walks
+S402|dharma,chamatkar|1|stays out of a sabha with women on stage; food for 1500 feeds 3000
+S403|het,bhakti,prerna|1|drives back 20 km for one devotee; regrets missing the film
+S404|utsav,het|1|Nadiad mandir pratishtha; accepts a housewife's request for water
+S405|samaj,karuna|1|raids a gambling den with satsang
+S406|het,guru,bhakti|1|waits till guests get tea near midnight
+S407|seva,karuna,dharma|1|Muni Seva Ashram: helps fully while keeping niyam
+S408|seva,het|1|village visits till past midnight
+S409|bhakti,dharma|2|sits up again at 12:30 to sing cheshta
+S410|seva,het|1|travels till half past midnight
+S411|karuna,sahan,het|2|waits patiently while old devotee strings his garland
+S412|bhakti,dharma|1|"keep the shade on Thakorji"
+S413|bhakti,gnan|2|"we neither go nor come, always together"
+S414|karuna,kalji,samaj|1|lets youths stay ahead despite dust; writes blessing on plaster cast
+S415|gnan,samjan,prerna|2|what it means to preserve satsang
+S416|utsav,gnan,samp|1|first Gulf tour, Dubai mandir pratishtha
+S417|guru,samjan|1|doctor confesses his doubt
+S418|guru,samp,prerna|1|one and the same talk, at 3 am on the flight
+S419|bhakti,mahima|2|"I see nothing but Akshardham and Maharaj"
+S420|mahima|0|clips his own nails and discards them himself
