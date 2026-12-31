@@ -458,3 +458,28 @@ S417|guru,samjan|1|doctor confesses his doubt
 S418|guru,samp,prerna|1|one and the same talk, at 3 am on the flight
 S419|bhakti,mahima|2|"I see nothing but Akshardham and Maharaj"
 S420|mahima|0|clips his own nails and discards them himself
+S421|samjan,nirmani,seva|1|the measure of greatness; forget old incidents
+S422|nirmani,dharma|2|"I too am a volunteer"; London mandir opening
+S423|gnan,mahima|1|who is in Akshardham is here
+S424|vairagya,bhakti|2|eats unsalted mung without noticing
+S425|samp,seva|1|"all are president, all are servant"
+S426|gnan,mahima,het|2|"we neither come nor go; we are, we are"
+S427|het,samjan|2|goes to the paralysed devotee who asked him not to trouble
+S428|het,nirmani|2|at midnight comes out of his room to talk to youths
+S429|seva,prerna|1|a youth's first duty is seva; London youth talk
+S430|kalji,het|1|remembers a devotee's home address
+S431|bhakti,het|1|shares prasad on the flight; bhajan is the one thing worth doing
+S432|het,kalji|2|swaps shiro for suran for a diabetic devotee
+S433|sahan,kalji|2|goes alone over rooftops at night so as not to wake anyone
+S434|vairagya,sahan|2|eats bitter dhebra without a word
+S435|nirmani|0|"why honour me again and again?"
+S436|het,dharma|1|in high fever asks that katha not stop
+S437|bhakti,nirmani|2|does abhishek in illness: "this reaches Bochasan"
+S438|nirmani,bhakti|1|goes to Bochasan the same night; "it is all because of Maharaj"
+S439|utsav,bhakti|1|arrives at midnight for Thakorji's darshan at Amrut Mahotsav
+S440|utsav,samp,gnan|1|Amrut Mahotsav: wish others' progress
+S441|utsav,guru|1|Yogi Jayanti; two ways to celebrate a jayanti
+S442|karuna,kalji,samp|2|thorn in foot; climbs stairs to see an injured driver
+S443|nirmani,guru|1|"it all came through Shastriji Maharaj"
+S444|seva,nirmani,samjan|2|one who worships God is great; accept any seva or change
+S445|dharma,gnan|1|the true meaning of truth; keep the vows
