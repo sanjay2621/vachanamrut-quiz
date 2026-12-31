@@ -513,3 +513,32 @@ S472|vairagya,utsav|1|"why this bother?" at the decorated seat
 S473|vairagya|1|asks for the plain hand fan
 S474|nirmani,mahima|2|"why not Maharaj's photo? we are all right without"
 S475|vairagya,prerna,seva|1|has flowers removed for a plain stool; organised work is no burden
+S476|bhakti,mahima|1|asks why no sweet in the thal; magistrate's praise
+S477|samjan,gnan|2|what refuge means: God worries for you a thousand times more
+S478|het,dharma|1|regrets short stay at Navagam
+S479|utsav,samjan,gnan|1|the essence of all shastras; boat festival on the Ganga
+S480|het,seva|0|walks down eleven floors; travels far for two devotees
+S481|seva,samjan,prerna|2|finish what you stand up for; change the mind's gear; Prayag, Chhapaiya
+S482|bhakti,gnan,mahima|2|Chhapaiya lilas and their meaning
+S483|samp,gnan,guru|1|whoever sits by the sant keeps his honour; Harshad Dave
+S484|bhakti,het,guru|1|"do not throw rice, it will hurt Thakorji"
+S485|guru,mahima,utsav|2|opening of Akshar Dwar, the door of Akshardham
+S486|guru,sahan,nirmani|2|storm at Gondal; limits his own bath water
+S487|vairagya,het,mahima|2|reuses old tissue; finds a devotee's chappal; all that is God's is divine
+S488|bhakti,samjan|1|story of the two brahmins and five ladu
+S489|karuna,dharma|2|blesses an empty hospital site by torchlight; obedience is happiness
+S490|guru,nirmani|2|names the tower after his guru, not himself
+S491|samjan,nirmani|2|sits on a sack as happily as on a carpet
+S492|het,karuna,sahan|2|loses a shoe in mud going to a devotee at midnight
+S493|karuna,prerna|1|principal's tobacco box falls at his feet; speaking silence
+S494|dharma,prerna|1|killing the mind is the greatest tap
+S495|nirmani,seva,guru|1|rejoices that his disciple broke his record
+S496|chamatkar,mahima|2|foretells Bhailalbhai's passing to the hour
+S497|nirmani,karuna|1|hides his feet; do not send old cattle to slaughter
+S498|guru,seva|1|walks for rice alms in a Mercedes village round
+S499|seva,samaj,utsav|1|62nd birthday at Bhavnagar; the eight kinds of seva
+S500|nirmani,vairagya|2|takes an ordinary jeep on his birthday
+S501|samp,prerna,nirmani|2|one feeling, one wish, unity
+S502|karuna,het,sahan|2|writes a blessing for a child after five and a half hours
+S503|dharma,karuna,chamatkar|1|jumps off the stage to keep niyam; promises the pujari Akshardham
+S504|mahima,dharma,nirmani|2|"small, not weak"; fasts on seeing an eclipse
