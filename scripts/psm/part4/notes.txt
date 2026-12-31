@@ -157,3 +157,43 @@ S147|samjan,kalji,bhido|2|youth forgets to bring water; thirsty till two, only s
 S148|sahan,seva|1|tells sadhus how thirst went unquenched, to teach sevak's duty
 S149|dharma,kalji|0|has the facing mat removed just before a little girl arrives
 S150|dharma,bhakti|1|traffic control like dharma-niyam; stays in village school; thal held, goes to sleep without eating
+S151|dharma|0|walks past flower path because women stand near it
+S152|karuna,chamatkar|2|child with holes in eardrums: "no operation will be needed"; frequent toilet trips yet 4-5 villages daily
+S153|bhakti,seva|1|gets up from bed: urging people to sabha and ekadashi is not botheration, it is bhakti
+S154|gnan,nirmani|1|how to keep distance with workers; kicks aside spread cloth and prostrates on bare floor
+S155|gnan|0|"on the carcass all become one"; "even such things people come to ask!"
+S156|prerna,utsav|0|"eat raw flour and puffed rice and do this work"; leaves on sixth foreign tour
+S157|utsav,chamatkar|0|arrives in drought-hit Nairobi; rains had begun
+S158|prerna,seva|1|do not wish me long sleep, wish that all get joy from katha
+S159|nirmani,samaj|1|fries papad in kitchen; "Shriji Maharaj is the doer" when praised in Nairobi
+S160|het,kalji|2|right after big sabha wakes a sleepless sadhu, has food kept and car ready for him
+S161|utsav,samjan|0|mouse runs about during group photo: Ganpati's vehicle says the work ended without obstacle
+S162|nirmani,bhakti,samaj|2|Nairobi mayor offers city crest; Swami first calls for Thakorji and has it offered to him
+S163|nirmani,het,samaj|2|after civic honour treats mayor's African driver with darshan, garland and prasad
+S164|bhakti,gnan|1|what does a great man think about? only of worshipping God and making others worship
+S165|dharma,prerna,gnan|1|"we are life members": keep satsang, avoid cinema, live simply
+S166|bhakti,samjan|1|minister's offering reduced; insists on katha; "did you look at it remembering Maharaj?"
+S167|samjan,sahan|2|"this is not hardship, it is called seva"
+S168|karuna,seva,samaj|1|visits disabled children; seats Thakorji on the wheelchair before donating it
+S169|samaj,sahan|0|meets President Moi; misses rest, katha not missed
+S170|bhakti,mahima|1|"Maharaj's photo has appeared!"; recalls Shastriji Maharaj's meals and how studies stopped
+S171|bhakti,nirmani|2|drags own seat aside so his back is not to the murti; Maharaj stays in the centre
+S172|gnan,mahima|0|"pratyaksha means as if seated before you"; journalist: only you meet everyone so naturally
+S173|seva,nirmani,samjan|1|fit for every kind of seva; "from a goat became a lion by Shastriji Maharaj's grace"
+S174|gnan,mahima|1|TV question why God stays manifest through you: the purest mirror reflects fully
+S175|karuna,samaj,het|2|goes into house for an African servant: "tell him we have come just for him"
+S176|samjan,gnan|1|"enjoy whatever falls to your lot" when the sun returns to his seat
+S177|gnan,samjan|0|boat ride: finding God brings a wave of joy; why the Satpurush's arti is performed
+S178|prerna,dharma|1|keep at satsang spread; "our disorder too is supreme", then asks forgiveness
+S179|het,kalji|2|drives out to an unfinished unlit building to bless a devotee's new shop
+S180|bhakti,samjan,het|1|plays tabla; spilled kumkum on his dhotiyu: "good omen, you coloured me, now be coloured"
+S181|sahan,prerna|1|"have we come here to sit?"; only dharma, gnan, vairagya, bhakti is currency of Akshardham
+S182|vairagya,nirmani|0|has the big bajoth removed for a small stool
+S183|chamatkar|1|"tell the rain to go": downpour stops within minutes
+S184|dharma,nirmani,bhakti|1|apologises to another temple's pujari for late arti: we must be careful
+S185|karuna,samaj,samjan|1|African security officers give up addictions; "if God wills"; rosary for an hour and a half in flight
+S186|prerna,utsav|0|kalash on Dar es Salaam mandir; satsang among Africans needs ishq
+S187|karuna,het,samaj|2|after lunch with envoys blesses two African dishwashers: feed them properly
+S188|vairagya|1|will not recline first-class seat: why indulge for a little while
+S189|nirmani,seva|2|on his pramukh varni day sets the microphone for a singing sadhu
+S190|gnan,het|0|asked to touch the dilruba: "let us play raga Sukhiyo"
