@@ -802,3 +802,15 @@ button.live-opt:disabled { opacity: .5; cursor: default; }
 .pb-actions { display: flex; gap: 10px; margin: 14px 0; }
 .pb-more-topics { margin: 6px 0; }
 .pb-more-topics summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+
+/* Video playlist (YtPlayer.jsx) */
+.vid-host, .vid-host iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid-queue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.vid-queue-pos { color: var(--muted); font-size: .9rem; min-width: 3.5em; text-align: center; }
+.vid-auto { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: .9rem; cursor: pointer; }
+.vid-upnext { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 6px; text-align: left; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font: inherit; cursor: pointer; }
+.vid-upnext:hover { border-color: var(--primary); }
+.vid-upnext img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; flex: none; }
+.vid-upnext span { display: flex; flex-direction: column; gap: 2px; line-height: 1.4; min-width: 0; }
+.vid-upnext small { color: var(--muted); }
+.vid-playall { margin: 0 0 12px; }

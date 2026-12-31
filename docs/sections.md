@@ -3,7 +3,7 @@
 Read only the heading you need.
 
 ## પ્રાપ્તિનો વિચાર (`#/prapti[/<from>]`, `components/Prapti.jsx`)
-Sub-tab `#/prapti/videos` (`components/PraptiVideos.jsx`) plays the playlist in `public/data/prapti-videos.json` (`{playlist, videos:[{id,title}]}`, from YouTube playlist PLYxanh8xpUBsHqRmvesAi0Ff-3to2h2la).
+Sub-tab `#/prapti/videos` (`components/PraptiVideos.jsx`) plays the playlist in `public/data/prapti-videos.json` (`{playlist, videos:[{id,title}]}`, from YouTube playlist PLYxanh8xpUBsHqRmvesAi0Ff-3to2h2la). Both video pages play as a playlist through `components/YtPlayer.jsx`: one YouTube IFrame API player (youtube-nocookie host) is reused with `loadVideoById`; tapping a card queues the list it is in ("Play all" starts from the top), with previous/next, an "up next" card and an auto-next switch (localStorage `vachanamrut-quiz:vid-autonext`). If the API script fails to load, a plain embed is shown without auto-next.
 Sub-tab `#/prapti/guide` (`components/PraptiGuide.jsx`) shows the booklet in `public/data/prapti-guide.json` (blocks: `tree`, `quote`, `points`), typed from the PDF page images.
 Sub-tab `#/prapti/krutarth` (`components/PraptiKrutarth.jsx`, "કૃતાર્થપણાના વચનો") shows `public/data/prapti-krutarth.json`: sections per guru, each item a string, `{text, ref}` or a Sanskrit verse `{sa, text, ref}`. Typed from phone screenshots.
 Sub-tab `#/prapti/harililamrut` ("હરિલીલામૃતમાં પ્રાપ્તિ", same `PraptiQuotes.jsx`) shows `public/data/prapti-harililamrut.json`, built by `node scripts/fetch-harililamrut.mjs` (all 332 vishrams of anirdesh.com into `scripts/.cache/harililamrut/`) then `node scripts/build-prapti-harililamrut.mjs` (keyword first pass; each verse goes in the first matching theme, copied exactly).

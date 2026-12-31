@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
+import { usePlaylist, PlaylistPlayer, PlayAll } from './YtPlayer.jsx';
 
 // #/prapti/videos: a YouTube playlist (public/data/prapti-videos.json:
-// { playlist, videos: [{ id, title }] }), played in an embedded youtube-nocookie player.
+// { playlist, videos: [{ id, title }] }), played on the page as a playlist
+// (YtPlayer.jsx: next / previous, auto-next, "play all").
 const thumb = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 
 export default function PraptiVideos() {
   const { t, num } = useLang();
   const [lib, setLib] = useState(null);
-  const [playing, setPlaying] = useState(null);
+  const pl = usePlaylist();
 
   useEffect(() => {
     let cancelled = false;
@@ -27,36 +29,17 @@ export default function PraptiVideos() {
   return (
     <div className="vid">
       <p className="pv-meta">{t('praptiVideosIntro', { n: num(lib.videos.length) })}</p>
-      {playing && (
-        <div className="vid-player">
-          <div className="vid-frame">
-            <iframe
-              key={playing.id}
-              src={`https://www.youtube-nocookie.com/embed/${playing.id}?autoplay=1&rel=0`}
-              title={playing.title}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
-          </div>
-          <div className="vid-player-info">
-            <strong>{playing.title}</strong>
-            <span className="vid-actions">
-              <a className="btn btn-ghost" href={`https://www.youtube.com/watch?v=${playing.id}`} target="_blank" rel="noreferrer">{t('vidOpenYoutube')}</a>
-              <button type="button" className="btn btn-ghost" onClick={() => setPlaying(null)}>{t('vidClose')}</button>
-            </span>
-          </div>
-        </div>
-      )}
+      <PlaylistPlayer pl={pl}>
+        {pl.playing && <strong>{pl.playing.title}</strong>}
+      </PlaylistPlayer>
+      <PlayAll pl={pl} items={lib.videos} />
       <div className="vid-list">
         {lib.videos.map((v) => (
           <button
             key={v.id}
             type="button"
-            className={`vid-card${playing?.id === v.id ? ' on' : ''}`}
-            onClick={() => {
-              setPlaying(v);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            className={`vid-card${pl.playing?.id === v.id ? ' on' : ''}`}
+            onClick={() => pl.play(v, lib.videos)}
           >
             <img src={thumb(v.id)} alt="" loading="lazy" />
             <span className="vid-body"><strong>{v.title}</strong></span>

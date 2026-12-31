@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLang } from '../i18n.js';
 import { norm, searchTerms, matchesAll } from '../textSearch.jsx';
 import { live, liveEnabled } from '../live/live.js';
+import { usePlaylist, PlaylistPlayer, PlayAll } from './YtPlayer.jsx';
 
 // આશીર્વાદ વિડિયો section (#/videos[/<view>[/<key>]]): the Guruhari Ashirwad YouTube
 // playlist, from public/data/videos.json (npm run build-videos). Views: by subject (the
 // site's વિષય list + sabha themes; Vachanamrut discourses inherit that Vachanamrut's
 // subjects), by Vachanamrut, by occasion, year and place. Tapping a video plays it on
-// the page (youtube-nocookie embed). Videos whose title has no topic have no subject —
+// the page as a playlist of the list it was tapped in (YtPlayer.jsx: next / previous,
+// auto-next, "play all"). Videos whose title has no topic have no subject —
 // they are found by year/place/search.
 const VIEWS = ['subject', 'vachanamrut', 'occasion', 'year', 'place'];
 const OCCASION_KEYS = ['gurupurnima', 'diwali', 'newyear', 'janmashtami', 'ramnavami', 'rathyatra', 'rakshabandhan', 'navratri', 'uttarayan', 'ekadashi', 'punam', 'janmajayanti', 'diksha', 'patotsav', 'yogaday'];
@@ -83,7 +85,8 @@ export default function Videos({ data, view: viewArg, sel }) {
   const { t, num, lang, link } = useLang();
   const [lib, setLib] = useState(null);
   const [query, setQuery] = useState('');
-  const [playing, setPlaying] = useState(null);
+  const pl = usePlaylist();
+  const playing = pl.playing;
   const view = VIEWS.includes(viewArg) ? viewArg : 'subject';
   const key = sel ? decodeURIComponent(sel) : '';
 
@@ -140,15 +143,8 @@ export default function Videos({ data, view: viewArg, sel }) {
     return v.topic || t('vidAshirwad');
   };
 
-  const VideoCard = ({ v }) => (
-    <button
-      type="button"
-      className={`vid-card${playing?.id === v.id ? ' on' : ''}`}
-      onClick={() => {
-        setPlaying(v);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }}
-    >
+  const VideoCard = ({ v, items }) => (
+    <button type="button" className={`vid-card${playing?.id === v.id ? ' on' : ''}`} onClick={() => pl.play(v, items)}>
       <img src={thumb(v.id)} alt="" loading="lazy" />
       <span className="vid-body">
         <strong>{label(v)}</strong>
@@ -159,11 +155,18 @@ export default function Videos({ data, view: viewArg, sel }) {
       </span>
     </button>
   );
-  const List = ({ items }) => (
-    <div className="vid-list">
-      {items.sort(byDate).map((v) => <VideoCard key={v.id} v={v} />)}
-    </div>
-  );
+  // A list of cards; tapping one plays the whole list from there.
+  const List = ({ items, sorted }) => {
+    const list = sorted ? items : [...items].sort(byDate);
+    return (
+      <>
+        <PlayAll pl={pl} items={list} />
+        <div className="vid-list">
+          {list.map((v) => <VideoCard key={v.id} v={v} items={list} />)}
+        </div>
+      </>
+    );
+  };
 
   // Groups for the current view: [{ key, name, count }]
   let groups = [];
@@ -197,18 +200,9 @@ export default function Videos({ data, view: viewArg, sel }) {
         <p className="pv-meta">{t('vidUpdated', { u: fmtDate(lib.updated), v: fmtDate(videos.reduce((max, v) => (v.date.length === 10 && v.date > max ? v.date : max), '')) })}</p>
       )}
 
-      {playing && (
-        <div className="vid-player">
-          <div className="vid-frame">
-            <iframe
-              key={playing.id}
-              src={`https://www.youtube-nocookie.com/embed/${playing.id}?autoplay=1&rel=0`}
-              title={playing.title}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
-          </div>
-          <div className="vid-player-info">
+      <PlaylistPlayer pl={pl} label={label}>
+        {playing && (
+          <>
             <strong>{label(playing)}</strong>
             <small>{[fmtDate(playing.date), playing.place].filter(Boolean).join(' · ')}</small>
             <span className="vid-tags">
@@ -222,14 +216,10 @@ export default function Videos({ data, view: viewArg, sel }) {
             {playing.keywords?.length > 0 && (
               <span className="vid-tags">{playing.keywords.map((k) => <span key={k} className="chip">#{k}</span>)}</span>
             )}
-            <span className="vid-actions">
-              <a className="btn btn-ghost" href={`https://www.youtube.com/watch?v=${playing.id}`} target="_blank" rel="noreferrer">{t('vidOpenYoutube')}</a>
-              <button type="button" className="btn btn-ghost" onClick={() => setPlaying(null)}>{t('vidClose')}</button>
-            </span>
             <SuggestBox video={playing.id} subjects={lib.subjects} subjName={subjName} />
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </PlaylistPlayer>
 
       <input className="search pv-search" type="search" placeholder={t('vidSearch')} value={query} onChange={(e) => setQuery(e.target.value)} />
 
@@ -256,12 +246,7 @@ export default function Videos({ data, view: viewArg, sel }) {
               <a className="pv-back" href={`#/videos/${view}`}>← {t(`vidView_${view}`)}</a>
               <h2 className="vid-group-title">{current.name} <span className="chip-count">{num(current.count)}</span></h2>
               {view === 'vachanamrut' ? (
-                <div className="vid-list">
-                  {videos
-                    .filter((v) => inGroup(v, key))
-                    .sort((a, b) => a.vachno - b.vachno || a.part - b.part)
-                    .map((v) => <VideoCard key={v.id} v={v} />)}
-                </div>
+                <List items={videos.filter((v) => inGroup(v, key)).sort((a, b) => a.vachno - b.vachno || a.part - b.part)} sorted />
               ) : (
                 <List items={videos.filter((v) => inGroup(v, key))} />
               )}
