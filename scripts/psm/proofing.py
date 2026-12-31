@@ -79,6 +79,16 @@ def apply_proof(out, path, strict=True):
             continue
         key, _, rest = l.partition('|')
         p = by_n.get(int(key.split('#')[0]))
+        if key.endswith('#from'):   # heading was cut too late: move the tail of the prasang before into this one
+            q = by_n[p['n'] - 1]
+            body = '\n'.join(q['paras'])
+            i = body.find(rest)
+            if i < 0:
+                bad.append(f'line {k}: not found before {key}: {rest}')
+                continue
+            q['paras'] = [x for x in body[:i].split('\n') if x.strip()]
+            p['paras'] = body[i:].split('\n') + p['paras']
+            count += 1; continue
         if key.endswith('#title'):
             p['title'] = rest; count += 1; continue
         old, sep, new = rest.partition('|')
