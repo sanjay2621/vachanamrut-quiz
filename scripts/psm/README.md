@@ -22,5 +22,5 @@ The scripts work inside one work directory (they read/write relative paths): cop
    lines (`cimg2/`, `fix2.txt`). Leftovers go into `repl.py` (exact text replacements).
 5. `buildpsm.py` — applies the fixes, removes running headers, footnotes (numbered ૧, ૨, … through the book)
    and QR-code notes, restores paragraph breaks from line indentation, splits/joins prasangs, and writes
-   `psm-build.json`. Per-part constants at the top (`TITLES`, `DROP`, `YEARS`, `OFFSET` = PDF page − printed page).
-6. `export.py <repo>/public/data` — merges the part into `psm.json` and writes `psm-<part>.json` (set `PART`).
+   `psm-build.json`. Per-part constants are in `part<N>/partcfg.py` (copied to the work dir with the other inputs).
+6. `export.py <repo>/public/data` — merges the part into `psm.json` and writes `psm-<part>.json` (part number from `partcfg.py`).

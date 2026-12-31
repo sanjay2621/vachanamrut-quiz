@@ -1,6 +1,7 @@
 import json, sys, re, os, difflib
 sys.stdout.reconfigure(encoding='utf-8')
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.getcwd())
+from partcfg import FIX_DROP, LAST_PAGE, offset, HEAD, FIXT, DROP, YEARS   # part<N>/partcfg.py
 
 secs = json.load(open('sections.json', encoding='utf-8'))
 crops = json.load(open('crops.json', encoding='utf8')) + json.load(open('crops2.json', encoding='utf8'))
@@ -10,8 +11,7 @@ for f in ('fix.txt', 'fix2.txt'):
         k, _, v = l.rstrip('\n').partition('|'); k = int(k)
         if v.startswith('#T '): BOOKTITLES[k] = v[3:]; v = ''   # a prasang title line: not body text
         fx[k] = v
-for k in list(range(345, 353)) + [433, 434]: fx[k] = ''   # English footnotes: dropped with the footnotes
-OFFSET = 30  # printed page = PDF page - 30
+for k in FIX_DROP: fx[k] = ''   # lines dropped with the footnotes
 
 # ---- 0. paragraph starts: lines indented past the page margin (the OCR text has no blank lines)
 import collections
@@ -48,7 +48,7 @@ def pagelines(pg):
 cur = {}  # (page, ocr line) -> current text
 missing = 0
 for x in crops:
-    if x['id'] not in fx or x['page'] > 585: continue
+    if x['id'] not in fx or x['page'] > LAST_PAGE: continue
     new = fx[x['id']]
     p = find(x['ocr'], x['page'])
     if p:
@@ -66,7 +66,6 @@ for x in crops:
         missing += 1; print('NOT PLACED', x['id'], new[:60])
 
 # ---- 2. text cleanup
-HEAD = re.compile(r'\s*(પરમારથ કારણ જગ વિચરત|આવા બ્રહ્મ સૃષ્ટિમાં ન ભાળ્યા|પૂર્વમાં પ્રગટ[યચ્]+ા ને પશ[્ચ્રિ્વિ]+મ પ્રકાશ્યા|આવા સંત લાગે મુને પ્યારા રે\.\.\.)\s*[:ઃ]+\s*૧૯૭[૫-૮]\s*[૦-૯પ]{0,3}')
 GD = '૦૧૨૩૪૫૬૭૮૯'
 def gnum(s): return int(''.join(str(GD.index(c)) for c in s))
 fnext = [1]
@@ -138,10 +137,6 @@ def strip_qr2(t):
 
 # section titles as printed on the page (the table-of-contents OCR dropped final vowel signs etc.)
 TITLES = {int(k): v for k, v in json.load(open('titles.json', encoding='utf8')).items()}
-FIXT = {'આવું રોજ થાય છે?': 'આવું રોજ થાય છે ?', 'રસપ્રચુર આમ્ર-વિનનોદ': 'રસપ્રચુર આમ્ર-વિનોદ', 'બ્રમરષિનો પ્રભુપ્રેમ': 'બ્રહ્મર્ષિનો પ્રભુપ્રેમ', 'ગુણાતીતઃ સ ઉચ્યતે': 'गुणातीतः स उच्यते'}
-DROP = {93: range(1, 99), 214: range(2, 99), 375: range(3, 99), 448: range(5, 999)}  # chapter-title scraps, photo pages
-YEARS = [(1975, 1, 'પરમારથ કારણ જગ વિચરત'), (1976, 94, 'આવા બ્રહ્મ સૃષ્ટિમાં ન ભાળ્યા'),
-         (1977, 215, 'પૂર્વમાં પ્રગટ્યા ને પશ્ચિમ પ્રકાશ્યા'), (1978, 376, 'આવા સંત લાગે મુને પ્યારા રે...')]
 def year(i): return max(y for y, s, _ in YEARS if i >= s)
 
 # ---- 3. reading notes: topics and હૃદયસ્પર્શી per prasang
@@ -173,6 +168,7 @@ for l in open('notes.txt', encoding='utf8'):
 def merge(a, e):
     return {'topics': a['topics'] + [t for t in e['topics'] if t not in a['topics']], 'touch': max(a['touch'], e['touch'])}
 
+def KG(t): return re.sub(r'[^\u0a80-\u0aff]', '', t)
 out = []
 for s in secs:
     n = s['i']
@@ -183,6 +179,13 @@ for s in secs:
     for e in extra.get(n, []):
         # "b" notes add to the section only when it is not split (a split note already covers that part)
         if not sp or not e.get('b'): b = merge(b, e)
+    # a heading the OCR ran into the middle of a paragraph: cut the paragraph there
+    for k, ti, _ in sp:
+        core = ti.lstrip('.')
+        for idx, (j, p, t) in enumerate(keep):
+            if j == k and t.find(core) > 3:
+                i = t.find(core); keep[idx:idx + 1] = [(k - 0.5, p, t[:i].rstrip(' .*')+ ('.' if t[:i].rstrip().endswith('.') else '')), (k, p, t[i:])]
+                break
     cuts = [(0, TITLES.get(n, s['title']).replace("'", '’'), b)] + sp
     for ci, (k, ti, e) in enumerate(cuts):
         end = cuts[ci + 1][0] if ci + 1 < len(cuts) else 10**9
@@ -200,9 +203,14 @@ for s in secs:
             p0 = js[0][1]; core = ti.lstrip('.'); m0 = re.match(r'[*.\s]*', p0).end()
             if difflib.SequenceMatcher(None, p0[m0:m0 + len(core)], core).ratio() > 0.75:
                 js[0] = (js[0][0], p0[m0 + len(core):].strip())
+        # the next prasang's title glued to the end of this one
+        if ci + 1 < len(cuts) and js:
+            nx = KG(cuts[ci + 1][1]); pl = js[-1][1]
+            best = max(((difflib.SequenceMatcher(None, KG(pl[i:]), nx).ratio(), i) for i in range(max(0, len(pl) - len(cuts[ci + 1][1]) - 12), len(pl)) if i == 0 or pl[i - 1] == ' '), default=(0, 0))
+            if best[0] > 0.72: js[-1] = (js[-1][0], pl[:best[1]].rstrip(' *.-') + ('.' if pl[:best[1]].rstrip().endswith('.') else ''))
         js = [(p, strip_qr2(strip_qr(t))) for p, t in js]
         js = [(p, x.strip()) for p, t in js for x in t.split('¶') if len(re.findall(r'[઀-૿A-Za-zऀ-ॿ]', x)) >= 3]
-        out.append({'n': len(out) + 1, 'sec': n, 'year': year(n), 'page': js[0][0] - OFFSET, 'title': ti,
+        out.append({'n': len(out) + 1, 'sec': n, 'year': year(n), 'page': js[0][0] - offset(js[0][0]), 'title': ti,
                     'topics': e['topics'], 'touching': e['touch'] == 2, 'paras': [t for _, t in js]})
 print(len(out), 'prasangs', sum(p['touching'] for p in out), 'touching; not placed', missing, '; footnotes up to', fnext[0] - 1)
 import difflib

@@ -542,3 +542,24 @@ S501|samp,prerna,nirmani|2|one feeling, one wish, unity
 S502|karuna,het,sahan|2|writes a blessing for a child after five and a half hours
 S503|dharma,karuna,chamatkar|1|jumps off the stage to keep niyam; promises the pujari Akshardham
 S504|mahima,dharma,nirmani|2|"small, not weak"; fasts on seeing an eclipse
+S5@9=આદિવાસીમાં અવિનાશી|seva,karuna|1|teaches good conduct among adivasis
+S26@5=...ત્યાં તો આવિયો દેશ નેપાળ|seva,utsav|1|weekly sabha at Katihar; enters Nepal
+S90@5=...તો કામ થાય|prerna,bhakti|2|presses for Akshardham plans: think of it even in sleep
+S199@3=હવે આંખો સાવ ગઈ|sahan,samjan|2|light humour, then admits he can no longer see well
+S336@5=ગુરુશિખર પર|bhakti,dharma|1|goes up to Guru Shikhar
+S403@6=...તો જવાબદારી મારી|bhakti,prerna|1|parayan at Nar; "if giving up addiction harms you, the responsibility is mine"
+S429@1=...તે માટે આ મંદિર કરીએ છીએ|seva,prerna,utsav|2|youths' sponsored run; "we build mandirs so your children stay good"
+S451@10=...તો આત્મા નબળો પડી જાય|bhakti|2|goes to katha: without it the atma weakens
+S458@13=નેમ સહિત પ્રેમ|dharma,bhakti|1|love with niyam; darshan of Thakorji first
+S464@6=એહ અનાદિની રીત|het,karuna,kalji|2|parayan at Sankari; takes a youth along in his own car
+S464@17=દયાસિંધુ દિલના દયાળ|karuna,kalji,bhakti|1|meets poor devotees at Valthan; do not delay arti
+S465@5=અખંડ એક વરતિ|bhakti,dharma|1|RSS function; accepts no garland, sends all to Thakorji
+S481@6=મન મેં પર-ઉપકાર|seva,sahan|2|Prayag and Kashi; walks through mud to twenty homes for thirty rupees
+S481@13=મનનો ‘ગીઅર’ બદલીએ તો બ્રહ્મરૂપ|samjan,gnan|2|change the mind's gear to Maharaj's wish
+S481@17=અનુપ એવી અવનીમાં|bhakti,mahima|1|Ayodhya and Chhapaiya pilgrimage
+S486@5=વ્યાસની વિદાય|guru,mahima|1|tribute to Harshad Dave
+S486@11=ઉદાર પર-ઉપકારી અતિ|sahan,seva,samaj|2|storm: limits his own bath water, sends water to guests
+S486@15=નવલાં તે નેહ વધારિયા|het,chamatkar|1|unplanned arrival at Bhadra as devotees wished
+S487@7=ભક્તવત્સલ દીનબંધુ નામ રે|het,kalji|2|finds a devotee's chappal in the New Year crowd
+S487@13=ભગવાનનું બધું મધુર|gnan,mahima|1|all that is God's is divine
+S504@5=રહેશે એનું અવિચળ નામ|mahima,dharma|2|honours pilgrims; fasts on seeing an eclipse
