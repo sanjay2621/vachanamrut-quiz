@@ -232,3 +232,28 @@ S217|dharma,vairagya|1|would not wear a raincoat to see Niagara; serve during bi
 S218|gnan,vairagya|1|no sharbat during katha; "just renounce, God and sant will bring vairagya"
 S219|chamatkar,samaj|1|Canadian Solicitor General: his words that Trudeau would return came true
 S220|vairagya,samjan|2|suitcase used as stool: "whatever is there will do"
+S221|dharma|1|doctors advise meat for diabetes: "we have no need"
+S222|samaj,utsav|0|meets bishop, rabbi president and cardinal in Canada; photo ban lifted
+S223|nirmani,samaj|0|"do you know the future?" "what God wills happens"; Toronto crest
+S224|dharma,gnan|1|"even at Akshardham gate there is checking"; refuses sharbat on penance-fast day
+S224@7=ધરમ-પ્રવર્તક ધરમ પાળનારો|dharma,sahan|2|keeps the expiation fast for carpet in plane though fasting is hard now
+S225|guru,samjan|1|corrects a slip about Yogiji Maharaj until it is said rightly
+S226|prerna,utsav|0|bathes Thakorji in the Pacific; a big wave: "the answer has come from there"
+S227|kalji,het,vairagya|2|sits up past one for devotees to arrive and eat; gives Rolls Royce to sadhus
+S227@7=સ્નેહ-સાંકળે સાંકળ્યો હું|het,chamatkar|1|a woman far away feels his pain; he actually goes to sleep at nine in the morning
+S228|gnan,utsav|1|Americans take kanthi; open car pushed by devotees; six minutes of true satsang is enough
+S229|sahan,prerna|2|cannot see to put on his mojdi, yet finishes the American programme with ripe cataract
+S230|gnan,samjan|1|"as much as we stay in God's bond, so much freedom from the world"; letters with weak eyes
+S231|samp,vairagya|1|cataract urgent, but will first ask organisers of London and Africa programmes
+S232|bhakti,dharma|2|Thakorji's box falls in the van; weeps, does dandvat and cannot eat
+S232@8=સુષુપ્તિમાં પણ મર્યાદાભંગ ન ચાલે|dharma|2|would give up the operation rather than have a woman nurse even while unconscious
+S232@14=ગુણે સુરગુરુસમ ગંભીર|sahan,seva,gnan|1|answers all letters before surgery; "if this happens to a great man others gain strength"
+S233|bhakti,dharma|2|in hospital keeps katha; Thakorji goes into the operation theatre
+S233@8=ધર્મે કરવો તન નિભાવ|dharma,bhakti|1|asks for food fit for dharma, not for the body; will not sleep without cheshta
+S234|vairagya,dharma|1|prasad for nurses; no need for rented hospital bed
+S235|bhakti,prerna|1|hears scriptures all through convalescence: "someone say, let me read katha"
+S236|kalji,vairagya,gnan|1|dictates letters for hours; leave the gallstone; do not waste breath without bhajan
+S237|samjan,gnan|1|how to be free of worry: leave everything to Maharaj
+S238|kalji,dharma|2|youth taking eggs for TB: "we are very hurt"; youth gives up all addictions
+S239|gnan,bhakti|1|under anaesthesia saw only sadhus and Thakorji
+S240|vairagya|0|"I never form any habit"
