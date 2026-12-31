@@ -341,3 +341,26 @@ S308|utsav,het|1|takes the inner route to meet devotees; main festival and proce
 S308@11=અહો આપણાં ભાગ્ય અપાર|utsav,bhakti|1|grand procession; keeps eyes lowered until mandir darshan
 S309|karuna,prerna,utsav|1|life prisoners sing bhajans at the festival
 S310|utsav,mahima,gnan|0|yagna; "Shriji Maharaj is not absent"
+S311|prerna,utsav,kalji|1|"let children not be neglected"; 200th kirtan aradhana
+S312|utsav,dharma|2|206 youths take diksha, from all castes
+S312@12=પ્રમુખસ્વામીની દયાનો પ્રતાપ|chamatkar,mahima,prerna|1|diksha transforms a youth; agitation calms
+S313|vairagya,seva,bhakti|1|waterless fast; feeds a lakh and a quarter people
+S314|utsav,mahima|0|chief guests: Pramukh Swami is the great gift of this age
+S315|utsav,bhakti|2|birth celebration with a lakh artis; tears of joy, plays kartals
+S316|chamatkar,mahima|1|"our prayer does work": agitation ends
+S317|utsav,nirmani,sahan|1|festival concludes; thanks all volunteers
+S318|karuna,kalji,nirmani|2|two days after the festival, apologises to a hurt devotee to keep him in satsang
+S319|guru,bhakti,utsav|2|installs Shastriji Maharaj's murti at Sarangpur
+S320|samjan,sahan|1|never think God incapable; gout but no rest
+S321|mahima,chamatkar|0|minister: what the government cannot do, he does
+S322|nirmani,samjan|1|sits on a sand heap; asks a driver's forgiveness
+S323|gnan,bhakti,vairagya|1|wedding and vairagya songs; in mandir the world is forgotten
+S324|mahima,utsav|1|Mahant Swami: he did everything yet gives us the credit
+S325|nirmani,samp,mahima|2|"I only adorned the chair"
+S326|utsav|0|last visit to the dismantled Nagar
+S327|nirmani,sahan,samp|2|pushes the stalled car at midnight while youths mock
+S327@9=કરે ભક્તિ અતિ ધરી ભાવ|bhakti,guru|1|"fan Thakorji"; Yogiji wanted a bright youth made sadhu
+S328|utsav,guru|0|Amreli mandir pratishtha; memory of Dhasa station
+S328@6=સુખ ઈચ્છે તે સંસારનું|gnan,nirmani,dharma|1|"the murti is being carved within"; dislikes welcomes
+S329|dharma,guru|1|keep dharma in business; Shastriji Maharaj and Nirgun Swami quarrel
+S330|bhakti,kalji,seva|2|shade for Thakorji; youth drops paan shop plan and serves satsang
