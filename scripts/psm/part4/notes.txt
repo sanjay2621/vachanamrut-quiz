@@ -107,3 +107,53 @@ S97|utsav|0|59th birthday festival at Rajkot with 10,000 devotees; rests at one 
 S98|utsav,bhakti|0|Shri Hari Jayanti: 200 arti, "happiness like sitting in Akshardham"
 S99|nirmani,samjan|2|car runs out of fuel; takes a hired rickshaw days after the grand procession
 S100|nirmani,bhakti,seva|1|"Junagadh's jogi has been found"; sits on floor, not cot, while thal is offered on floor
+S101|bhakti,sahan|1|sudden back spasm yet travels on; new Gokul colony so Gadhada mandir can get its gate
+S102|prerna,gnan|1|become pandits who can establish Akshar-Purushottam by shastra; study hard for twelve years
+S103|kalji,het|2|delays toilet to discuss a devotee's problem; sends ukalo to unwell driver before eating
+S104|utsav,bhakti|1|foundation stone of Akshardham Gandhinagar; stops arti done without murti
+S105|gnan,kalji|1|opens Aksharpith press section; "the moment I step in I know what is needed"
+S106|karuna,sahan|1|severe hip pain, still completes the pathramni so no one is hurt
+S107|bhakti,sahan,dharma|2|doctors forbid pathramni, yet 11 villages in 3 days; gives the only chair to Thakorji
+S108|het,kalji,mahima|2|old days with Yogiji Maharaj at Punaj; goes specially to see 90-year-old devotee
+S109|bhakti,karuna|1|fetches forgotten murti himself; gives lift to two sadhus of Vartal
+S110|sahan,prerna,nirmani|1|jokes during injections: "poking the guru too?"; goes on touring villages
+S111|bhido,nirmani|1|"do you know how to give a speech?": shrinks from praise; 653 villages in 1979
+S112|prerna,bhido|0|begins 1980; darbars give up addictions, one offers tiger skin with his vice
+S113|bhakti|1|"arti cannot be hurried": slow in devotion, quick in bodily acts
+S114|mahima,prerna|0|"Akshardham must be made grand"; writes letters till one at night
+S115|karuna,bhido|1|chooses dusty village roads; eats after sabha so listeners need not wait in cold
+S116|kalji,karuna|1|wakes early but delays puja so devotees coming for darshan are not disappointed
+S117|samjan,het|1|"a guard comes last": turns irritation at a late devotee into laughter
+S118|karuna,het|2|late night, stops at a mud hut without electricity and visits by torch
+S119|nirmani,karuna|1|GEB colony: temporary workers become permanent; tells them not to spend on garlands and band
+S120|bhakti,samjan|1|50 pradakshina in puja for health; visits old mandir despite opposition and hostility melts
+S121|karuna,kalji|2|devotee struck by paralysis: visits first, then sends own jeep to take him to hospital
+S122|seva,gnan|0|jholi for five days after Uttarayan; "Yogiji Maharaj always did"
+S123|nirmani,gnan|0|bidi drags a man out of katha; answers praise: it is Maharaj's sankalp
+S124|samp,seva,dharma|1|unity builds satsang; gives away the dhotiyu just offered; 87 villages in 22 days
+S125|het,kalji|2|after midnight sends own car for students and waits up till they arrive
+S126|gnan,nirmani|1|spread Akshar-Purushottam as servants of servants, not to put anyone down
+S127|dharma,samjan,nirmani|1|fasts after a little girl steps on the mat; "do not collect nails, keep the murti, that is capital"
+S128|bhakti,mahima|1|"keep the heater near Thakorji, not me"; "these sadhus are all darshan"
+S129|nirmani,samaj,seva|1|philosophy conference: Swami himself serves food to professors
+S130|gnan,prerna|0|"gamdhumado bandh means no one smokes": an old man gives up his chillum
+S131|samaj,utsav|0|first literary conference on sant-poets at Sarangpur; Petlikar: my prejudice is gone
+S132|kalji,samjan|1|eyesight failing; stops fruit salad being ordered from a poor village
+S133|samjan,nirmani,samp|1|glad the old mandir got more land than BAPS, as Shastriji Maharaj did with thal money
+S134|nirmani,gnan,bhakti|1|never stays where he ate or had puja; "it happens by Maharaj's power, or we would tire"
+S135|gnan,bhakti|1|water must be offered to Thakorji first; "we sit in Akshardham, there is no coming or going"
+S136|chamatkar,kalji,dharma|2|asks water-cart man earning six rupees for 60,000; "I want to give you sixtyfold"
+S137|chamatkar,het|2|woman told her new house would be finished; he comes to take her to dham
+S138|utsav|0|199th Shriji birthday in Mumbai: station kirtan, Brahmadham on Cross Maidan
+S139|dharma,bhakti|1|seven hours of Bhagvat daily; will not enter hall where men and women sit together
+S140|utsav,mahima|1|Bismillah Khan plays before him: "he has nothing yet everything, he has God"
+S141|bhido,samjan|2|Mumbai procession; "satsangi is tested on the anvil, be steadfast like Dada Khachar"
+S142|sahan,samjan,nirmani|2|devotee secretly wrote a reply attacking another group: "such things must not come from our pen"
+S143|utsav,bhakti,mahima|1|199th birth anniversary; feeds Thakorji annakut lovingly while himself on nirjala fast
+S144|nirmani,utsav|1|janmotsav finale: "nothing is ours"
+S145|prerna,gnan,samaj|0|teachers' camp at Tankal: hurting a mind is violence; village area named Swaminarayan Nagar
+S146|samaj,karuna|2|calls a Harijan gardener near, seats him in the dining row and has mango juice served
+S147|samjan,kalji,bhido|2|youth forgets to bring water; thirsty till two, only smiles: "now you will remember"
+S148|sahan,seva|1|tells sadhus how thirst went unquenched, to teach sevak's duty
+S149|dharma,kalji|0|has the facing mat removed just before a little girl arrives
+S150|dharma,bhakti|1|traffic control like dharma-niyam; stays in village school; thal held, goes to sleep without eating
